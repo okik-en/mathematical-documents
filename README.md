@@ -6,7 +6,7 @@
 - [GitHub CLI（gh）](https://cli.github.com/)：clone に使う
 - [uv](https://docs.astral.sh/uv/)：pre-commit の管理（`pyproject.toml`）
 - [mise](https://mise.jdx.dev/)：Node の管理（`mise.toml`）。textlint を動かすのに使う
-- フォント Noto Sans CJK JP と Noto Sans Math：プレビュー（PNG/PDF）用
+- フォント Noto Sans JP と Noto Sans Math：プレビュー（PNG/PDF）用
 
 ## セットアップ
 

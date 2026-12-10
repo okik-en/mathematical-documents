@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>統計検定2級 2021年6月 問16（原点を通る回帰）</title>
+    <meta property="og:title" content="統計検定2級 2021年6月 問16（原点を通る回帰）">
+    <meta name="description" content="定数項のない単回帰モデルについて、最小二乗推定量と残差の性質を問う統計検定2級の過去問を解説したページ。">
+    <meta property="og:description" content="定数項のない単回帰モデルについて、最小二乗推定量と残差の性質を問う統計検定2級の過去問を解説したページ。">
+    <meta property="og:image" content="https://raw.githubusercontent.com/okik-en/mathematical-documents/master/okik-en.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="mdocs">
+    <meta property="og:locale" content="ja_JP">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Emoji:wght@300..700&amp;family=Noto+Sans:ital,wght@0,100..900;1,100..900&amp;family=Noto+Sans+JP:wght@100..900&amp;family=Noto+Sans+Math&amp;family=Noto+Sans+Mono:wght@100..900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.css">
+    <style>
+      body{font-family: 'Noto Sans', 'Noto Sans JP', 'Noto Emoji', sans-serif; text-autospace: normal; overflow-wrap: anywhere; word-break: normal; line-break: strict;}
+      p{text-align: justify;}
+      math{font-family: 'Noto Sans Math', 'Noto Sans JP', 'Noto Emoji', math; padding: 1pt;}
+      math[display='block']{flex-grow: 1; flex-shrink: 1; overflow-x: auto;}
+      mtable, mrow{width: max-content;}
+      code{font-family: 'Noto Sans Mono', 'Noto Sans JP', 'Noto Emoji', monospace;}
+      math, pre{overflow-x: auto; overflow-y: hidden; max-width: 100%;}
+      a{text-decoration: none; display: inline-block; border-bottom: 1pt currentColor solid;}
+      li{overflow-x: auto;}
+      li p:first-child{display: inline;}
+      ol{list-style-type: none; counter-reset: dec;}
+      ol > li{counter-increment: dec;}
+      ol > li:before{content: '(' counter(dec, decimal) ') ';}
+      ol ol{list-style-type: none; counter-reset: llt;}
+      ol ol > li{counter-increment: llt;}
+      ol ol > li:before{content: '(' counter(llt, lower-latin) ') ';}
+      ol div, ul div{display: inline-block;}
+      nav li:before{content: '' !important;}
+      figure{text-align: center;}
+    </style>
+    <style>
+      /* Alignment */
+      mtable.right-align mtd,
+      mtable mtd.right-align,
+      mtable.left-align mtd.right-align,
+      mtable.aligned mtd:nth-child(odd) {
+        justify-items: end;
+        text-align: right;
+      }
+      mtable.cases mtd,
+      mtable.left-align mtd,
+      mtable mtd.left-align,
+      mtable.aligned mtd:nth-child(even),
+      math:is(:not([display])) > mtable.multiline-equation mtd {
+        justify-items: start;
+        text-align: left;
+      }
+      mtable.cases mtd,
+      mtable.aligned mtd,
+      mtable mtd.flushed,
+      mtable mtd.left-flush {
+        padding-left: 0;
+      }
+      mtable.cases mtd,
+      mtable.aligned mtd,
+      mtable mtd.flushed,
+      mtable mtd.right-flush {
+        padding-right: 0;
+      }
+      
+      /* Tables */
+      mtable {
+        math-style: inherit;
+      }
+      mtd {
+        math-depth: auto-add;
+        math-style: compact;
+        math-shift: compact;
+      }
+      
+      /* Equations */
+      mtable.multiline-equation mtd {
+        math-depth: inherit;
+        math-style: inherit;
+        math-shift: inherit;
+        padding: 0;
+      }
+      math > mtable.multiline-equation mtr:not(:last-child) mtd {
+        padding-bottom: 0.5em;
+      }
+      
+      /* Fractions */
+      mfrac {
+        padding-inline: 0;
+        margin-inline: 0.1em;
+      }
+      
+      /* Accents */
+      mover[accent="true" i] > :first-child {
+        font-feature-settings: "dtls";
+      }
+      mover.dotted[accent="true" i] > :first-child {
+        font-feature-settings: "dtls" 0;
+      }
+      
+      /* Other rules for scriptlevel, displaystyle and math-shift */
+      munder > :nth-child(2),
+      munderover > :nth-child(2) {
+        math-shift: compact
+      }
+      munder[accentunder="true" i] > :not(:first-child),
+      mover[accent="true" i] > :not(:first-child) {
+        math-depth: inherit;
+        math-style: inherit;
+        math-shift: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><code>mdocs:<a href="../../../">~</a>/<a href="../../">probability-and-statistics</a>/<a href="../">ai</a>/exam-2021-06-q16></code></nav>
+      <h1>統計検定2級 2021年6月 問16（原点を通る回帰）</h1>
+      <p>Keywords: #統計検定, #過去問, #回帰分析</p>
+      <nav role="doc-toc">
+        <h2>目次</h2>
+        <ol style="list-style-type: none">
+          <li><a href="#loc-1"><span class="prefix">1.</span> 問題の設定</a></li>
+          <li><a href="#loc-2"><span class="prefix">2.</span> 〔1〕最小二乗推定量</a></li>
+          <li>
+            <div><a href="#loc-3"><span class="prefix">3.</span> 〔2〕残差の性質</a></div>
+            <ol style="list-style-type: none">
+              <li><a href="#loc-4"><span class="prefix">3.1.</span> IIは常に成り立つ</a></li>
+              <li><a href="#loc-5"><span class="prefix">3.2.</span> I・III・IVは成り立つとは限らない</a></li>
+            </ol>
+          </li>
+          <li><a href="#loc-6"><span class="prefix">4.</span> 定数項があるときとの違い</a></li>
+        </ol>
+      </nav>
+      <p>統計検定2級 2021年6月 問16 は、<strong><strong>定数項のない</strong></strong>単回帰モデル（原点を通る回帰）を扱う問題である。 〔1〕で最小二乗推定量を求め、〔2〕で残差の性質を判定する。 答えは〔1〕が①、〔2〕が②（IIのみ正しい）。</p>
+      <p>ポイントは、定数項のあるふつうの単回帰で成り立つ性質のうち、どれが原点を通る回帰でも残るかを見分けることである。 ふつうの単回帰については<a href="../../least-squares-method/">線形単回帰と最小二乗法</a>を参照のこと。</p>
+      <h2 id="loc-1">1. 問題の設定</h2>
+      <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
+        <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義：原点を通る回帰モデル</p>
+        <math display="block">
+          <msub>
+            <mi>𝑦</mi>
+            <mi>𝑖</mi>
+          </msub>
+          <mo>=</mo>
+          <mi>𝛽</mi>
+          <msub>
+            <mi>𝑥</mi>
+            <mi>𝑖</mi>
+          </msub>
+          <mo>+</mo>
+          <msub>
+            <mi>𝑢</mi>
+            <mi>𝑖</mi>
+          </msub>
+          <mspace width="1em"/>
+          <mrow>
+            <mo>(</mo>
+            <mrow>
+              <mi>𝑖</mi>
+              <mo>=</mo>
+              <mn>1</mn>
+              <mo>,</mo>
+              <mi>…</mi>
+              <mo>,</mo>
+              <mi>𝑛</mi>
+            </mrow>
+            <mo>)</mo>
+          </mrow>
+        </math>
+        <p><math><mi displaystyle="true">𝛽</mi></math>はパラメータ、<math><msub displaystyle="true"><mi>𝑢</mi><mi>𝑖</mi></msub></math>は誤差項である。定数項（切片）を含まない。</p>
+      </div>
+      <ul>
+        <li>〔1〕<math><mi displaystyle="true">𝛽</mi></math>の最小二乗推定量<math><mover accent="true" displaystyle="true"><mi>𝛽</mi><mo>̂</mo></mover></math>の式を選ぶ。</li>
+        <li>
+          <p>〔2〕予測値を<math><msub displaystyle="true"><mover accent="true"><mi>𝑦</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mover accent="true" displaystyle="true"><mi>𝛽</mi><mo>̂</mo></mover><msub displaystyle="true"><mi>𝑥</mi><mi>𝑖</mi></msub></math>、残差を<math><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><msub displaystyle="true"><mi>𝑦</mi><mi>𝑖</mi></msub><mo displaystyle="true">−</mo><msub displaystyle="true"><mover accent="true"><mi>𝑦</mi><mo>̂</mo></mover><mi>𝑖</mi></msub></math>とする。次の記述のうち、常に成り立つものを選ぶ。</p>
+          <ul>
+            <li>I：<math><munderover displaystyle="true"><mo lspace="0em">∑</mo><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑛</mi></munderover><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math></li>
+            <li>II：<math><munderover displaystyle="true"><mo lspace="0em">∑</mo><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑛</mi></munderover><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><msub displaystyle="true"><mi>𝑥</mi><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math></li>
+            <li>III：<math><mfrac displaystyle="true"><mn>1</mn><mi>𝑛</mi></mfrac><munderover displaystyle="true"><mo form="prefix">∑</mo><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑛</mi></munderover><msub displaystyle="true"><mover accent="true"><mi>𝑦</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;" displaystyle="true"><mi>𝑦</mi></mstyle></math></li>
+            <li>IV：<math><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;" displaystyle="true"><mi>𝑦</mi></mstyle><mo displaystyle="true">=</mo><mover accent="true" displaystyle="true"><mi>𝛽</mi><mo>̂</mo></mover><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;" displaystyle="true"><mi>𝑥</mi></mstyle></math></li>
+          </ul>
+        </li>
+      </ul>
+      <h2 id="loc-2">2. 〔1〕最小二乗推定量</h2>
+      <p>残差平方和</p>
+      <math display="block">
+        <mi>𝑆</mi>
+        <mrow>
+          <mo>(</mo>
+          <mi>𝛽</mi>
+          <mo>)</mo>
+        </mrow>
+        <mo>=</mo>
+        <munderover>
+          <mo form="prefix" lspace="0em">∑</mo>
+          <mrow>
+            <mi>𝑖</mi>
+            <mo lspace="0em" rspace="0em">=</mo>
+            <mn>1</mn>
+          </mrow>
+          <mi>𝑛</mi>
+        </munderover>
+        <msup>
+          <mrow>
+            <mo>(</mo>
+            <mrow>
+              <msub>
+                <mi>𝑦</mi>
+                <mi>𝑖</mi>
+              </msub>
+              <mo>−</mo>
+              <mi>𝛽</mi>
+              <msub>
+                <mi>𝑥</mi>
+                <mi>𝑖</mi>
+              </msub>
+            </mrow>
+            <mo>)</mo>
+          </mrow>
+          <mn>2</mn>
+        </msup>
+      </math>
+      <p>を最小にする<math><mi displaystyle="true">𝛽</mi></math>を求める。<math><mi displaystyle="true">𝛽</mi></math>で微分して<math><mn displaystyle="true">0</mn></math>とおくと</p>
+      <math display="block">
+        <msup>
+          <mi>𝑆</mi>
+          <mo>′</mo>
+        </msup>
+        <mrow>
+          <mo>(</mo>
+          <mi>𝛽</mi>
+          <mo>)</mo>
+        </mrow>
+        <mo>=</mo>
+        <mo form="prefix">−</mo>
+        <mn>2</mn>
+        <munderover>
+          <mo form="prefix">∑</mo>
+          <mrow>
+            <mi>𝑖</mi>
+            <mo lspace="0em" rspace="0em">=</mo>
+            <mn>1</mn>
+          </mrow>
+          <mi>𝑛</mi>
+        </munderover>
+        <msub>
+          <mi>𝑥</mi>
+          <mi>𝑖</mi>
+        </msub>
+        <mrow>
+          <mo>(</mo>
+          <mrow>
+            <msub>
+              <mi>𝑦</mi>
+              <mi>𝑖</mi>
+            </msub>
+            <mo>−</mo>
+            <mi>𝛽</mi>
+            <msub>
+              <mi>𝑥</mi>
+              <mi>𝑖</mi>
+            </msub>
+          </mrow>
+          <mo>)</mo>
+        </mrow>
+        <mo>=</mo>
+        <mn>0</mn>
+      </math>
+      <p>より</p>
+      <math display="block">
+        <mover accent="true">
+          <mi>𝛽</mi>
+          <mo>̂</mo>
+        </mover>
+        <mo>=</mo>
+        <mfrac>
+          <mrow>
+            <msubsup>
+              <mo lspace="0em">∑</mo>
+              <mrow>
+                <mi>𝑖</mi>
+                <mo lspace="0em" rspace="0em">=</mo>
+                <mn>1</mn>
+              </mrow>
+              <mi>𝑛</mi>
+            </msubsup>
+            <msub>
+              <mi>𝑥</mi>
+              <mi>𝑖</mi>
+            </msub>
+            <msub>
+              <mi>𝑦</mi>
+              <mi>𝑖</mi>
+            </msub>
+          </mrow>
+          <mrow>
+            <msubsup>
+              <mo lspace="0em">∑</mo>
+              <mrow>
+                <mi>𝑖</mi>
+                <mo lspace="0em" rspace="0em">=</mo>
+                <mn>1</mn>
+              </mrow>
+              <mi>𝑛</mi>
+            </msubsup>
+            <msubsup>
+              <mi>𝑥</mi>
+              <mi>𝑖</mi>
+              <mn>2</mn>
+            </msubsup>
+          </mrow>
+        </mfrac>
+      </math>
+      <p>を得る。 <math><msup displaystyle="true"><mi>𝑆</mi><mo>″</mo></msup><mrow displaystyle="true"><mo>(</mo><mi>𝛽</mi><mo>)</mo></mrow><mo displaystyle="true">=</mo><mn displaystyle="true">2</mn><mo form="prefix" displaystyle="true">∑</mo><msubsup displaystyle="true"><mi>𝑥</mi><mi>𝑖</mi><mn>2</mn></msubsup><mo displaystyle="true">></mo><mn displaystyle="true">0</mn></math>なので、これは最小値を与える。答えは①。</p>
+      <div style="border-left: 4px solid #dc2626; background-color: #dc26261f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
+        <p style="font-weight: bold; color: #dc2626; margin: .5em 0;">注意：選択肢の見分け方</p>
+        <ul>
+          <li>分母に誤差<math><msub displaystyle="true"><mi>𝑢</mi><mi>𝑖</mi></msub></math>が入った式は使えない。<math><msub displaystyle="true"><mi>𝑢</mi><mi>𝑖</mi></msub></math>は観測できないからである。</li>
+          <li>分母が<math><mo lspace="0em" displaystyle="true">∑</mo><msubsup displaystyle="true"><mi>𝑦</mi><mi>𝑖</mi><mn>2</mn></msubsup></math>の式は、逆に<math><mi displaystyle="true">𝑥</mi></math>を<math><mi displaystyle="true">𝑦</mi></math>で説明する回帰（<math><msub displaystyle="true"><mi>𝑥</mi><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mi displaystyle="true">𝛾</mi><msub displaystyle="true"><mi>𝑦</mi><mi>𝑖</mi></msub><mo displaystyle="true">+</mo><msub displaystyle="true"><mi>𝑣</mi><mi>𝑖</mi></msub></math>）の推定量になる。</li>
+          <li>分母が<math><mo lspace="0em" displaystyle="true">∑</mo><msub displaystyle="true"><mi>𝑥</mi><mi>𝑖</mi></msub></math>や<math><mo lspace="0em" displaystyle="true">∑</mo><msub displaystyle="true"><mi>𝑦</mi><mi>𝑖</mi></msub></math>の式は、次元が合わない。<math><mi displaystyle="true">𝑥</mi></math>の単位を変えると<math><mover accent="true" displaystyle="true"><mi>𝛽</mi><mo>̂</mo></mover></math>の変わり方がおかしくなる。</li>
+        </ul>
+      </div>
+      <h2 id="loc-3">3. 〔2〕残差の性質</h2>
+      <h3 id="loc-4">3.1. IIは常に成り立つ</h3>
+      <p>〔1〕で<math><mn displaystyle="true">0</mn></math>とおいた式を、残差<math><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><msub displaystyle="true"><mi>𝑦</mi><mi>𝑖</mi></msub><mo displaystyle="true">−</mo><mover accent="true" displaystyle="true"><mi>𝛽</mi><mo>̂</mo></mover><msub displaystyle="true"><mi>𝑥</mi><mi>𝑖</mi></msub></math>で書き直すと</p>
+      <math display="block">
+        <munderover>
+          <mo lspace="0em">∑</mo>
+          <mrow>
+            <mi>𝑖</mi>
+            <mo lspace="0em" rspace="0em">=</mo>
+            <mn>1</mn>
+          </mrow>
+          <mi>𝑛</mi>
+        </munderover>
+        <msub>
+          <mi>𝑥</mi>
+          <mi>𝑖</mi>
+        </msub>
+        <msub>
+          <mover accent="true">
+            <mi>𝑢</mi>
+            <mo>̂</mo>
+          </mover>
+          <mi>𝑖</mi>
+        </msub>
+        <mo>=</mo>
+        <mn>0</mn>
+      </math>
+      <p>となる。これはIIそのものである。最小二乗法の条件（正規方程式）なので、データによらず常に成り立つ。</p>
+      <h3 id="loc-5">3.2. I・III・IVは成り立つとは限らない</h3>
+      <p>IIIとIVは、どちらもIと同じ内容である。</p>
+      <ul>
+        <li>III：<math><mo lspace="0em" displaystyle="true">∑</mo><msub displaystyle="true"><mover accent="true"><mi>𝑦</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mo form="prefix" lspace="0em" displaystyle="true">∑</mo><msub displaystyle="true"><mi>𝑦</mi><mi>𝑖</mi></msub><mo displaystyle="true">−</mo><mo form="prefix" lspace="0em" displaystyle="true">∑</mo><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mi>𝑖</mi></msub></math>なので、<math><mfrac displaystyle="true"><mn>1</mn><mi>𝑛</mi></mfrac><mo form="prefix" displaystyle="true">∑</mo><msub displaystyle="true"><mover accent="true"><mi>𝑦</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;" displaystyle="true"><mi>𝑦</mi></mstyle></math>は<math><mo lspace="0em" displaystyle="true">∑</mo><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>と同値。</li>
+        <li>IV：<math><mover accent="true" displaystyle="true"><mi>𝛽</mi><mo>̂</mo></mover><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;" displaystyle="true"><mi>𝑥</mi></mstyle><mo displaystyle="true">=</mo><mfrac displaystyle="true"><mn>1</mn><mi>𝑛</mi></mfrac><mo form="prefix" displaystyle="true">∑</mo><mover accent="true" displaystyle="true"><mi>𝛽</mi><mo>̂</mo></mover><msub displaystyle="true"><mi>𝑥</mi><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mfrac displaystyle="true"><mn>1</mn><mi>𝑛</mi></mfrac><mo form="prefix" displaystyle="true">∑</mo><msub displaystyle="true"><mover accent="true"><mi>𝑦</mi><mo>̂</mo></mover><mi>𝑖</mi></msub></math>なので、IVはIIIと同値。</li>
+      </ul>
+      <p>したがって、Iが成り立たない例を1つ見つければ、I・III・IVがまとめて否定できる。</p>
+      <div style="border-left: 4px solid #7c3aed; background-color: #7c3aed1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
+        <p style="font-weight: bold; color: #7c3aed; margin: .5em 0;">例題：反例</p>
+        <p><math><mi displaystyle="true">𝑛</mi><mo displaystyle="true">=</mo><mn displaystyle="true">2</mn></math>、<math><mrow displaystyle="true"><mo>(</mo><mrow><msub><mi>𝑥</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝑦</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mo displaystyle="true">=</mo><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>、<math><mrow displaystyle="true"><mo>(</mo><mrow><msub><mi>𝑥</mi><mn>2</mn></msub><mo>,</mo><msub><mi>𝑦</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mo displaystyle="true">=</mo><mrow displaystyle="true"><mo>(</mo><mrow><mn>2</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>とする。</p>
+        <math display="block">
+          <mover accent="true">
+            <mi>𝛽</mi>
+            <mo>̂</mo>
+          </mover>
+          <mo>=</mo>
+          <mfrac>
+            <mrow>
+              <mn>1</mn>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
+              <mn>1</mn>
+              <mo>+</mo>
+              <mn>2</mn>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
+              <mn>1</mn>
+            </mrow>
+            <mrow>
+              <msup>
+                <mn>1</mn>
+                <mn>2</mn>
+              </msup>
+              <mo>+</mo>
+              <msup>
+                <mn>2</mn>
+                <mn>2</mn>
+              </msup>
+            </mrow>
+          </mfrac>
+          <mo>=</mo>
+          <mfrac>
+            <mn>3</mn>
+            <mn>5</mn>
+          </mfrac>
+        </math>
+        <p>残差は<math><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mn>1</mn></msub><mo displaystyle="true">=</mo><mn displaystyle="true">1</mn><mo displaystyle="true">−</mo><mfrac displaystyle="true"><mn>3</mn><mn>5</mn></mfrac><mo displaystyle="true">=</mo><mfrac displaystyle="true"><mn>2</mn><mn>5</mn></mfrac></math>、<math><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mn>2</mn></msub><mo displaystyle="true">=</mo><mn displaystyle="true">1</mn><mo displaystyle="true">−</mo><mfrac displaystyle="true"><mn>6</mn><mn>5</mn></mfrac><mo displaystyle="true">=</mo><mo form="prefix" displaystyle="true">−</mo><mfrac displaystyle="true"><mn>1</mn><mn>5</mn></mfrac></math>である。</p>
+        <ul>
+          <li>I：<math><mo lspace="0em" displaystyle="true">∑</mo><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mfrac displaystyle="true"><mn>1</mn><mn>5</mn></mfrac><mo displaystyle="true">≠</mo><mn displaystyle="true">0</mn></math>なので成り立たない。</li>
+          <li>II：<math><mo lspace="0em" displaystyle="true">∑</mo><msub displaystyle="true"><mi>𝑥</mi><mi>𝑖</mi></msub><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mfrac displaystyle="true"><mn>2</mn><mn>5</mn></mfrac><mo displaystyle="true">−</mo><mfrac displaystyle="true"><mn>2</mn><mn>5</mn></mfrac><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>で成り立つ。</li>
+          <li>III・IV：<math><mover accent="true" displaystyle="true"><mi>𝛽</mi><mo>̂</mo></mover><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;" displaystyle="true"><mi>𝑥</mi></mstyle><mo displaystyle="true">=</mo><mfrac displaystyle="true"><mn>3</mn><mn>5</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">⋅</mo><mfrac displaystyle="true"><mn>3</mn><mn>2</mn></mfrac><mo displaystyle="true">=</mo><mfrac displaystyle="true"><mn>9</mn><mn>10</mn></mfrac></math>だが<math><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;" displaystyle="true"><mi>𝑦</mi></mstyle><mo displaystyle="true">=</mo><mn displaystyle="true">1</mn></math>なので成り立たない。</li>
+        </ul>
+      </div>
+      <p>以上から、常に成り立つのはIIだけで、答えは②。</p>
+      <h2 id="loc-6">4. 定数項があるときとの違い</h2>
+      <p>定数項のあるモデル<math><msub displaystyle="true"><mi>𝑦</mi><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><msub displaystyle="true"><mi>𝛽</mi><mn>0</mn></msub><mo displaystyle="true">+</mo><msub displaystyle="true"><mi>𝛽</mi><mn>1</mn></msub><msub displaystyle="true"><mi>𝑥</mi><mi>𝑖</mi></msub><mo displaystyle="true">+</mo><msub displaystyle="true"><mi>𝑢</mi><mi>𝑖</mi></msub></math>では、残差平方和を<math><msub displaystyle="true"><mi>𝛽</mi><mn>0</mn></msub></math>と<math><msub displaystyle="true"><mi>𝛽</mi><mn>1</mn></msub></math>の両方で微分する。 <math><msub displaystyle="true"><mi>𝛽</mi><mn>0</mn></msub></math>で微分した式が<math><mo lspace="0em" displaystyle="true">∑</mo><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>、<math><msub displaystyle="true"><mi>𝛽</mi><mn>1</mn></msub></math>で微分した式が<math><mo lspace="0em" displaystyle="true">∑</mo><msub displaystyle="true"><mi>𝑥</mi><mi>𝑖</mi></msub><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>になる。 原点を通る回帰には<math><msub displaystyle="true"><mi>𝛽</mi><mn>0</mn></msub></math>がないので、前者の式が出てこない。</p>
+      <figure>
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>定数項あり</th>
+              <th>原点を通る回帰</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><math><mo lspace="0em" displaystyle="true">∑</mo><msub displaystyle="true"><mi>𝑥</mi><mi>𝑖</mi></msub><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math></td>
+              <td>成り立つ</td>
+              <td>成り立つ</td>
+            </tr>
+            <tr>
+              <td><math><mo lspace="0em" displaystyle="true">∑</mo><msub displaystyle="true"><mover accent="true"><mi>𝑢</mi><mo>̂</mo></mover><mi>𝑖</mi></msub><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math></td>
+              <td>成り立つ</td>
+              <td>成り立つとは限らない</td>
+            </tr>
+            <tr>
+              <td><math><mrow displaystyle="true"><mo>(</mo><mrow><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;"><mi>𝑥</mi></mstyle><mo>,</mo><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;"><mi>𝑦</mi></mstyle></mrow><mo>)</mo></mrow></math>を通る</td>
+              <td>成り立つ</td>
+              <td>成り立つとは限らない</td>
+            </tr>
+          </tbody>
+        </table>
+        <figcaption>表 1: 残差の性質の比較</figcaption>
+      </figure>
+      <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
+        <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方</p>
+        正規方程式は「推定したパラメータ1つにつき1本」できる。 定数項を推定したときだけ「残差の和が<math>
+          <mn displaystyle="true">0</mn>
+        </math>」の式が手に入り、回帰直線が<math>
+          <mrow displaystyle="true">
+            <mo>(</mo>
+            <mrow>
+              <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+                <mi>𝑥</mi>
+              </mstyle>
+              <mo>,</mo>
+              <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+                <mi>𝑦</mi>
+              </mstyle>
+            </mrow>
+            <mo>)</mo>
+          </mrow>
+        </math>を通る。 ベクトルで見ると、残差<math>
+          <mover accent="true" displaystyle="true">
+            <mi>𝒖</mi>
+            <mo>̂</mo>
+          </mover>
+        </math>は説明変数のベクトル<math>
+          <mi displaystyle="true">𝒙</mi>
+        </math>と直交する。 定数項があるときは、さらに<math>
+          <mrow displaystyle="true">
+            <mo>(</mo>
+            <mrow>
+              <mn>1</mn>
+              <mo>,</mo>
+              <mi>…</mi>
+              <mo>,</mo>
+              <mn>1</mn>
+            </mrow>
+            <mo>)</mo>
+          </mrow>
+        </math>とも直交する。
+      </div>
+    </main>
+  </body>
+</html>

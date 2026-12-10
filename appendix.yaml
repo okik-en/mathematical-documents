@@ -1,8 +1,5 @@
 - abstract-math:
   - determinant
-- asm-68k:
-  - inst
-  - reg
 - probability-and-statistics:
   - approximation
   - confidence-interval
@@ -28,6 +25,7 @@
     - regression-estimation
     - regression-test
     - anova
+    - exam-2021-06-q16
 - utils:
   - integral
   - sqrt-n

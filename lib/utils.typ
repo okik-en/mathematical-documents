@@ -25,8 +25,10 @@
 #let previewer(document-config) = body => if is-preview {
   set document(..document-config)
   set page(height: auto)
-  set text(font: "Noto Sans CJK JP", lang: "ja")
-  show math.equation: set text(font: "Noto Sans Math")
+  set text(font: "Noto Sans JP", lang: "ja")
+  // 2段目の既定の記号 ‣ は Noto Sans JP にないので、ある記号にそろえる
+  set list(marker: ([•], [◦], [–]))
+  show math.equation: set text(font: ("Noto Sans Math", "Noto Sans JP"))
   // HTML 出力（lib/styles.typ）と同じく、横書きの分数を「(分子/分母)」で表示する
   show math.frac.where(style: "horizontal"): it => math.paren.l + it.num + math.slash + it.denom + math.paren.r
 

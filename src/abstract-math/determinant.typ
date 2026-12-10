@@ -7,6 +7,8 @@
   author: "Salty Lemon",
 )
 
+#show: previewer(document-config)
+
 #let ip(a, b) = $lr(chevron.l #a, #b chevron.r)$
 
 = 双線形写像

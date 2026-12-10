@@ -3,7 +3,7 @@
 #let style(doc-type: "article", body) = context {
   set text(
     lang: "ja",
-    font: "Noto Sans CJK JP",
+    font: "Noto Sans JP",
     cjk-latin-spacing: auto,
     top-edge: "ascender",
     bottom-edge: "descender",
@@ -21,7 +21,7 @@
   // 数式番号 (通常は表示しない)
   set math.equation(numbering: none)
   show math.equation: it => {
-    set text(font: "Noto Sans Math")
+    set text(font: ("Noto Sans Math", "Noto Sans JP"))
     math.display(it)
   }
 
@@ -71,7 +71,7 @@
       html.link(rel: "preconnect", href: "https://fonts.googleapis.com")
       html.link(rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "anonymous")
       html.link(
-        href: "https://fonts.googleapis.com/css2?family=Noto+Emoji:wght@300..700&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Sans+Math&family=Noto+Sans+Mono:wght@100..900&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Noto+Emoji:wght@300..700&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Sans+JP:wght@100..900&family=Noto+Sans+Math&family=Noto+Sans+Mono:wght@100..900&display=swap",
         rel: "stylesheet",
       )
       html.link(rel: "stylesheet", href: "https://cdn.simplecss.org/simple.css")
@@ -80,7 +80,7 @@
           (
             "body",
             (
-              font-family: "'Noto Sans', 'Noto Emoji', sans-serif",
+              font-family: "'Noto Sans', 'Noto Sans JP', 'Noto Emoji', sans-serif",
               text-autospace: "normal",
               overflow-wrap: "anywhere",
               word-break: "normal",
@@ -88,10 +88,10 @@
             ),
           ),
           ("p", (text-align: "justify")),
-          ("math", (font-family: "'Noto Sans Math', 'Noto Emoji', math", padding: "1pt")),
+          ("math", (font-family: "'Noto Sans Math', 'Noto Sans JP', 'Noto Emoji', math", padding: "1pt")),
           ("math[display='block']", (flex-grow: "1", flex-shrink: "1", overflow-x: "auto")),
           ("mtable, mrow", (width: "max-content")),
-          ("code", (font-family: "'Noto Sans Mono', 'Noto Emoji', monospace")),
+          ("code", (font-family: "'Noto Sans Mono', 'Noto Sans JP', 'Noto Emoji', monospace")),
           ("math, pre", (overflow-x: "auto", overflow-y: "hidden", max-width: "100%")),
           ("a", (text-decoration: "none", display: "inline-block", border-bottom: "1pt currentColor solid")),
           ("li", (overflow-x: "auto")),
