@@ -26,6 +26,7 @@
     - regression-test
     - anova
     - exam-2021-06-q16
+    - z-transform-binomial
 - utils:
   - integral
   - sqrt-n
