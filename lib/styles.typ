@@ -1,4 +1,4 @@
-#import "utils.typ": __svg__, frame, keywords, myrepr, nav, styled
+#import "utils.typ": __svg__, frame, is-preview, keywords, myrepr, nav, styled
 
 #let style(doc-type: "article", body) = context {
   set text(
@@ -22,11 +22,13 @@
   set math.equation(numbering: none)
   show math.equation: it => {
     set text(font: ("Noto Sans Math", "Noto Sans JP"))
-    math.display(it)
+    if it.block and not is-preview { html.div(class: "math-block", math.display(it)) } else { math.display(it) }
   }
 
   // 画像
   show image: frame
+
+  show table: it => if is-preview { it } else { html.div(class: "table-wrap", it) }
 
   //* MARK:スタイルシート
   show strong: it => html.elem("strong", it)
@@ -90,11 +92,13 @@
           ("p", (text-align: "justify")),
           ("math", (font-family: "'Noto Sans Math', 'Noto Sans JP', 'Noto Emoji', math", padding: "1pt")),
           ("math[display='block']", (flex-grow: "1", flex-shrink: "1", overflow-x: "auto")),
+          (".math-block", (max-width: "100%", overflow-x: "auto", overflow-y: "hidden")),
           ("mtable, mrow", (width: "max-content")),
           ("code", (font-family: "'Noto Sans Mono', 'Noto Sans JP', 'Noto Emoji', monospace")),
           ("math, pre", (overflow-x: "auto", overflow-y: "hidden", max-width: "100%")),
           ("a", (text-decoration: "none", display: "inline-block", border-bottom: "1pt currentColor solid")),
-          ("li", (overflow-x: "auto")),
+          ("li, p, dd", (overflow-x: "auto")),
+          (".table-wrap", (max-width: "100%", overflow-x: "auto")),
           ("li p:first-child", (display: "inline")),
           ("ol", (list-style-type: "none", counter-reset: "dec")),
           ("ol > li", (counter-increment: "dec")),

@@ -20,11 +20,13 @@
       p{text-align: justify;}
       math{font-family: 'Noto Sans Math', 'Noto Sans JP', 'Noto Emoji', math; padding: 1pt;}
       math[display='block']{flex-grow: 1; flex-shrink: 1; overflow-x: auto;}
+      .math-block{max-width: 100%; overflow-x: auto; overflow-y: hidden;}
       mtable, mrow{width: max-content;}
       code{font-family: 'Noto Sans Mono', 'Noto Sans JP', 'Noto Emoji', monospace;}
       math, pre{overflow-x: auto; overflow-y: hidden; max-width: 100%;}
       a{text-decoration: none; display: inline-block; border-bottom: 1pt currentColor solid;}
-      li{overflow-x: auto;}
+      li, p, dd{overflow-x: auto;}
+      .table-wrap{max-width: 100%; overflow-x: auto;}
       li p:first-child{display: inline;}
       ol{list-style-type: none; counter-reset: dec;}
       ol > li{counter-increment: dec;}
@@ -138,7 +140,7 @@
       <p>各分布の定義は<a href="../probability-distributions/">確率分布のまとめ</a>と<a href="../sampling-distributions/">標本分布のまとめ</a>を参照のこと。</p>
       <h2 id="loc-1">1. 曼陀羅</h2>
       <figure>
-        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; overflow-x: auto; display: inline-block;">
+        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; max-width: calc(100% - 1em); box-sizing: border-box; overflow-x: auto; display: inline-block;">
           <svg style="overflow: visible; width: 46.263462777em; height: 27.456213672em; display: block" viewBox="0 0 508.898090551 302.018350394" width="508.898090551pt" height="302.018350394pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
             <g>
               <path fill="#dbeafe" fill-rule="nonzero" stroke="#505050" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(101.169744094)" d="M 0 0h 72.070866142v 30.103866142h -72.070866142v -30.103866142Z "/>
@@ -1299,138 +1301,146 @@
         </div>
         <figcaption>図 1: 分布の曼陀羅</figcaption>
       </figure>
-      <table>
-        <tr>
-          <td><strong><strong>記号</strong></strong></td>
-          <td><strong><strong>意味</strong></strong></td>
-        </tr>
-        <tr>
-          <td>実線の矢印</td>
-          <td>和・変換・特別な場合（ちょうどその分布になる）</td>
-        </tr>
-        <tr>
-          <td>破線の矢印</td>
-          <td>極限・近似（パラメータを動かすと近づく）</td>
-        </tr>
-        <tr>
-          <td>青</td>
-          <td>離散型の分布</td>
-        </tr>
-        <tr>
-          <td>緑</td>
-          <td>連続型の分布</td>
-        </tr>
-        <tr>
-          <td>黄</td>
-          <td>正規分布の仲間</td>
-        </tr>
-        <tr>
-          <td>赤</td>
-          <td>正規分布から作る標本分布</td>
-        </tr>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <td><strong><strong>記号</strong></strong></td>
+            <td><strong><strong>意味</strong></strong></td>
+          </tr>
+          <tr>
+            <td>実線の矢印</td>
+            <td>和・変換・特別な場合（ちょうどその分布になる）</td>
+          </tr>
+          <tr>
+            <td>破線の矢印</td>
+            <td>極限・近似（パラメータを動かすと近づく）</td>
+          </tr>
+          <tr>
+            <td>青</td>
+            <td>離散型の分布</td>
+          </tr>
+          <tr>
+            <td>緑</td>
+            <td>連続型の分布</td>
+          </tr>
+          <tr>
+            <td>黄</td>
+            <td>正規分布の仲間</td>
+          </tr>
+          <tr>
+            <td>赤</td>
+            <td>正規分布から作る標本分布</td>
+          </tr>
+        </table>
+      </div>
       <h2 id="loc-2">2. 矢印の意味</h2>
       <h3 id="loc-3">2.1. ベルヌーイ分布から広がる離散分布</h3>
-      <table>
-        <tr>
-          <td><strong><strong>関係</strong></strong></td>
-          <td><strong><strong>内容</strong></strong></td>
-        </tr>
-        <tr>
-          <td>ベルヌーイ → 二項</td>
-          <td>独立な<math><mi displaystyle="true">𝐵</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math>を<math><mi displaystyle="true">𝑛</mi></math>個足すと<math><mtext displaystyle="true">𝐵𝑖𝑛</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math></td>
-        </tr>
-        <tr>
-          <td>ベルヌーイ → 幾何</td>
-          <td><math><mi displaystyle="true">𝐵</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math>を繰り返し、初めて成功するまでの失敗回数が<math><mi displaystyle="true">𝐺</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑝</mi><mo>)</mo></mrow></math></td>
-        </tr>
-        <tr>
-          <td>幾何 → 負の二項</td>
-          <td>独立な<math><mi displaystyle="true">𝐺</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑝</mi><mo>)</mo></mrow></math>を<math><mi displaystyle="true">𝑟</mi></math>個足すと<math><mi displaystyle="true">𝑁</mi><mi displaystyle="true">𝐵</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑟</mi><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math>（<math><mi displaystyle="true">𝑟</mi></math>回目の成功まで）</td>
-        </tr>
-        <tr>
-          <td>超幾何 → 二項</td>
-          <td>母集団<math><mi displaystyle="true">𝑁</mi><mo stretchy="false" displaystyle="true">→</mo><mi displaystyle="true">∞</mi></math>（<math><mfrac displaystyle="true"><mi>𝑀</mi><mi>𝑁</mi></mfrac><mo displaystyle="true">=</mo><mi displaystyle="true">𝑝</mi></math>一定）で、非復元抽出が復元抽出と変わらなくなる</td>
-        </tr>
-        <tr>
-          <td>二項 → ポアソン</td>
-          <td><math><mi displaystyle="true">𝑛</mi><mo stretchy="false" displaystyle="true">→</mo><mi displaystyle="true">∞</mi></math>、<math><mi displaystyle="true">𝑝</mi><mo stretchy="false" displaystyle="true">→</mo><mn displaystyle="true">0</mn></math>（<math><mi displaystyle="true">𝑛</mi><mi displaystyle="true">𝑝</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝜆</mi></math>一定）の極限。稀な事象の回数</td>
-        </tr>
-        <tr>
-          <td>二項 → 正規</td>
-          <td><math><mi displaystyle="true">𝑛</mi></math>が大きいと<math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mi>𝑝</mi><mo>,</mo><mi>𝑛</mi><mi>𝑝</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></math>で近似できる（中心極限定理）</td>
-        </tr>
-        <tr>
-          <td>ポアソン → 正規</td>
-          <td><math><mi displaystyle="true">𝜆</mi></math>が大きいと<math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜆</mi><mo>,</mo><mi>𝜆</mi></mrow><mo>)</mo></mrow></math>で近似できる</td>
-        </tr>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <td><strong><strong>関係</strong></strong></td>
+            <td><strong><strong>内容</strong></strong></td>
+          </tr>
+          <tr>
+            <td>ベルヌーイ → 二項</td>
+            <td>独立な<math><mi displaystyle="true">𝐵</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math>を<math><mi displaystyle="true">𝑛</mi></math>個足すと<math><mtext displaystyle="true">𝐵𝑖𝑛</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math></td>
+          </tr>
+          <tr>
+            <td>ベルヌーイ → 幾何</td>
+            <td><math><mi displaystyle="true">𝐵</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math>を繰り返し、初めて成功するまでの失敗回数が<math><mi displaystyle="true">𝐺</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑝</mi><mo>)</mo></mrow></math></td>
+          </tr>
+          <tr>
+            <td>幾何 → 負の二項</td>
+            <td>独立な<math><mi displaystyle="true">𝐺</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑝</mi><mo>)</mo></mrow></math>を<math><mi displaystyle="true">𝑟</mi></math>個足すと<math><mi displaystyle="true">𝑁</mi><mi displaystyle="true">𝐵</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑟</mi><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math>（<math><mi displaystyle="true">𝑟</mi></math>回目の成功まで）</td>
+          </tr>
+          <tr>
+            <td>超幾何 → 二項</td>
+            <td>母集団<math><mi displaystyle="true">𝑁</mi><mo stretchy="false" displaystyle="true">→</mo><mi displaystyle="true">∞</mi></math>（<math><mfrac displaystyle="true"><mi>𝑀</mi><mi>𝑁</mi></mfrac><mo displaystyle="true">=</mo><mi displaystyle="true">𝑝</mi></math>一定）で、非復元抽出が復元抽出と変わらなくなる</td>
+          </tr>
+          <tr>
+            <td>二項 → ポアソン</td>
+            <td><math><mi displaystyle="true">𝑛</mi><mo stretchy="false" displaystyle="true">→</mo><mi displaystyle="true">∞</mi></math>、<math><mi displaystyle="true">𝑝</mi><mo stretchy="false" displaystyle="true">→</mo><mn displaystyle="true">0</mn></math>（<math><mi displaystyle="true">𝑛</mi><mi displaystyle="true">𝑝</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝜆</mi></math>一定）の極限。稀な事象の回数</td>
+          </tr>
+          <tr>
+            <td>二項 → 正規</td>
+            <td><math><mi displaystyle="true">𝑛</mi></math>が大きいと<math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mi>𝑝</mi><mo>,</mo><mi>𝑛</mi><mi>𝑝</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></math>で近似できる（中心極限定理）</td>
+          </tr>
+          <tr>
+            <td>ポアソン → 正規</td>
+            <td><math><mi displaystyle="true">𝜆</mi></math>が大きいと<math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜆</mi><mo>,</mo><mi>𝜆</mi></mrow><mo>)</mo></mrow></math>で近似できる</td>
+          </tr>
+        </table>
+      </div>
       <h3 id="loc-4">2.2. 回数と時間の対応</h3>
-      <table>
-        <tr>
-          <td><strong><strong>関係</strong></strong></td>
-          <td><strong><strong>内容</strong></strong></td>
-        </tr>
-        <tr>
-          <td>ポアソン ⇄ 指数</td>
-          <td>単位時間に平均<math><mi displaystyle="true">𝜆</mi></math>回起こるとき、時刻<math><mi displaystyle="true">𝑡</mi></math>までの回数が<math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜆</mi><mi>𝑡</mi></mrow><mo>)</mo></mrow></math>、発生の間隔が<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>。同じ現象を回数と時間の両側から見たもの（<a href="../probability-distributions/">確率分布のまとめ</a>の「ポアソン過程」の節を参照）</td>
-        </tr>
-        <tr>
-          <td>幾何 → 指数</td>
-          <td>「何回目で起こるか」を連続時間にした極限。どちらも<strong><strong>無記憶性</strong></strong>をもつ</td>
-        </tr>
-        <tr>
-          <td>負の二項 → <math><mi mathvariant="normal" displaystyle="true">Γ</mi></math></td>
-          <td>「<math><mi displaystyle="true">𝑟</mi></math>回目まで」を連続時間にした極限</td>
-        </tr>
-        <tr>
-          <td>指数 → <math><mi mathvariant="normal" displaystyle="true">Γ</mi></math></td>
-          <td>独立な<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>を<math><mi displaystyle="true">𝛼</mi></math>個足すと<math><mi mathvariant="normal" displaystyle="true">Γ</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝛼</mi><mo>,</mo><mi>𝜆</mi></mrow><mo>)</mo></mrow></math>。<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow><mo displaystyle="true">=</mo><mi mathvariant="normal" displaystyle="true">Γ</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mi>𝜆</mi></mrow><mo>)</mo></mrow></math></td>
-        </tr>
-        <tr>
-          <td>一様 → 指数</td>
-          <td><math><mi displaystyle="true">𝑈</mi><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑈</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>なら<math><mo displaystyle="true">−</mo><mfrac displaystyle="true"><mn>1</mn><mi>𝜆</mi></mfrac><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em" displaystyle="true">log</mo><mi displaystyle="true">𝑈</mi><mo displaystyle="true">∼</mo><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>（逆関数法による乱数生成）</td>
-        </tr>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <td><strong><strong>関係</strong></strong></td>
+            <td><strong><strong>内容</strong></strong></td>
+          </tr>
+          <tr>
+            <td>ポアソン ⇄ 指数</td>
+            <td>単位時間に平均<math><mi displaystyle="true">𝜆</mi></math>回起こるとき、時刻<math><mi displaystyle="true">𝑡</mi></math>までの回数が<math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜆</mi><mi>𝑡</mi></mrow><mo>)</mo></mrow></math>、発生の間隔が<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>。同じ現象を回数と時間の両側から見たもの（<a href="../probability-distributions/">確率分布のまとめ</a>の「ポアソン過程」の節を参照）</td>
+          </tr>
+          <tr>
+            <td>幾何 → 指数</td>
+            <td>「何回目で起こるか」を連続時間にした極限。どちらも<strong><strong>無記憶性</strong></strong>をもつ</td>
+          </tr>
+          <tr>
+            <td>負の二項 → <math><mi mathvariant="normal" displaystyle="true">Γ</mi></math></td>
+            <td>「<math><mi displaystyle="true">𝑟</mi></math>回目まで」を連続時間にした極限</td>
+          </tr>
+          <tr>
+            <td>指数 → <math><mi mathvariant="normal" displaystyle="true">Γ</mi></math></td>
+            <td>独立な<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>を<math><mi displaystyle="true">𝛼</mi></math>個足すと<math><mi mathvariant="normal" displaystyle="true">Γ</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝛼</mi><mo>,</mo><mi>𝜆</mi></mrow><mo>)</mo></mrow></math>。<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow><mo displaystyle="true">=</mo><mi mathvariant="normal" displaystyle="true">Γ</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mi>𝜆</mi></mrow><mo>)</mo></mrow></math></td>
+          </tr>
+          <tr>
+            <td>一様 → 指数</td>
+            <td><math><mi displaystyle="true">𝑈</mi><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑈</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>なら<math><mo displaystyle="true">−</mo><mfrac displaystyle="true"><mn>1</mn><mi>𝜆</mi></mfrac><mo form="prefix" lspace="0.16666666666666666em" rspace="0.16666666666666666em" displaystyle="true">log</mo><mi displaystyle="true">𝑈</mi><mo displaystyle="true">∼</mo><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>（逆関数法による乱数生成）</td>
+          </tr>
+        </table>
+      </div>
       <h3 id="loc-5">2.3. 正規分布と標本分布</h3>
-      <table>
-        <tr>
-          <td><strong><strong>関係</strong></strong></td>
-          <td><strong><strong>内容</strong></strong></td>
-        </tr>
-        <tr>
-          <td>2変量正規 → 正規</td>
-          <td>2変量正規分布の周辺分布・条件付き分布は正規分布</td>
-        </tr>
-        <tr>
-          <td>正規 → 標準正規</td>
-          <td><math><mi displaystyle="true">𝑋</mi><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜇</mi><mo>,</mo><msup><mi>𝜎</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow></math>なら<math><mfrac displaystyle="true"><mrow><mi>𝑋</mi><mo>−</mo><mi>𝜇</mi></mrow><mi>𝜎</mi></mfrac><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
-        </tr>
-        <tr>
-          <td>標準正規 → <math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup></math></td>
-          <td>独立な<math><msub displaystyle="true"><mi>𝑍</mi><mi>𝑖</mi></msub><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>について<math><msubsup displaystyle="true"><mi>𝑍</mi><mn>1</mn><mn>2</mn></msubsup><mo displaystyle="true">+</mo><mi displaystyle="true">⋯</mi><mo displaystyle="true">+</mo><msubsup displaystyle="true"><mi>𝑍</mi><mi>𝑛</mi><mn>2</mn></msubsup><mo displaystyle="true">∼</mo><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math></td>
-        </tr>
-        <tr>
-          <td><math><mi mathvariant="normal" displaystyle="true">Γ</mi></math> → <math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup></math></td>
-          <td><math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow><mo displaystyle="true">=</mo><mi mathvariant="normal" displaystyle="true">Γ</mi><mrow displaystyle="true"><mo>(</mo><mrow><mfrac><mi>𝑛</mi><mn>2</mn></mfrac><mo>,</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mo>)</mo></mrow></math>。とくに<math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo displaystyle="true">=</mo><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow></math></td>
-        </tr>
-        <tr>
-          <td>標準正規・<math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup></math> → <math><mi displaystyle="true">𝑡</mi></math></td>
-          <td><math><mi displaystyle="true">𝑍</mi><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><msqrt displaystyle="true"><mi>𝑋</mi><mspace width="0.2222em"/><mtext>/</mtext><mspace width="0.2222em"/><mi>𝑛</mi></msqrt><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math>（<math><mi displaystyle="true">𝑍</mi><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>、<math><mi displaystyle="true">𝑋</mi><mo displaystyle="true">∼</mo><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math>独立）</td>
-        </tr>
-        <tr>
-          <td><math><mi displaystyle="true">𝑡</mi></math> → 標準正規</td>
-          <td><math><mi displaystyle="true">𝑛</mi><mo stretchy="false" displaystyle="true">→</mo><mi displaystyle="true">∞</mi></math>で<math><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow><mo stretchy="false" displaystyle="true">→</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
-        </tr>
-        <tr>
-          <td><math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup></math> → <math><mi displaystyle="true">𝐹</mi></math></td>
-          <td><math><mfrac displaystyle="true"><mrow><mi>𝑋</mi><mspace width="0.2222em"/><mtext>/</mtext><mspace width="0.2222em"/><mi>𝑚</mi></mrow><mrow><mi>𝑌</mi><mspace width="0.2222em"/><mtext>/</mtext><mspace width="0.2222em"/><mi>𝑛</mi></mrow></mfrac><mo displaystyle="true">∼</mo><mi displaystyle="true">𝐹</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑚</mi><mo>,</mo><mi>𝑛</mi></mrow><mo>)</mo></mrow></math>（<math><mi displaystyle="true">𝑋</mi><mo displaystyle="true">∼</mo><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mi>𝑚</mi><mo>)</mo></mrow></math>、<math><mi displaystyle="true">𝑌</mi><mo displaystyle="true">∼</mo><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math>独立）</td>
-        </tr>
-        <tr>
-          <td><math><mi displaystyle="true">𝑡</mi></math> → <math><mi displaystyle="true">𝐹</mi></math></td>
-          <td><math><mi displaystyle="true">𝑇</mi><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math>なら<math><msup displaystyle="true"><mi>𝑇</mi><mn>2</mn></msup><mo displaystyle="true">∼</mo><mi displaystyle="true">𝐹</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mi>𝑛</mi></mrow><mo>)</mo></mrow></math></td>
-        </tr>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <td><strong><strong>関係</strong></strong></td>
+            <td><strong><strong>内容</strong></strong></td>
+          </tr>
+          <tr>
+            <td>2変量正規 → 正規</td>
+            <td>2変量正規分布の周辺分布・条件付き分布は正規分布</td>
+          </tr>
+          <tr>
+            <td>正規 → 標準正規</td>
+            <td><math><mi displaystyle="true">𝑋</mi><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜇</mi><mo>,</mo><msup><mi>𝜎</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow></math>なら<math><mfrac displaystyle="true"><mrow><mi>𝑋</mi><mo>−</mo><mi>𝜇</mi></mrow><mi>𝜎</mi></mfrac><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
+          </tr>
+          <tr>
+            <td>標準正規 → <math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup></math></td>
+            <td>独立な<math><msub displaystyle="true"><mi>𝑍</mi><mi>𝑖</mi></msub><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>について<math><msubsup displaystyle="true"><mi>𝑍</mi><mn>1</mn><mn>2</mn></msubsup><mo displaystyle="true">+</mo><mi displaystyle="true">⋯</mi><mo displaystyle="true">+</mo><msubsup displaystyle="true"><mi>𝑍</mi><mi>𝑛</mi><mn>2</mn></msubsup><mo displaystyle="true">∼</mo><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math></td>
+          </tr>
+          <tr>
+            <td><math><mi mathvariant="normal" displaystyle="true">Γ</mi></math> → <math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup></math></td>
+            <td><math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow><mo displaystyle="true">=</mo><mi mathvariant="normal" displaystyle="true">Γ</mi><mrow displaystyle="true"><mo>(</mo><mrow><mfrac><mi>𝑛</mi><mn>2</mn></mfrac><mo>,</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mo>)</mo></mrow></math>。とくに<math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo displaystyle="true">=</mo><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow></math></td>
+          </tr>
+          <tr>
+            <td>標準正規・<math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup></math> → <math><mi displaystyle="true">𝑡</mi></math></td>
+            <td><math><mi displaystyle="true">𝑍</mi><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><msqrt displaystyle="true"><mi>𝑋</mi><mspace width="0.2222em"/><mtext>/</mtext><mspace width="0.2222em"/><mi>𝑛</mi></msqrt><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math>（<math><mi displaystyle="true">𝑍</mi><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>、<math><mi displaystyle="true">𝑋</mi><mo displaystyle="true">∼</mo><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math>独立）</td>
+          </tr>
+          <tr>
+            <td><math><mi displaystyle="true">𝑡</mi></math> → 標準正規</td>
+            <td><math><mi displaystyle="true">𝑛</mi><mo stretchy="false" displaystyle="true">→</mo><mi displaystyle="true">∞</mi></math>で<math><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow><mo stretchy="false" displaystyle="true">→</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
+          </tr>
+          <tr>
+            <td><math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup></math> → <math><mi displaystyle="true">𝐹</mi></math></td>
+            <td><math><mfrac displaystyle="true"><mrow><mi>𝑋</mi><mspace width="0.2222em"/><mtext>/</mtext><mspace width="0.2222em"/><mi>𝑚</mi></mrow><mrow><mi>𝑌</mi><mspace width="0.2222em"/><mtext>/</mtext><mspace width="0.2222em"/><mi>𝑛</mi></mrow></mfrac><mo displaystyle="true">∼</mo><mi displaystyle="true">𝐹</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑚</mi><mo>,</mo><mi>𝑛</mi></mrow><mo>)</mo></mrow></math>（<math><mi displaystyle="true">𝑋</mi><mo displaystyle="true">∼</mo><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mi>𝑚</mi><mo>)</mo></mrow></math>、<math><mi displaystyle="true">𝑌</mi><mo displaystyle="true">∼</mo><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math>独立）</td>
+          </tr>
+          <tr>
+            <td><math><mi displaystyle="true">𝑡</mi></math> → <math><mi displaystyle="true">𝐹</mi></math></td>
+            <td><math><mi displaystyle="true">𝑇</mi><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑛</mi><mo>)</mo></mrow></math>なら<math><msup displaystyle="true"><mi>𝑇</mi><mn>2</mn></msup><mo displaystyle="true">∼</mo><mi displaystyle="true">𝐹</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mi>𝑛</mi></mrow><mo>)</mo></mrow></math></td>
+          </tr>
+        </table>
+      </div>
       <h2 id="loc-6">3. 覚え方</h2>
       <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方：3つの系統</p>
@@ -1442,29 +1452,31 @@
       </div>
       <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方：離散と連続のペア</p>
-        <table>
-          <tr>
-            <td><strong><strong>意味</strong></strong></td>
-            <td><strong><strong>離散</strong></strong></td>
-            <td><strong><strong>連続</strong></strong></td>
-          </tr>
-          <tr>
-            <td>1回目までの待ち</td>
-            <td>幾何分布</td>
-            <td>指数分布</td>
-          </tr>
-          <tr>
-            <td><math><mi displaystyle="true">𝑟</mi></math>回目までの待ち</td>
-            <td>負の二項分布</td>
-            <td><math><mi mathvariant="normal" displaystyle="true">Γ</mi></math>分布</td>
-          </tr>
-          <tr>
-            <td>無記憶性をもつ</td>
-            <td>幾何分布</td>
-            <td>指数分布</td>
-          </tr>
-        </table>
-        <p>離散の「回数」を連続の「時間」に置き換えると、ちょうど対応する分布になる。</p>
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <td><strong><strong>意味</strong></strong></td>
+              <td><strong><strong>離散</strong></strong></td>
+              <td><strong><strong>連続</strong></strong></td>
+            </tr>
+            <tr>
+              <td>1回目までの待ち</td>
+              <td>幾何分布</td>
+              <td>指数分布</td>
+            </tr>
+            <tr>
+              <td><math><mi displaystyle="true">𝑟</mi></math>回目までの待ち</td>
+              <td>負の二項分布</td>
+              <td><math><mi mathvariant="normal" displaystyle="true">Γ</mi></math>分布</td>
+            </tr>
+            <tr>
+              <td>無記憶性をもつ</td>
+              <td>幾何分布</td>
+              <td>指数分布</td>
+            </tr>
+          </table>
+        </div>
+        離散の「回数」を連続の「時間」に置き換えると、ちょうど対応する分布になる。
       </div>
       <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方：「足すと同じ分布」になるもの（再生性）</p>

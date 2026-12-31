@@ -51,6 +51,8 @@
       background-color: "white",
       margin: ".5em",
       padding: ".5em",
+      max-width: "calc(100% - 1em)",
+      box-sizing: "border-box",
       overflow-x: "auto",
       display: "inline-block",
     ),

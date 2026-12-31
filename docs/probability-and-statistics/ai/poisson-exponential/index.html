@@ -20,11 +20,13 @@
       p{text-align: justify;}
       math{font-family: 'Noto Sans Math', 'Noto Sans JP', 'Noto Emoji', math; padding: 1pt;}
       math[display='block']{flex-grow: 1; flex-shrink: 1; overflow-x: auto;}
+      .math-block{max-width: 100%; overflow-x: auto; overflow-y: hidden;}
       mtable, mrow{width: max-content;}
       code{font-family: 'Noto Sans Mono', 'Noto Sans JP', 'Noto Emoji', monospace;}
       math, pre{overflow-x: auto; overflow-y: hidden; max-width: 100%;}
       a{text-decoration: none; display: inline-block; border-bottom: 1pt currentColor solid;}
-      li{overflow-x: auto;}
+      li, p, dd{overflow-x: auto;}
+      .table-wrap{max-width: 100%; overflow-x: auto;}
       li p:first-child{display: inline;}
       ol{list-style-type: none; counter-reset: dec;}
       ol > li{counter-increment: dec;}
@@ -160,32 +162,34 @@
       <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義：ポアソン過程</p>
         <p>事象が起こる時刻を早い順に<math><mn displaystyle="true">0</mn><mo displaystyle="true">&lt;</mo><msub displaystyle="true"><mi>𝑆</mi><mn>1</mn></msub><mo displaystyle="true">&lt;</mo><msub displaystyle="true"><mi>𝑆</mi><mn>2</mn></msub><mo displaystyle="true">&lt;</mo><mi displaystyle="true">⋯</mi></math>とし、時刻<math><mi displaystyle="true">𝑡</mi></math>までに起こった事象の個数を</p>
-        <math display="block">
-          <mi>𝐴</mi>
-          <mrow>
-            <mo>(</mo>
-            <mi>𝑡</mi>
-            <mo>)</mo>
-          </mrow>
-          <mo>=</mo>
-          <mi>#</mi>
-          <mrow>
-            <mo>{</mo>
+        <div class="math-block">
+          <math display="block">
+            <mi>𝐴</mi>
             <mrow>
-              <mi>𝑖</mi>
-              <mo>≥</mo>
-              <mn>1</mn>
-              <mo fence="false" stretchy="true" symmetric="true">|</mo>
-              <msub>
-                <mi>𝑆</mi>
-                <mi>𝑖</mi>
-              </msub>
-              <mo>≤</mo>
+              <mo>(</mo>
               <mi>𝑡</mi>
+              <mo>)</mo>
             </mrow>
-            <mo>}</mo>
-          </mrow>
-        </math>
+            <mo>=</mo>
+            <mi>#</mi>
+            <mrow>
+              <mo>{</mo>
+              <mrow>
+                <mi>𝑖</mi>
+                <mo>≥</mo>
+                <mn>1</mn>
+                <mo fence="false" stretchy="true" symmetric="true">|</mo>
+                <msub>
+                  <mi>𝑆</mi>
+                  <mi>𝑖</mi>
+                </msub>
+                <mo>≤</mo>
+                <mi>𝑡</mi>
+              </mrow>
+              <mo>}</mo>
+            </mrow>
+          </math>
+        </div>
         <p>で表す（<math><mi displaystyle="true">#</mi><mi displaystyle="true">𝑋</mi></math>は集合<math><mi displaystyle="true">𝑋</mi></math>の要素の個数）。区間<math><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑠</mi><mo>,</mo><mi>𝑠</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>𝑡</mi></mrow><mo>]</mo></mrow></math>に起こる回数は<math><mi displaystyle="true">𝐴</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑠</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>𝑡</mi></mrow><mo>)</mo></mrow><mo displaystyle="true">−</mo><mi displaystyle="true">𝐴</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑠</mi><mo>)</mo></mrow></math>である。 また、事象と事象の間隔を<math><msub displaystyle="true"><mi>𝑇</mi><mi>𝑛</mi></msub><mo displaystyle="true">=</mo><msub displaystyle="true"><mi>𝑆</mi><mi>𝑛</mi></msub><mo displaystyle="true">−</mo><msub displaystyle="true"><mi>𝑆</mi><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math>（<math><msub displaystyle="true"><mi>𝑆</mi><mn>0</mn></msub><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>）とする。</p>
         <p><math><mi displaystyle="true">𝜆</mi><mo displaystyle="true">></mo><mn displaystyle="true">0</mn></math>について、次の3つを満たすとき、これを<strong><strong>発生率<math><mi displaystyle="true">𝜆</mi></math>のポアソン過程</strong></strong>という。</p>
         <ol>
@@ -193,88 +197,90 @@
           <li><strong><strong>定常性</strong></strong>：<math><mi displaystyle="true">𝐴</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑠</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>𝑡</mi></mrow><mo>)</mo></mrow><mo displaystyle="true">−</mo><mi displaystyle="true">𝐴</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑠</mi><mo>)</mo></mrow></math>の分布は<math><mi displaystyle="true">𝑠</mi></math>によらず、区間の長さ<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>だけで決まる</li>
           <li>
             <p><strong><strong>稀少性</strong></strong>：<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi><mo stretchy="false" displaystyle="true">→</mo><mn displaystyle="true">0</mn></math>のとき</p>
-            <math display="block">
-              <mo lspace="0em" rspace="0em">Pr</mo>
-              <mrow>
-                <mo>{</mo>
+            <div class="math-block">
+              <math display="block">
+                <mo lspace="0em" rspace="0em">Pr</mo>
                 <mrow>
-                  <mi>𝐴</mi>
+                  <mo>{</mo>
                   <mrow>
-                    <mo>(</mo>
+                    <mi>𝐴</mi>
                     <mrow>
-                      <mi>𝑠</mi>
-                      <mo>+</mo>
-                      <mi mathvariant="normal">Δ</mi>
-                      <mi>𝑡</mi>
+                      <mo>(</mo>
+                      <mrow>
+                        <mi>𝑠</mi>
+                        <mo>+</mo>
+                        <mi mathvariant="normal">Δ</mi>
+                        <mi>𝑡</mi>
+                      </mrow>
+                      <mo>)</mo>
                     </mrow>
-                    <mo>)</mo>
-                  </mrow>
-                  <mo>−</mo>
-                  <mi>𝐴</mi>
-                  <mrow>
-                    <mo>(</mo>
-                    <mi>𝑠</mi>
-                    <mo>)</mo>
-                  </mrow>
-                  <mo>=</mo>
-                  <mn>1</mn>
-                </mrow>
-                <mo>}</mo>
-              </mrow>
-              <mo>=</mo>
-              <mi>𝜆</mi>
-              <mi mathvariant="normal">Δ</mi>
-              <mi>𝑡</mi>
-              <mo>+</mo>
-              <mi>𝑜</mi>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
-              <mo rspace="0em">,</mo>
-              <mspace width="2em"/>
-              <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
-              <mrow>
-                <mo>{</mo>
-                <mrow>
-                  <mi>𝐴</mi>
-                  <mrow>
-                    <mo>(</mo>
+                    <mo>−</mo>
+                    <mi>𝐴</mi>
                     <mrow>
+                      <mo>(</mo>
                       <mi>𝑠</mi>
-                      <mo>+</mo>
-                      <mi mathvariant="normal">Δ</mi>
-                      <mi>𝑡</mi>
+                      <mo>)</mo>
                     </mrow>
-                    <mo>)</mo>
+                    <mo>=</mo>
+                    <mn>1</mn>
                   </mrow>
-                  <mo>−</mo>
-                  <mi>𝐴</mi>
-                  <mrow>
-                    <mo>(</mo>
-                    <mi>𝑠</mi>
-                    <mo>)</mo>
-                  </mrow>
-                  <mo>≥</mo>
-                  <mn>2</mn>
+                  <mo>}</mo>
                 </mrow>
-                <mo>}</mo>
-              </mrow>
-              <mo>=</mo>
-              <mi>𝑜</mi>
-              <mrow>
-                <mo>(</mo>
+                <mo>=</mo>
+                <mi>𝜆</mi>
+                <mi mathvariant="normal">Δ</mi>
+                <mi>𝑡</mi>
+                <mo>+</mo>
+                <mi>𝑜</mi>
                 <mrow>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
+                  <mo>(</mo>
+                  <mrow>
+                    <mi mathvariant="normal">Δ</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                  <mo>)</mo>
                 </mrow>
-                <mo>)</mo>
-              </mrow>
-            </math>
+                <mo rspace="0em">,</mo>
+                <mspace width="2em"/>
+                <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
+                <mrow>
+                  <mo>{</mo>
+                  <mrow>
+                    <mi>𝐴</mi>
+                    <mrow>
+                      <mo>(</mo>
+                      <mrow>
+                        <mi>𝑠</mi>
+                        <mo>+</mo>
+                        <mi mathvariant="normal">Δ</mi>
+                        <mi>𝑡</mi>
+                      </mrow>
+                      <mo>)</mo>
+                    </mrow>
+                    <mo>−</mo>
+                    <mi>𝐴</mi>
+                    <mrow>
+                      <mo>(</mo>
+                      <mi>𝑠</mi>
+                      <mo>)</mo>
+                    </mrow>
+                    <mo>≥</mo>
+                    <mn>2</mn>
+                  </mrow>
+                  <mo>}</mo>
+                </mrow>
+                <mo>=</mo>
+                <mi>𝑜</mi>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mi mathvariant="normal">Δ</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+              </math>
+            </div>
           </li>
         </ol>
         <p>ここで<math><mi displaystyle="true">𝑜</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi mathvariant="normal">Δ</mi><mi>𝑡</mi></mrow><mo>)</mo></mrow></math>は、<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi><mo stretchy="false" displaystyle="true">→</mo><mn displaystyle="true">0</mn></math>のとき<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>より速く<math><mn displaystyle="true">0</mn></math>に近づく量（<math><mi displaystyle="true">𝑜</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi mathvariant="normal">Δ</mi><mi>𝑡</mi></mrow><mo>)</mo></mrow><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi><mo stretchy="false" displaystyle="true">→</mo><mn displaystyle="true">0</mn></math>）を表す。</p>
@@ -325,7 +331,7 @@
       <h3 id="loc-3">2.1. 方法1：二項分布の極限</h3>
       <p>時間<math><mrow displaystyle="true"><mo>[</mo><mrow><mn>0</mn><mo>,</mo><mi>𝑡</mi></mrow><mo>]</mo></mrow></math>を<math><mi displaystyle="true">𝑛</mi></math>等分し、長さ<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝑡</mi><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><mi displaystyle="true">𝑛</mi></math>の小区間<math><mi displaystyle="true">𝑛</mi></math>個に分ける。 <math><mi displaystyle="true">𝑛</mi></math>が十分大きければ（<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>が十分小さければ）、各小区間で起こるのは高々<math><mn displaystyle="true">1</mn></math>回で、その確率は稀少性から<math><mi displaystyle="true">𝑝</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝜆</mi><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝜆</mi><mo form="prefix" stretchy="false" displaystyle="true">(</mo><mi displaystyle="true">𝑡</mi><mi displaystyle="true">/</mi><mi displaystyle="true">𝑛</mi><mo stretchy="false" displaystyle="true">)</mo></math>（発生率 × 時間の長さ）とみなせる。 独立性・定常性から各小区間は独立な同じベルヌーイ試行なので、<math><mi displaystyle="true">𝐴</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow></math>は近似的に<math><mtext displaystyle="true">𝐵𝑖𝑛</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>,</mo><mi>𝜆</mi><mo form="prefix" stretchy="false">(</mo><mi>𝑡</mi><mi>/</mi><mi>𝑛</mi><mo stretchy="false">)</mo></mrow><mo>)</mo></mrow></math>に従う。</p>
       <figure>
-        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; overflow-x: auto; display: inline-block;">
+        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; max-width: calc(100% - 1em); box-sizing: border-box; overflow-x: auto; display: inline-block;">
           <svg style="overflow: visible; width: 31.042827487em; height: 9.876992663em; display: block" viewBox="0 0 341.471102362 108.646919291" width="341.471102362pt" height="108.646919291pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
             <g>
               <path fill="none" stroke="#6e6e6e" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(44.303149606 3.05625)" d="M 0 0m 0 0h 206.641662618"/>
@@ -913,155 +919,123 @@
       </figure>
       <p><math><mi displaystyle="true">𝑛</mi></math>が小さいと、<math><mn displaystyle="true">1</mn></math>つの小区間に<math><mn displaystyle="true">2</mn></math>回以上入ってしまい（赤枠）、回数を少なく数えてしまう。 しかし稀少性から、小区間に<math><mn displaystyle="true">2</mn></math>回以上入る確率は<math><mi displaystyle="true">𝑜</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi mathvariant="normal">Δ</mi><mi>𝑡</mi></mrow><mo>)</mo></mrow></math>で、<math><mi displaystyle="true">𝑛</mi></math>を大きくすると無視できるようになる。</p>
       <p><math><mi displaystyle="true">𝑛</mi><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝑡</mi></math>に注意して<math><mi displaystyle="true">𝑛</mi><mo stretchy="false" displaystyle="true">→</mo><mi displaystyle="true">∞</mi></math>（すなわち<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi><mo stretchy="false" displaystyle="true">→</mo><mn displaystyle="true">0</mn></math>）とすると</p>
-      <math display="block">
-        <mtable class="multiline-equation aligned">
-          <mtr>
-            <mtd>
-              <mrow>
-                <mo>(</mo>
-                <mfrac linethickness="0">
-                  <mi>𝑛</mi>
-                  <mi>𝑘</mi>
-                </mfrac>
-                <mo>)</mo>
-              </mrow>
-              <msup>
-                <mi>𝑝</mi>
-                <mi>𝑘</mi>
-              </msup>
-              <msup>
+      <div class="math-block">
+        <math display="block">
+          <mtable class="multiline-equation aligned">
+            <mtr>
+              <mtd>
                 <mrow>
                   <mo>(</mo>
-                  <mrow>
-                    <mn>1</mn>
-                    <mo>−</mo>
-                    <mi>𝑝</mi>
-                  </mrow>
+                  <mfrac linethickness="0">
+                    <mi>𝑛</mi>
+                    <mi>𝑘</mi>
+                  </mfrac>
                   <mo>)</mo>
                 </mrow>
-                <mrow>
-                  <mi>𝑛</mi>
-                  <mo lspace="0em" rspace="0em">−</mo>
-                  <mi>𝑘</mi>
-                </mrow>
-              </msup>
-            </mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <mrow>
-                <mo>(</mo>
-                <mfrac linethickness="0">
-                  <mi>𝑛</mi>
-                  <mi>𝑘</mi>
-                </mfrac>
-                <mo>)</mo>
-              </mrow>
-              <msup>
-                <mrow>
-                  <mo>(</mo>
-                  <mrow>
-                    <mi>𝜆</mi>
-                    <mi mathvariant="normal">Δ</mi>
-                    <mi>𝑡</mi>
-                  </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mi>𝑘</mi>
-              </msup>
-              <msup>
-                <mrow>
-                  <mo>(</mo>
-                  <mrow>
-                    <mn>1</mn>
-                    <mo>−</mo>
-                    <mi>𝜆</mi>
-                    <mi mathvariant="normal">Δ</mi>
-                    <mi>𝑡</mi>
-                  </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mrow>
-                  <mi>𝑛</mi>
-                  <mo lspace="0em" rspace="0em">−</mo>
-                  <mi>𝑘</mi>
-                </mrow>
-              </msup>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd></mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <mfrac>
                 <msup>
-                  <mi>𝜆</mi>
+                  <mi>𝑝</mi>
                   <mi>𝑘</mi>
                 </msup>
-                <mrow>
-                  <mi>𝑘</mi>
-                  <mo>!</mo>
-                </mrow>
-              </mfrac>
-              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
-              <munder>
-                <munder accentunder="true">
-                  <mrow>
-                    <mi>𝑛</mi>
-                    <mi mathvariant="normal">Δ</mi>
-                    <mi>𝑡</mi>
-                    <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
-                    <mrow>
-                      <mo>(</mo>
-                      <mrow>
-                        <mi>𝑛</mi>
-                        <mo>−</mo>
-                        <mn>1</mn>
-                      </mrow>
-                      <mo>)</mo>
-                    </mrow>
-                    <mi mathvariant="normal">Δ</mi>
-                    <mi>𝑡</mi>
-                    <mi>⋯</mi>
-                    <mrow>
-                      <mo>(</mo>
-                      <mrow>
-                        <mi>𝑛</mi>
-                        <mo>−</mo>
-                        <mi>𝑘</mi>
-                        <mo>+</mo>
-                        <mn>1</mn>
-                      </mrow>
-                      <mo>)</mo>
-                    </mrow>
-                    <mi mathvariant="normal">Δ</mi>
-                    <mi>𝑡</mi>
-                  </mrow>
-                  <mo>⏟</mo>
-                </munder>
-                <mrow>
-                  <mo form="infix" lspace="0em" rspace="0em">=</mo>
-                  <mi>𝑡</mi>
+                <msup>
                   <mrow>
                     <mo>(</mo>
                     <mrow>
-                      <mi>𝑡</mi>
-                      <mo lspace="0em" rspace="0em">−</mo>
+                      <mn>1</mn>
+                      <mo>−</mo>
+                      <mi>𝑝</mi>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                  <mrow>
+                    <mi>𝑛</mi>
+                    <mo lspace="0em" rspace="0em">−</mo>
+                    <mi>𝑘</mi>
+                  </mrow>
+                </msup>
+              </mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <mrow>
+                  <mo>(</mo>
+                  <mfrac linethickness="0">
+                    <mi>𝑛</mi>
+                    <mi>𝑘</mi>
+                  </mfrac>
+                  <mo>)</mo>
+                </mrow>
+                <msup>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <mi>𝜆</mi>
                       <mi mathvariant="normal">Δ</mi>
                       <mi>𝑡</mi>
                     </mrow>
                     <mo>)</mo>
                   </mrow>
-                  <mi>⋯</mi>
+                  <mi>𝑘</mi>
+                </msup>
+                <msup>
                   <mrow>
                     <mo>(</mo>
                     <mrow>
+                      <mn>1</mn>
+                      <mo>−</mo>
+                      <mi>𝜆</mi>
+                      <mi mathvariant="normal">Δ</mi>
                       <mi>𝑡</mi>
-                      <mo lspace="0em" rspace="0em">−</mo>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                  <mrow>
+                    <mi>𝑛</mi>
+                    <mo lspace="0em" rspace="0em">−</mo>
+                    <mi>𝑘</mi>
+                  </mrow>
+                </msup>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd></mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <mfrac>
+                  <msup>
+                    <mi>𝜆</mi>
+                    <mi>𝑘</mi>
+                  </msup>
+                  <mrow>
+                    <mi>𝑘</mi>
+                    <mo>!</mo>
+                  </mrow>
+                </mfrac>
+                <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
+                <munder>
+                  <munder accentunder="true">
+                    <mrow>
+                      <mi>𝑛</mi>
+                      <mi mathvariant="normal">Δ</mi>
+                      <mi>𝑡</mi>
+                      <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
                       <mrow>
                         <mo>(</mo>
                         <mrow>
+                          <mi>𝑛</mi>
+                          <mo>−</mo>
+                          <mn>1</mn>
+                        </mrow>
+                        <mo>)</mo>
+                      </mrow>
+                      <mi mathvariant="normal">Δ</mi>
+                      <mi>𝑡</mi>
+                      <mi>⋯</mi>
+                      <mrow>
+                        <mo>(</mo>
+                        <mrow>
+                          <mi>𝑛</mi>
+                          <mo>−</mo>
                           <mi>𝑘</mi>
-                          <mo lspace="0em" rspace="0em">−</mo>
+                          <mo>+</mo>
                           <mn>1</mn>
                         </mrow>
                         <mo>)</mo>
@@ -1069,69 +1043,16 @@
                       <mi mathvariant="normal">Δ</mi>
                       <mi>𝑡</mi>
                     </mrow>
-                    <mo>)</mo>
-                  </mrow>
-                </mrow>
-              </munder>
-              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
-              <msup>
-                <mrow>
-                  <mo>(</mo>
+                    <mo>⏟</mo>
+                  </munder>
                   <mrow>
-                    <mn>1</mn>
-                    <mo>−</mo>
-                    <mi>𝜆</mi>
-                    <mi mathvariant="normal">Δ</mi>
-                    <mi>𝑡</mi>
-                  </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mi>𝑛</mi>
-              </msup>
-              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
-              <msup>
-                <mrow>
-                  <mo>(</mo>
-                  <mrow>
-                    <mn>1</mn>
-                    <mo>−</mo>
-                    <mi>𝜆</mi>
-                    <mi mathvariant="normal">Δ</mi>
-                    <mi>𝑡</mi>
-                  </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mrow>
-                  <mo>−</mo>
-                  <mi>𝑘</mi>
-                </mrow>
-              </msup>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd></mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <mfrac>
-                <msup>
-                  <mi>𝜆</mi>
-                  <mi>𝑘</mi>
-                </msup>
-                <mrow>
-                  <mi>𝑘</mi>
-                  <mo>!</mo>
-                </mrow>
-              </mfrac>
-              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
-              <munder>
-                <munder accentunder="true">
-                  <mrow>
+                    <mo form="infix" lspace="0em" rspace="0em">=</mo>
                     <mi>𝑡</mi>
                     <mrow>
                       <mo>(</mo>
                       <mrow>
                         <mi>𝑡</mi>
-                        <mo>−</mo>
+                        <mo lspace="0em" rspace="0em">−</mo>
                         <mi mathvariant="normal">Δ</mi>
                         <mi>𝑡</mi>
                       </mrow>
@@ -1142,12 +1063,12 @@
                       <mo>(</mo>
                       <mrow>
                         <mi>𝑡</mi>
-                        <mo>−</mo>
+                        <mo lspace="0em" rspace="0em">−</mo>
                         <mrow>
                           <mo>(</mo>
                           <mrow>
                             <mi>𝑘</mi>
-                            <mo>−</mo>
+                            <mo lspace="0em" rspace="0em">−</mo>
                             <mn>1</mn>
                           </mrow>
                           <mo>)</mo>
@@ -1158,116 +1079,203 @@
                       <mo>)</mo>
                     </mrow>
                   </mrow>
-                  <mo>⏟</mo>
                 </munder>
-                <mrow>
-                  <mo form="infix" lspace="0em" rspace="0em" stretchy="false">→</mo>
-                  <msup>
-                    <mi>𝑡</mi>
-                    <mi>𝑘</mi>
-                  </msup>
-                </mrow>
-              </munder>
-              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
-              <munder>
-                <munder accentunder="true">
-                  <msup>
-                    <mrow>
-                      <mo>(</mo>
-                      <mrow>
-                        <mn>1</mn>
-                        <mo>−</mo>
-                        <mi>𝜆</mi>
-                        <mi mathvariant="normal">Δ</mi>
-                        <mi>𝑡</mi>
-                      </mrow>
-                      <mo>)</mo>
-                    </mrow>
-                    <mrow>
-                      <mi>𝑡</mi>
-                      <mspace width="0.2222em"/>
-                      <mtext>/</mtext>
-                      <mspace width="0.2222em"/>
-                      <mi mathvariant="normal">Δ</mi>
-                      <mi>𝑡</mi>
-                    </mrow>
-                  </msup>
-                  <mo>⏟</mo>
-                </munder>
-                <mrow>
-                  <mo form="infix" lspace="0em" rspace="0em" stretchy="false">→</mo>
-                  <msup>
-                    <mi>𝑒</mi>
-                    <mrow>
-                      <mo>−</mo>
-                      <mi>𝜆</mi>
-                      <mi>𝑡</mi>
-                    </mrow>
-                  </msup>
-                </mrow>
-              </munder>
-              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
-              <munder>
-                <munder accentunder="true">
-                  <msup>
-                    <mrow>
-                      <mo>(</mo>
-                      <mrow>
-                        <mn>1</mn>
-                        <mo>−</mo>
-                        <mi>𝜆</mi>
-                        <mi mathvariant="normal">Δ</mi>
-                        <mi>𝑡</mi>
-                      </mrow>
-                      <mo>)</mo>
-                    </mrow>
-                    <mrow>
-                      <mo>−</mo>
-                      <mi>𝑘</mi>
-                    </mrow>
-                  </msup>
-                  <mo>⏟</mo>
-                </munder>
-                <mrow>
-                  <mo form="infix" lspace="0em" rspace="0em" stretchy="false">→</mo>
-                  <mn>1</mn>
-                </mrow>
-              </munder>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd></mtd>
-            <mtd>
-              <mo form="infix" stretchy="false">→</mo>
-              <mfrac>
+                <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
                 <msup>
                   <mrow>
                     <mo>(</mo>
                     <mrow>
+                      <mn>1</mn>
+                      <mo>−</mo>
                       <mi>𝜆</mi>
+                      <mi mathvariant="normal">Δ</mi>
                       <mi>𝑡</mi>
                     </mrow>
                     <mo>)</mo>
                   </mrow>
-                  <mi>𝑘</mi>
+                  <mi>𝑛</mi>
                 </msup>
-                <mrow>
-                  <mi>𝑘</mi>
-                  <mo>!</mo>
-                </mrow>
-              </mfrac>
-              <msup>
-                <mi>𝑒</mi>
-                <mrow>
-                  <mo>−</mo>
-                  <mi>𝜆</mi>
-                  <mi>𝑡</mi>
-                </mrow>
-              </msup>
-            </mtd>
-          </mtr>
-        </mtable>
-      </math>
+                <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
+                <msup>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <mn>1</mn>
+                      <mo>−</mo>
+                      <mi>𝜆</mi>
+                      <mi mathvariant="normal">Δ</mi>
+                      <mi>𝑡</mi>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                  <mrow>
+                    <mo>−</mo>
+                    <mi>𝑘</mi>
+                  </mrow>
+                </msup>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd></mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <mfrac>
+                  <msup>
+                    <mi>𝜆</mi>
+                    <mi>𝑘</mi>
+                  </msup>
+                  <mrow>
+                    <mi>𝑘</mi>
+                    <mo>!</mo>
+                  </mrow>
+                </mfrac>
+                <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
+                <munder>
+                  <munder accentunder="true">
+                    <mrow>
+                      <mi>𝑡</mi>
+                      <mrow>
+                        <mo>(</mo>
+                        <mrow>
+                          <mi>𝑡</mi>
+                          <mo>−</mo>
+                          <mi mathvariant="normal">Δ</mi>
+                          <mi>𝑡</mi>
+                        </mrow>
+                        <mo>)</mo>
+                      </mrow>
+                      <mi>⋯</mi>
+                      <mrow>
+                        <mo>(</mo>
+                        <mrow>
+                          <mi>𝑡</mi>
+                          <mo>−</mo>
+                          <mrow>
+                            <mo>(</mo>
+                            <mrow>
+                              <mi>𝑘</mi>
+                              <mo>−</mo>
+                              <mn>1</mn>
+                            </mrow>
+                            <mo>)</mo>
+                          </mrow>
+                          <mi mathvariant="normal">Δ</mi>
+                          <mi>𝑡</mi>
+                        </mrow>
+                        <mo>)</mo>
+                      </mrow>
+                    </mrow>
+                    <mo>⏟</mo>
+                  </munder>
+                  <mrow>
+                    <mo form="infix" lspace="0em" rspace="0em" stretchy="false">→</mo>
+                    <msup>
+                      <mi>𝑡</mi>
+                      <mi>𝑘</mi>
+                    </msup>
+                  </mrow>
+                </munder>
+                <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
+                <munder>
+                  <munder accentunder="true">
+                    <msup>
+                      <mrow>
+                        <mo>(</mo>
+                        <mrow>
+                          <mn>1</mn>
+                          <mo>−</mo>
+                          <mi>𝜆</mi>
+                          <mi mathvariant="normal">Δ</mi>
+                          <mi>𝑡</mi>
+                        </mrow>
+                        <mo>)</mo>
+                      </mrow>
+                      <mrow>
+                        <mi>𝑡</mi>
+                        <mspace width="0.2222em"/>
+                        <mtext>/</mtext>
+                        <mspace width="0.2222em"/>
+                        <mi mathvariant="normal">Δ</mi>
+                        <mi>𝑡</mi>
+                      </mrow>
+                    </msup>
+                    <mo>⏟</mo>
+                  </munder>
+                  <mrow>
+                    <mo form="infix" lspace="0em" rspace="0em" stretchy="false">→</mo>
+                    <msup>
+                      <mi>𝑒</mi>
+                      <mrow>
+                        <mo>−</mo>
+                        <mi>𝜆</mi>
+                        <mi>𝑡</mi>
+                      </mrow>
+                    </msup>
+                  </mrow>
+                </munder>
+                <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
+                <munder>
+                  <munder accentunder="true">
+                    <msup>
+                      <mrow>
+                        <mo>(</mo>
+                        <mrow>
+                          <mn>1</mn>
+                          <mo>−</mo>
+                          <mi>𝜆</mi>
+                          <mi mathvariant="normal">Δ</mi>
+                          <mi>𝑡</mi>
+                        </mrow>
+                        <mo>)</mo>
+                      </mrow>
+                      <mrow>
+                        <mo>−</mo>
+                        <mi>𝑘</mi>
+                      </mrow>
+                    </msup>
+                    <mo>⏟</mo>
+                  </munder>
+                  <mrow>
+                    <mo form="infix" lspace="0em" rspace="0em" stretchy="false">→</mo>
+                    <mn>1</mn>
+                  </mrow>
+                </munder>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd></mtd>
+              <mtd>
+                <mo form="infix" stretchy="false">→</mo>
+                <mfrac>
+                  <msup>
+                    <mrow>
+                      <mo>(</mo>
+                      <mrow>
+                        <mi>𝜆</mi>
+                        <mi>𝑡</mi>
+                      </mrow>
+                      <mo>)</mo>
+                    </mrow>
+                    <mi>𝑘</mi>
+                  </msup>
+                  <mrow>
+                    <mi>𝑘</mi>
+                    <mo>!</mo>
+                  </mrow>
+                </mfrac>
+                <msup>
+                  <mi>𝑒</mi>
+                  <mrow>
+                    <mo>−</mo>
+                    <mi>𝜆</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                </msup>
+              </mtd>
+            </mtr>
+          </mtable>
+        </math>
+      </div>
       <p>となる。</p>
       <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方</p>
@@ -1278,21 +1286,340 @@
       </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理</p>
-        <math display="block">
-          <mo lspace="0em" rspace="0em">Pr</mo>
-          <mrow>
-            <mo>{</mo>
+        <div class="math-block">
+          <math display="block">
+            <mo lspace="0em" rspace="0em">Pr</mo>
             <mrow>
-              <mi>𝐴</mi>
+              <mo>{</mo>
+              <mrow>
+                <mi>𝐴</mi>
+                <mrow>
+                  <mo>(</mo>
+                  <mi>𝑡</mi>
+                  <mo>)</mo>
+                </mrow>
+                <mo>=</mo>
+                <mi>𝑘</mi>
+              </mrow>
+              <mo>}</mo>
+            </mrow>
+            <mo>=</mo>
+            <mfrac>
+              <msup>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mi>𝜆</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+                <mi>𝑘</mi>
+              </msup>
+              <mrow>
+                <mi>𝑘</mi>
+                <mo>!</mo>
+              </mrow>
+            </mfrac>
+            <msup>
+              <mi>𝑒</mi>
+              <mrow>
+                <mo>−</mo>
+                <mi>𝜆</mi>
+                <mi>𝑡</mi>
+              </mrow>
+            </msup>
+            <mspace width="2em"/>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <mi>𝑘</mi>
+                <mo>=</mo>
+                <mn>0</mn>
+                <mo>,</mo>
+                <mn>1</mn>
+                <mo>,</mo>
+                <mn>2</mn>
+                <mo>,</mo>
+                <mi>…</mi>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+          </math>
+        </div>
+        すなわち<math>
+          <mi displaystyle="true">𝐴</mi>
+          <mrow displaystyle="true">
+            <mo>(</mo>
+            <mi>𝑡</mi>
+            <mo>)</mo>
+          </mrow>
+          <mo displaystyle="true">∼</mo>
+          <mtext displaystyle="true">𝑃𝑜</mtext>
+          <mrow displaystyle="true">
+            <mo>(</mo>
+            <mrow>
+              <mi>𝜆</mi>
+              <mi>𝑡</mi>
+            </mrow>
+            <mo>)</mo>
+          </mrow>
+        </math>。とくに長さ<math>
+          <mn displaystyle="true">1</mn>
+        </math>の時間に起こる回数は<math>
+          <mtext displaystyle="true">𝑃𝑜</mtext>
+          <mrow displaystyle="true">
+            <mo>(</mo>
+            <mi>𝜆</mi>
+            <mo>)</mo>
+          </mrow>
+        </math>に従う。
+      </div>
+      <h3 id="loc-4">2.2. 方法2：微分方程式（別解）</h3>
+      <p>時刻<math><mi displaystyle="true">𝑡</mi></math>から<math><mi displaystyle="true">𝑡</mi><mo displaystyle="true">+</mo><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>の間に何回起こるかで場合分けする。独立性と稀少性から</p>
+      <div class="math-block">
+        <math display="block">
+          <mtable class="multiline-equation aligned">
+            <mtr>
+              <mtd>
+                <msub>
+                  <mi>𝑃</mi>
+                  <mn>0</mn>
+                </msub>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mi>𝑡</mi>
+                    <mo>+</mo>
+                    <mi mathvariant="normal">Δ</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+              </mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <msub>
+                  <mi>𝑃</mi>
+                  <mn>0</mn>
+                </msub>
+                <mrow>
+                  <mo>(</mo>
+                  <mi>𝑡</mi>
+                  <mo>)</mo>
+                </mrow>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mn>1</mn>
+                    <mo>−</mo>
+                    <mi>𝜆</mi>
+                    <mi mathvariant="normal">Δ</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+                <mo>+</mo>
+                <mi>𝑜</mi>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mi mathvariant="normal">Δ</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <msub>
+                  <mi>𝑃</mi>
+                  <mi>𝑘</mi>
+                </msub>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mi>𝑡</mi>
+                    <mo>+</mo>
+                    <mi mathvariant="normal">Δ</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+              </mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <msub>
+                  <mi>𝑃</mi>
+                  <mi>𝑘</mi>
+                </msub>
+                <mrow>
+                  <mo>(</mo>
+                  <mi>𝑡</mi>
+                  <mo>)</mo>
+                </mrow>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mn>1</mn>
+                    <mo>−</mo>
+                    <mi>𝜆</mi>
+                    <mi mathvariant="normal">Δ</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+                <mo>+</mo>
+                <msub>
+                  <mi>𝑃</mi>
+                  <mrow>
+                    <mi>𝑘</mi>
+                    <mo lspace="0em" rspace="0em">−</mo>
+                    <mn>1</mn>
+                  </mrow>
+                </msub>
+                <mrow>
+                  <mo>(</mo>
+                  <mi>𝑡</mi>
+                  <mo>)</mo>
+                </mrow>
+                <mi>𝜆</mi>
+                <mi mathvariant="normal">Δ</mi>
+                <mi>𝑡</mi>
+                <mo>+</mo>
+                <mi>𝑜</mi>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mi mathvariant="normal">Δ</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+                <mspace width="2em"/>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mi>𝑘</mi>
+                    <mo>≥</mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+              </mtd>
+            </mtr>
+          </mtable>
+        </math>
+      </div>
+      <p>移項して<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>で割り、<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi><mo stretchy="false" displaystyle="true">→</mo><mn displaystyle="true">0</mn></math>とすると</p>
+      <div class="math-block">
+        <math display="block">
+          <msubsup>
+            <mi>𝑃</mi>
+            <mn>0</mn>
+            <mo>′</mo>
+          </msubsup>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝑡</mi>
+            <mo>)</mo>
+          </mrow>
+          <mo>=</mo>
+          <mo form="prefix">−</mo>
+          <mi>𝜆</mi>
+          <msub>
+            <mi>𝑃</mi>
+            <mn>0</mn>
+          </msub>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝑡</mi>
+            <mo>)</mo>
+          </mrow>
+          <mo rspace="0em">,</mo>
+          <mspace width="2em"/>
+          <msubsup>
+            <mi>𝑃</mi>
+            <mi>𝑘</mi>
+            <mo>′</mo>
+          </msubsup>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝑡</mi>
+            <mo>)</mo>
+          </mrow>
+          <mo>=</mo>
+          <mo form="prefix">−</mo>
+          <mi>𝜆</mi>
+          <msub>
+            <mi>𝑃</mi>
+            <mi>𝑘</mi>
+          </msub>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝑡</mi>
+            <mo>)</mo>
+          </mrow>
+          <mo>+</mo>
+          <mi>𝜆</mi>
+          <msub>
+            <mi>𝑃</mi>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo lspace="0em" rspace="0em">−</mo>
+              <mn>1</mn>
+            </mrow>
+          </msub>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝑡</mi>
+            <mo>)</mo>
+          </mrow>
+        </math>
+      </div>
+      <p>を得る。初期条件は<math><msub displaystyle="true"><mi>𝑃</mi><mn>0</mn></msub><mrow displaystyle="true"><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo displaystyle="true">=</mo><mn displaystyle="true">1</mn></math>、<math><msub displaystyle="true"><mi>𝑃</mi><mi>𝑘</mi></msub><mrow displaystyle="true"><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>（<math><mi displaystyle="true">𝑘</mi><mo displaystyle="true">≥</mo><mn displaystyle="true">1</mn></math>）。</p>
+      <p>1つ目から<math><msub displaystyle="true"><mi>𝑃</mi><mn>0</mn></msub><mrow displaystyle="true"><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow><mo displaystyle="true">=</mo><msup displaystyle="true"><mi>𝑒</mi><mrow><mo>−</mo><mi>𝜆</mi><mi>𝑡</mi></mrow></msup></math>。 2つ目は<math><msub displaystyle="true"><mi>𝑄</mi><mi>𝑘</mi></msub><mrow displaystyle="true"><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow><mo displaystyle="true">=</mo><msup displaystyle="true"><mi>𝑒</mi><mrow><mi>𝜆</mi><mi>𝑡</mi></mrow></msup><msub displaystyle="true"><mi>𝑃</mi><mi>𝑘</mi></msub><mrow displaystyle="true"><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow></math>とおくと<math><msubsup displaystyle="true"><mi>𝑄</mi><mi>𝑘</mi><mo>′</mo></msubsup><mo displaystyle="true">=</mo><mi displaystyle="true">𝜆</mi><msub displaystyle="true"><mi>𝑄</mi><mrow><mi>𝑘</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math>、<math><msub displaystyle="true"><mi>𝑄</mi><mn>0</mn></msub><mo displaystyle="true">=</mo><mn displaystyle="true">1</mn></math>、<math><msub displaystyle="true"><mi>𝑄</mi><mi>𝑘</mi></msub><mrow displaystyle="true"><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>となり、順に積分して</p>
+      <div class="math-block">
+        <math display="block">
+          <msub>
+            <mi>𝑄</mi>
+            <mi>𝑘</mi>
+          </msub>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝑡</mi>
+            <mo>)</mo>
+          </mrow>
+          <mo>=</mo>
+          <mfrac>
+            <msup>
               <mrow>
                 <mo>(</mo>
-                <mi>𝑡</mi>
+                <mrow>
+                  <mi>𝜆</mi>
+                  <mi>𝑡</mi>
+                </mrow>
                 <mo>)</mo>
               </mrow>
-              <mo>=</mo>
               <mi>𝑘</mi>
+            </msup>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo>!</mo>
             </mrow>
-            <mo>}</mo>
+          </mfrac>
+          <mspace width="1em"/>
+          <mo lspace="0em" rspace="0em" stretchy="false">⟹</mo>
+          <mspace width="1em"/>
+          <msub>
+            <mi>𝑃</mi>
+            <mi>𝑘</mi>
+          </msub>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝑡</mi>
+            <mo>)</mo>
           </mrow>
           <mo>=</mo>
           <mfrac>
@@ -1320,296 +1647,11 @@
               <mi>𝑡</mi>
             </mrow>
           </msup>
-          <mspace width="2em"/>
-          <mrow>
-            <mo>(</mo>
-            <mrow>
-              <mi>𝑘</mi>
-              <mo>=</mo>
-              <mn>0</mn>
-              <mo>,</mo>
-              <mn>1</mn>
-              <mo>,</mo>
-              <mn>2</mn>
-              <mo>,</mo>
-              <mi>…</mi>
-            </mrow>
-            <mo>)</mo>
-          </mrow>
         </math>
-        <p>すなわち<math><mi displaystyle="true">𝐴</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow><mo displaystyle="true">∼</mo><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜆</mi><mi>𝑡</mi></mrow><mo>)</mo></mrow></math>。とくに長さ<math><mn displaystyle="true">1</mn></math>の時間に起こる回数は<math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>に従う。</p>
       </div>
-      <h3 id="loc-4">2.2. 方法2：微分方程式（別解）</h3>
-      <p>時刻<math><mi displaystyle="true">𝑡</mi></math>から<math><mi displaystyle="true">𝑡</mi><mo displaystyle="true">+</mo><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>の間に何回起こるかで場合分けする。独立性と稀少性から</p>
-      <math display="block">
-        <mtable class="multiline-equation aligned">
-          <mtr>
-            <mtd>
-              <msub>
-                <mi>𝑃</mi>
-                <mn>0</mn>
-              </msub>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <mi>𝑡</mi>
-                  <mo>+</mo>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
-            </mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <msub>
-                <mi>𝑃</mi>
-                <mn>0</mn>
-              </msub>
-              <mrow>
-                <mo>(</mo>
-                <mi>𝑡</mi>
-                <mo>)</mo>
-              </mrow>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <mn>1</mn>
-                  <mo>−</mo>
-                  <mi>𝜆</mi>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
-              <mo>+</mo>
-              <mi>𝑜</mi>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd>
-              <msub>
-                <mi>𝑃</mi>
-                <mi>𝑘</mi>
-              </msub>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <mi>𝑡</mi>
-                  <mo>+</mo>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
-            </mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <msub>
-                <mi>𝑃</mi>
-                <mi>𝑘</mi>
-              </msub>
-              <mrow>
-                <mo>(</mo>
-                <mi>𝑡</mi>
-                <mo>)</mo>
-              </mrow>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <mn>1</mn>
-                  <mo>−</mo>
-                  <mi>𝜆</mi>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
-              <mo>+</mo>
-              <msub>
-                <mi>𝑃</mi>
-                <mrow>
-                  <mi>𝑘</mi>
-                  <mo lspace="0em" rspace="0em">−</mo>
-                  <mn>1</mn>
-                </mrow>
-              </msub>
-              <mrow>
-                <mo>(</mo>
-                <mi>𝑡</mi>
-                <mo>)</mo>
-              </mrow>
-              <mi>𝜆</mi>
-              <mi mathvariant="normal">Δ</mi>
-              <mi>𝑡</mi>
-              <mo>+</mo>
-              <mi>𝑜</mi>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
-              <mspace width="2em"/>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <mi>𝑘</mi>
-                  <mo>≥</mo>
-                  <mn>1</mn>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
-            </mtd>
-          </mtr>
-        </mtable>
-      </math>
-      <p>移項して<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>で割り、<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi><mo stretchy="false" displaystyle="true">→</mo><mn displaystyle="true">0</mn></math>とすると</p>
-      <math display="block">
-        <msubsup>
-          <mi>𝑃</mi>
-          <mn>0</mn>
-          <mo>′</mo>
-        </msubsup>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝑡</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mo form="prefix">−</mo>
-        <mi>𝜆</mi>
-        <msub>
-          <mi>𝑃</mi>
-          <mn>0</mn>
-        </msub>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝑡</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo rspace="0em">,</mo>
-        <mspace width="2em"/>
-        <msubsup>
-          <mi>𝑃</mi>
-          <mi>𝑘</mi>
-          <mo>′</mo>
-        </msubsup>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝑡</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mo form="prefix">−</mo>
-        <mi>𝜆</mi>
-        <msub>
-          <mi>𝑃</mi>
-          <mi>𝑘</mi>
-        </msub>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝑡</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>+</mo>
-        <mi>𝜆</mi>
-        <msub>
-          <mi>𝑃</mi>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo lspace="0em" rspace="0em">−</mo>
-            <mn>1</mn>
-          </mrow>
-        </msub>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝑡</mi>
-          <mo>)</mo>
-        </mrow>
-      </math>
-      <p>を得る。初期条件は<math><msub displaystyle="true"><mi>𝑃</mi><mn>0</mn></msub><mrow displaystyle="true"><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo displaystyle="true">=</mo><mn displaystyle="true">1</mn></math>、<math><msub displaystyle="true"><mi>𝑃</mi><mi>𝑘</mi></msub><mrow displaystyle="true"><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>（<math><mi displaystyle="true">𝑘</mi><mo displaystyle="true">≥</mo><mn displaystyle="true">1</mn></math>）。</p>
-      <p>1つ目から<math><msub displaystyle="true"><mi>𝑃</mi><mn>0</mn></msub><mrow displaystyle="true"><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow><mo displaystyle="true">=</mo><msup displaystyle="true"><mi>𝑒</mi><mrow><mo>−</mo><mi>𝜆</mi><mi>𝑡</mi></mrow></msup></math>。 2つ目は<math><msub displaystyle="true"><mi>𝑄</mi><mi>𝑘</mi></msub><mrow displaystyle="true"><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow><mo displaystyle="true">=</mo><msup displaystyle="true"><mi>𝑒</mi><mrow><mi>𝜆</mi><mi>𝑡</mi></mrow></msup><msub displaystyle="true"><mi>𝑃</mi><mi>𝑘</mi></msub><mrow displaystyle="true"><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow></math>とおくと<math><msubsup displaystyle="true"><mi>𝑄</mi><mi>𝑘</mi><mo>′</mo></msubsup><mo displaystyle="true">=</mo><mi displaystyle="true">𝜆</mi><msub displaystyle="true"><mi>𝑄</mi><mrow><mi>𝑘</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math>、<math><msub displaystyle="true"><mi>𝑄</mi><mn>0</mn></msub><mo displaystyle="true">=</mo><mn displaystyle="true">1</mn></math>、<math><msub displaystyle="true"><mi>𝑄</mi><mi>𝑘</mi></msub><mrow displaystyle="true"><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>となり、順に積分して</p>
-      <math display="block">
-        <msub>
-          <mi>𝑄</mi>
-          <mi>𝑘</mi>
-        </msub>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝑡</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mfrac>
-          <msup>
-            <mrow>
-              <mo>(</mo>
-              <mrow>
-                <mi>𝜆</mi>
-                <mi>𝑡</mi>
-              </mrow>
-              <mo>)</mo>
-            </mrow>
-            <mi>𝑘</mi>
-          </msup>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-        <mspace width="1em"/>
-        <mo lspace="0em" rspace="0em" stretchy="false">⟹</mo>
-        <mspace width="1em"/>
-        <msub>
-          <mi>𝑃</mi>
-          <mi>𝑘</mi>
-        </msub>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝑡</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mfrac>
-          <msup>
-            <mrow>
-              <mo>(</mo>
-              <mrow>
-                <mi>𝜆</mi>
-                <mi>𝑡</mi>
-              </mrow>
-              <mo>)</mo>
-            </mrow>
-            <mi>𝑘</mi>
-          </msup>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-            <mi>𝑡</mi>
-          </mrow>
-        </msup>
-      </math>
       <p>と、方法1と同じ結果が得られる。</p>
       <figure>
-        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; overflow-x: auto; display: inline-block;">
+        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; max-width: calc(100% - 1em); box-sizing: border-box; overflow-x: auto; display: inline-block;">
           <svg style="overflow: visible; width: 21.30821403em; height: 10.12055476em; display: block" viewBox="0 0 234.390354331 111.326102362" width="234.390354331pt" height="111.326102362pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
             <g>
               <path fill="#f8d4d4" fill-rule="nonzero" stroke="#dc2626" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(19.081889764 1.57488189)" d="M 0 0m 7.256692913 0c -4.004127043 0 -7.256692913 3.252565871 -7.256692913 7.256692913c 0 4.004127043 3.252565871 7.256692913 7.256692913 7.256692913c 4.004127043 0 7.256692913 -3.252565871 7.256692913 -7.256692913c 0 -4.004127043 -3.252565871 -7.256692913 -7.256692913 -7.256692913Z "/>
@@ -1799,103 +1841,107 @@
       <p>最初の事象が起こるまでの時間<math><mi displaystyle="true">𝑇</mi><mo displaystyle="true">=</mo><msub displaystyle="true"><mi>𝑆</mi><mn>1</mn></msub></math>（<math><mo form="infix" lspace="0em" displaystyle="true">=</mo><msub displaystyle="true"><mi>𝑇</mi><mn>1</mn></msub></math>）の分布を求める。</p>
       <h3 id="loc-6">3.1. 方法1：ポアソン分布から</h3>
       <p>「時刻<math><mi displaystyle="true">𝑡</mi></math>までに1回も起こらない」ことと「最初の事象が時刻<math><mi displaystyle="true">𝑡</mi></math>より後」であることは同じ出来事なので</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">Pr</mo>
           <mrow>
-            <mi>𝑇</mi>
-            <mo>></mo>
-            <mi>𝑡</mi>
-          </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
-          <mrow>
-            <mi>𝐴</mi>
+            <mo>{</mo>
             <mrow>
-              <mo>(</mo>
+              <mi>𝑇</mi>
+              <mo>></mo>
               <mi>𝑡</mi>
-              <mo>)</mo>
             </mrow>
-            <mo>=</mo>
-            <mn>0</mn>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <msup>
-          <mi>𝑒</mi>
+          <mo>=</mo>
+          <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
           <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-            <mi>𝑡</mi>
+            <mo>{</mo>
+            <mrow>
+              <mi>𝐴</mi>
+              <mrow>
+                <mo>(</mo>
+                <mi>𝑡</mi>
+                <mo>)</mo>
+              </mrow>
+              <mo>=</mo>
+              <mn>0</mn>
+            </mrow>
+            <mo>}</mo>
           </mrow>
-        </msup>
-      </math>
+          <mo>=</mo>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+              <mi>𝑡</mi>
+            </mrow>
+          </msup>
+        </math>
+      </div>
       <p>である。したがって分布関数と確率密度関数は</p>
-      <math display="block">
-        <mi>𝐹</mi>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝑡</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mn>1</mn>
-        <mo>−</mo>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-            <mi>𝑡</mi>
-          </mrow>
-        </msup>
-        <mo rspace="0em">,</mo>
-        <mspace width="2em"/>
-        <mi>𝑓</mi>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝑡</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <msup>
+      <div class="math-block">
+        <math display="block">
           <mi>𝐹</mi>
-          <mo>′</mo>
-        </msup>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝑡</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝜆</mi>
-        <msup>
-          <mi>𝑒</mi>
           <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
+            <mo>(</mo>
             <mi>𝑡</mi>
+            <mo>)</mo>
           </mrow>
-        </msup>
-        <mspace width="2em"/>
-        <mrow>
-          <mo>(</mo>
+          <mo>=</mo>
+          <mn>1</mn>
+          <mo>−</mo>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+              <mi>𝑡</mi>
+            </mrow>
+          </msup>
+          <mo rspace="0em">,</mo>
+          <mspace width="2em"/>
+          <mi>𝑓</mi>
           <mrow>
+            <mo>(</mo>
             <mi>𝑡</mi>
-            <mo>≥</mo>
-            <mn>0</mn>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-      </math>
+          <mo>=</mo>
+          <msup>
+            <mi>𝐹</mi>
+            <mo>′</mo>
+          </msup>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝑡</mi>
+            <mo>)</mo>
+          </mrow>
+          <mo>=</mo>
+          <mi>𝜆</mi>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+              <mi>𝑡</mi>
+            </mrow>
+          </msup>
+          <mspace width="2em"/>
+          <mrow>
+            <mo>(</mo>
+            <mrow>
+              <mi>𝑡</mi>
+              <mo>≥</mo>
+              <mn>0</mn>
+            </mrow>
+            <mo>)</mo>
+          </mrow>
+        </math>
+      </div>
       <figure>
-        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; overflow-x: auto; display: inline-block;">
+        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; max-width: calc(100% - 1em); box-sizing: border-box; overflow-x: auto; display: inline-block;">
           <svg style="overflow: visible; width: 30.276195948em; height: 8.628501074em; display: block" viewBox="0 0 333.038155424 94.913511811" width="333.038155424pt" height="94.913511811pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
             <g>
               <path fill="#fce9e9" fill-rule="nonzero" transform="translate(8.361112205 13.006366142)" d="M 0 0m 0 0v 54.42519685h 76.195275591v -54.42519685h -76.195275591Z "/>
@@ -2293,55 +2339,57 @@
       <p>ポアソン分布を経由せず、ポアソン分布の方法1と同じく<strong><strong>時間を細かく刻む</strong></strong>ことでも導ける。</p>
       <p>時間を長さ<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>の小区間に区切る。 <math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>が十分小さければ、各小区間で起こるのは高々<math><mn displaystyle="true">1</mn></math>回で、その確率は稀少性から<math><mi displaystyle="true">𝑝</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝜆</mi><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>（発生率 × 時間の長さ）とみなせる。 独立性・定常性から、各小区間は成功確率<math><mi displaystyle="true">𝑝</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝜆</mi><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>の独立なベルヌーイ試行の繰り返しになる。</p>
       <p>最初に事象が起こる小区間より前に、事象が起こらなかった小区間の数を<math><mi displaystyle="true">𝐾</mi></math>とすると、<math><mi displaystyle="true">𝐾</mi></math>は幾何分布<math><mi displaystyle="true">𝐺</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜆</mi><mi mathvariant="normal">Δ</mi><mi>𝑡</mi></mrow><mo>)</mo></mrow></math>に従う。</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">Pr</mo>
           <mrow>
-            <mi>𝐾</mi>
-            <mo>=</mo>
-            <mi>𝑘</mi>
+            <mo>{</mo>
+            <mrow>
+              <mi>𝐾</mi>
+              <mo>=</mo>
+              <mi>𝑘</mi>
+            </mrow>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝜆</mi>
-        <mi mathvariant="normal">Δ</mi>
-        <mi>𝑡</mi>
-        <msup>
+          <mo>=</mo>
+          <mi>𝜆</mi>
+          <mi mathvariant="normal">Δ</mi>
+          <mi>𝑡</mi>
+          <msup>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <mn>1</mn>
+                <mo>−</mo>
+                <mi>𝜆</mi>
+                <mi mathvariant="normal">Δ</mi>
+                <mi>𝑡</mi>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+            <mi>𝑘</mi>
+          </msup>
+          <mspace width="2em"/>
           <mrow>
             <mo>(</mo>
             <mrow>
+              <mi>𝑘</mi>
+              <mo>=</mo>
+              <mn>0</mn>
+              <mo>,</mo>
               <mn>1</mn>
-              <mo>−</mo>
-              <mi>𝜆</mi>
-              <mi mathvariant="normal">Δ</mi>
-              <mi>𝑡</mi>
+              <mo>,</mo>
+              <mn>2</mn>
+              <mo>,</mo>
+              <mi>…</mi>
             </mrow>
             <mo>)</mo>
           </mrow>
-          <mi>𝑘</mi>
-        </msup>
-        <mspace width="2em"/>
-        <mrow>
-          <mo>(</mo>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo>=</mo>
-            <mn>0</mn>
-            <mo>,</mo>
-            <mn>1</mn>
-            <mo>,</mo>
-            <mn>2</mn>
-            <mo>,</mo>
-            <mi>…</mi>
-          </mrow>
-          <mo>)</mo>
-        </mrow>
-      </math>
+        </math>
+      </div>
       <p>最初の事象までの時間は<math><mi displaystyle="true">𝑇</mi><mo displaystyle="true">≈</mo><mi displaystyle="true">𝐾</mi><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>である。</p>
       <figure>
-        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; overflow-x: auto; display: inline-block;">
+        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; max-width: calc(100% - 1em); box-sizing: border-box; overflow-x: auto; display: inline-block;">
           <svg style="overflow: visible; width: 31.236435218em; height: 8.913865426em; display: block" viewBox="0 0 343.600787402 98.052519685" width="343.600787402pt" height="98.052519685pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
             <g>
               <path fill="#ffffff" fill-rule="nonzero" stroke="#787878" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(41.667316273)" d="M 0 0m 0 0v 9.070866142h 34.015748031v -9.070866142h -34.015748031Z "/>
@@ -2828,178 +2876,142 @@
         <figcaption>図 4: 刻み幅<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>を小さくすると、<math><mi displaystyle="true">𝐾</mi><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>は実際の時刻<math><mi displaystyle="true">𝑇</mi></math>に近づく</figcaption>
       </figure>
       <p>「時刻<math><mi displaystyle="true">𝑡</mi></math>までに起こらない」とは「最初の<math><mi displaystyle="true">𝑡</mi><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>個の小区間がすべて失敗」ということなので、<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi><mo stretchy="false" displaystyle="true">→</mo><mn displaystyle="true">0</mn></math>とすると</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">Pr</mo>
           <mrow>
-            <mi>𝑇</mi>
-            <mo>></mo>
-            <mi>𝑡</mi>
-          </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
-          <mrow>
-            <mi>𝐾</mi>
-            <mo>≥</mo>
-            <mfrac>
+            <mo>{</mo>
+            <mrow>
+              <mi>𝑇</mi>
+              <mo>></mo>
               <mi>𝑡</mi>
+            </mrow>
+            <mo>}</mo>
+          </mrow>
+          <mo>=</mo>
+          <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
+          <mrow>
+            <mo>{</mo>
+            <mrow>
+              <mi>𝐾</mi>
+              <mo>≥</mo>
+              <mfrac>
+                <mi>𝑡</mi>
+                <mrow>
+                  <mi mathvariant="normal">Δ</mi>
+                  <mi>𝑡</mi>
+                </mrow>
+              </mfrac>
+            </mrow>
+            <mo>}</mo>
+          </mrow>
+          <mo>=</mo>
+          <msup>
+            <mrow>
+              <mo>(</mo>
               <mrow>
+                <mn>1</mn>
+                <mo>−</mo>
+                <mi>𝜆</mi>
                 <mi mathvariant="normal">Δ</mi>
                 <mi>𝑡</mi>
               </mrow>
-            </mfrac>
-          </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <msup>
-          <mrow>
-            <mo>(</mo>
+              <mo>)</mo>
+            </mrow>
             <mrow>
-              <mn>1</mn>
-              <mo>−</mo>
-              <mi>𝜆</mi>
+              <mi>𝑡</mi>
+              <mspace width="0.2222em"/>
+              <mtext>/</mtext>
+              <mspace width="0.2222em"/>
               <mi mathvariant="normal">Δ</mi>
               <mi>𝑡</mi>
             </mrow>
-            <mo>)</mo>
-          </mrow>
-          <mrow>
-            <mi>𝑡</mi>
-            <mspace width="0.2222em"/>
-            <mtext>/</mtext>
-            <mspace width="0.2222em"/>
-            <mi mathvariant="normal">Δ</mi>
-            <mi>𝑡</mi>
-          </mrow>
-        </msup>
-        <mo stretchy="false">→</mo>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-            <mi>𝑡</mi>
-          </mrow>
-        </msup>
-      </math>
+          </msup>
+          <mo stretchy="false">→</mo>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+              <mi>𝑡</mi>
+            </mrow>
+          </msup>
+        </math>
+      </div>
       <p>となり、方法1と同じ結果が得られる。ここでも<math><msup displaystyle="true"><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>𝑥</mi><mspace width="0.2222em"/><mtext>/</mtext><mspace width="0.2222em"/><mi>𝑛</mi></mrow><mo>)</mo></mrow><mi>𝑛</mi></msup><mo stretchy="false" displaystyle="true">→</mo><msup displaystyle="true"><mi>𝑒</mi><mi>𝑥</mi></msup></math>（<math><mi displaystyle="true">𝑛</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝑡</mi><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>、<math><mi displaystyle="true">𝑥</mi><mo displaystyle="true">=</mo><mo form="prefix" displaystyle="true">−</mo><mi displaystyle="true">𝜆</mi><mi displaystyle="true">𝑡</mi></math>）を使った。</p>
       <p>平均と分散も、幾何分布の平均<math><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><mi displaystyle="true">𝑝</mi></math>・分散<math><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><msup displaystyle="true"><mi>𝑝</mi><mn>2</mn></msup></math>から極限で求まる。</p>
-      <math display="block">
-        <mtable class="multiline-equation aligned">
-          <mtr>
-            <mtd>
-              <mi>𝔼</mi>
-              <mrow>
-                <mo>[</mo>
-                <mi>𝑇</mi>
-                <mo>]</mo>
-              </mrow>
-            </mtd>
-            <mtd>
-              <mo form="infix">≈</mo>
-              <mi mathvariant="normal">Δ</mi>
-              <mi>𝑡</mi>
-              <mi>𝔼</mi>
-              <mrow>
-                <mo>[</mo>
-                <mi>𝐾</mi>
-                <mo>]</mo>
-              </mrow>
-              <mo>=</mo>
-              <mi mathvariant="normal">Δ</mi>
-              <mi>𝑡</mi>
-              <mfrac>
+      <div class="math-block">
+        <math display="block">
+          <mtable class="multiline-equation aligned">
+            <mtr>
+              <mtd>
+                <mi>𝔼</mi>
                 <mrow>
-                  <mn>1</mn>
-                  <mo>−</mo>
-                  <mi>𝜆</mi>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
+                  <mo>[</mo>
+                  <mi>𝑇</mi>
+                  <mo>]</mo>
                 </mrow>
+              </mtd>
+              <mtd>
+                <mo form="infix">≈</mo>
+                <mi mathvariant="normal">Δ</mi>
+                <mi>𝑡</mi>
+                <mi>𝔼</mi>
                 <mrow>
-                  <mi>𝜆</mi>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
+                  <mo>[</mo>
+                  <mi>𝐾</mi>
+                  <mo>]</mo>
                 </mrow>
-              </mfrac>
-              <mo>=</mo>
-              <mfrac>
-                <mrow>
-                  <mn>1</mn>
-                  <mo>−</mo>
-                  <mi>𝜆</mi>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
-                </mrow>
-                <mi>𝜆</mi>
-              </mfrac>
-              <mo stretchy="false">→</mo>
-              <mfrac>
-                <mn>1</mn>
-                <mi>𝜆</mi>
-              </mfrac>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd>
-              <mtext>Var</mtext>
-              <mrow>
-                <mo>[</mo>
-                <mi>𝑇</mi>
-                <mo>]</mo>
-              </mrow>
-            </mtd>
-            <mtd>
-              <mo form="infix">≈</mo>
-              <msup>
-                <mrow>
-                  <mo>(</mo>
+                <mo>=</mo>
+                <mi mathvariant="normal">Δ</mi>
+                <mi>𝑡</mi>
+                <mfrac>
                   <mrow>
+                    <mn>1</mn>
+                    <mo>−</mo>
+                    <mi>𝜆</mi>
                     <mi mathvariant="normal">Δ</mi>
                     <mi>𝑡</mi>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mn>2</mn>
-              </msup>
-              <mspace width="0.2222em"/>
-              <mtext>Var</mtext>
-              <mrow>
-                <mo>[</mo>
-                <mi>𝐾</mi>
-                <mo>]</mo>
-              </mrow>
-              <mo>=</mo>
-              <msup>
-                <mrow>
-                  <mo>(</mo>
                   <mrow>
+                    <mi>𝜆</mi>
                     <mi mathvariant="normal">Δ</mi>
                     <mi>𝑡</mi>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mn>2</mn>
-              </msup>
-              <mfrac>
-                <mrow>
-                  <mn>1</mn>
-                  <mo>−</mo>
+                </mfrac>
+                <mo>=</mo>
+                <mfrac>
+                  <mrow>
+                    <mn>1</mn>
+                    <mo>−</mo>
+                    <mi>𝜆</mi>
+                    <mi mathvariant="normal">Δ</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
                   <mi>𝜆</mi>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
+                </mfrac>
+                <mo stretchy="false">→</mo>
+                <mfrac>
+                  <mn>1</mn>
+                  <mi>𝜆</mi>
+                </mfrac>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mtext>Var</mtext>
+                <mrow>
+                  <mo>[</mo>
+                  <mi>𝑇</mi>
+                  <mo>]</mo>
                 </mrow>
+              </mtd>
+              <mtd>
+                <mo form="infix">≈</mo>
                 <msup>
                   <mrow>
                     <mo>(</mo>
                     <mrow>
-                      <mi>𝜆</mi>
                       <mi mathvariant="normal">Δ</mi>
                       <mi>𝑡</mi>
                     </mrow>
@@ -3007,63 +3019,115 @@
                   </mrow>
                   <mn>2</mn>
                 </msup>
-              </mfrac>
-              <mo>=</mo>
-              <mfrac>
+                <mspace width="0.2222em"/>
+                <mtext>Var</mtext>
                 <mrow>
-                  <mn>1</mn>
-                  <mo>−</mo>
-                  <mi>𝜆</mi>
-                  <mi mathvariant="normal">Δ</mi>
-                  <mi>𝑡</mi>
+                  <mo>[</mo>
+                  <mi>𝐾</mi>
+                  <mo>]</mo>
                 </mrow>
+                <mo>=</mo>
                 <msup>
-                  <mi>𝜆</mi>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <mi mathvariant="normal">Δ</mi>
+                      <mi>𝑡</mi>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
                   <mn>2</mn>
                 </msup>
-              </mfrac>
-              <mo stretchy="false">→</mo>
-              <mfrac>
-                <mn>1</mn>
-                <msup>
-                  <mi>𝜆</mi>
-                  <mn>2</mn>
-                </msup>
-              </mfrac>
-            </mtd>
-          </mtr>
-        </mtable>
-      </math>
+                <mfrac>
+                  <mrow>
+                    <mn>1</mn>
+                    <mo>−</mo>
+                    <mi>𝜆</mi>
+                    <mi mathvariant="normal">Δ</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                  <msup>
+                    <mrow>
+                      <mo>(</mo>
+                      <mrow>
+                        <mi>𝜆</mi>
+                        <mi mathvariant="normal">Δ</mi>
+                        <mi>𝑡</mi>
+                      </mrow>
+                      <mo>)</mo>
+                    </mrow>
+                    <mn>2</mn>
+                  </msup>
+                </mfrac>
+                <mo>=</mo>
+                <mfrac>
+                  <mrow>
+                    <mn>1</mn>
+                    <mo>−</mo>
+                    <mi>𝜆</mi>
+                    <mi mathvariant="normal">Δ</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                  <msup>
+                    <mi>𝜆</mi>
+                    <mn>2</mn>
+                  </msup>
+                </mfrac>
+                <mo stretchy="false">→</mo>
+                <mfrac>
+                  <mn>1</mn>
+                  <msup>
+                    <mi>𝜆</mi>
+                    <mn>2</mn>
+                  </msup>
+                </mfrac>
+              </mtd>
+            </mtr>
+          </mtable>
+        </math>
+      </div>
       <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方：離散と連続の対応</p>
-        <table>
-          <tr>
-            <td></td>
-            <td><strong><strong>離散（小区間の個数）</strong></strong></td>
-            <td><strong><strong>連続（時間）</strong></strong></td>
-          </tr>
-          <tr>
-            <td>起こりやすさ</td>
-            <td><math><mn displaystyle="true">1</mn></math>つの小区間で起こる確率<math><mi displaystyle="true">𝑝</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝜆</mi><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math></td>
-            <td>発生率<math><mi displaystyle="true">𝜆</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝑝</mi><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>（単位時間あたりの平均回数）</td>
-          </tr>
-          <tr>
-            <td>最初の成功まで</td>
-            <td>幾何分布<math><mi displaystyle="true">𝐺</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑝</mi><mo>)</mo></mrow></math></td>
-            <td>指数分布<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math></td>
-          </tr>
-          <tr>
-            <td>平均</td>
-            <td><math><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><mi displaystyle="true">𝑝</mi></math>個</td>
-            <td><math><mn displaystyle="true">1</mn><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><mi displaystyle="true">𝜆</mi></math></td>
-          </tr>
-          <tr>
-            <td>無記憶性</td>
-            <td><math><mo lspace="0em" rspace="0em" displaystyle="true">Pr</mo><mrow displaystyle="true"><mo>{</mo><mrow><mi>𝐾</mi><mo>≥</mo><mi>𝑗</mi><mo>+</mo><mi>𝑘</mi><mo fence="false" stretchy="true" symmetric="true">|</mo><mi>𝐾</mi><mo>≥</mo><mi>𝑗</mi></mrow><mo>}</mo></mrow><mo displaystyle="true">=</mo><mo form="prefix" lspace="0em" rspace="0em" displaystyle="true">Pr</mo><mrow displaystyle="true"><mo>{</mo><mrow><mi>𝐾</mi><mo>≥</mo><mi>𝑘</mi></mrow><mo>}</mo></mrow></math></td>
-            <td><math><mo lspace="0em" rspace="0em" displaystyle="true">Pr</mo><mrow displaystyle="true"><mo>{</mo><mrow><mi>𝑇</mi><mo>></mo><mi>𝑠</mi><mo>+</mo><mi>𝑡</mi><mo fence="false" stretchy="true" symmetric="true">|</mo><mi>𝑇</mi><mo>></mo><mi>𝑠</mi></mrow><mo>}</mo></mrow><mo displaystyle="true">=</mo><mo form="prefix" lspace="0em" rspace="0em" displaystyle="true">Pr</mo><mrow displaystyle="true"><mo>{</mo><mrow><mi>𝑇</mi><mo>></mo><mi>𝑡</mi></mrow><mo>}</mo></mrow></math></td>
-          </tr>
-        </table>
-        <p>指数分布は「刻み幅<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi><mo stretchy="false" displaystyle="true">→</mo><mn displaystyle="true">0</mn></math>の幾何分布」。無記憶性もそのまま引き継がれる。 ポアソン分布が「刻み幅<math><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi><mo stretchy="false" displaystyle="true">→</mo><mn displaystyle="true">0</mn></math>の二項分布」であることと、ちょうど対になっている。</p>
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <td></td>
+              <td><strong><strong>離散（小区間の個数）</strong></strong></td>
+              <td><strong><strong>連続（時間）</strong></strong></td>
+            </tr>
+            <tr>
+              <td>起こりやすさ</td>
+              <td><math><mn displaystyle="true">1</mn></math>つの小区間で起こる確率<math><mi displaystyle="true">𝑝</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝜆</mi><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math></td>
+              <td>発生率<math><mi displaystyle="true">𝜆</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝑝</mi><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><mi mathvariant="normal" displaystyle="true">Δ</mi><mi displaystyle="true">𝑡</mi></math>（単位時間あたりの平均回数）</td>
+            </tr>
+            <tr>
+              <td>最初の成功まで</td>
+              <td>幾何分布<math><mi displaystyle="true">𝐺</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑝</mi><mo>)</mo></mrow></math></td>
+              <td>指数分布<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math></td>
+            </tr>
+            <tr>
+              <td>平均</td>
+              <td><math><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><mi displaystyle="true">𝑝</mi></math>個</td>
+              <td><math><mn displaystyle="true">1</mn><mspace width="0.2222em"/><mtext displaystyle="true">/</mtext><mspace width="0.2222em"/><mi displaystyle="true">𝜆</mi></math></td>
+            </tr>
+            <tr>
+              <td>無記憶性</td>
+              <td><math><mo lspace="0em" rspace="0em" displaystyle="true">Pr</mo><mrow displaystyle="true"><mo>{</mo><mrow><mi>𝐾</mi><mo>≥</mo><mi>𝑗</mi><mo>+</mo><mi>𝑘</mi><mo fence="false" stretchy="true" symmetric="true">|</mo><mi>𝐾</mi><mo>≥</mo><mi>𝑗</mi></mrow><mo>}</mo></mrow><mo displaystyle="true">=</mo><mo form="prefix" lspace="0em" rspace="0em" displaystyle="true">Pr</mo><mrow displaystyle="true"><mo>{</mo><mrow><mi>𝐾</mi><mo>≥</mo><mi>𝑘</mi></mrow><mo>}</mo></mrow></math></td>
+              <td><math><mo lspace="0em" rspace="0em" displaystyle="true">Pr</mo><mrow displaystyle="true"><mo>{</mo><mrow><mi>𝑇</mi><mo>></mo><mi>𝑠</mi><mo>+</mo><mi>𝑡</mi><mo fence="false" stretchy="true" symmetric="true">|</mo><mi>𝑇</mi><mo>></mo><mi>𝑠</mi></mrow><mo>}</mo></mrow><mo displaystyle="true">=</mo><mo form="prefix" lspace="0em" rspace="0em" displaystyle="true">Pr</mo><mrow displaystyle="true"><mo>{</mo><mrow><mi>𝑇</mi><mo>></mo><mi>𝑡</mi></mrow><mo>}</mo></mrow></math></td>
+            </tr>
+          </table>
+        </div>
+        指数分布は「刻み幅<math>
+          <mi mathvariant="normal" displaystyle="true">Δ</mi>
+          <mi displaystyle="true">𝑡</mi>
+          <mo stretchy="false" displaystyle="true">→</mo>
+          <mn displaystyle="true">0</mn>
+        </math>の幾何分布」。無記憶性もそのまま引き継がれる。 ポアソン分布が「刻み幅<math>
+          <mi mathvariant="normal" displaystyle="true">Δ</mi>
+          <mi displaystyle="true">𝑡</mi>
+          <mo stretchy="false" displaystyle="true">→</mo>
+          <mn displaystyle="true">0</mn>
+        </math>の二項分布」であることと、ちょうど対になっている。
       </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理</p>
@@ -3100,80 +3164,329 @@
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理：無記憶性</p>
         <p><math><mi displaystyle="true">𝑠</mi><mo displaystyle="true">,</mo><mi displaystyle="true">𝑡</mi><mo displaystyle="true">≥</mo><mn displaystyle="true">0</mn></math>について</p>
+        <div class="math-block">
+          <math display="block">
+            <mo lspace="0em" rspace="0em">Pr</mo>
+            <mrow>
+              <mo>{</mo>
+              <mrow>
+                <mi>𝑇</mi>
+                <mo>></mo>
+                <mi>𝑠</mi>
+                <mo>+</mo>
+                <mi>𝑡</mi>
+                <mo fence="false" stretchy="true" symmetric="true">|</mo>
+                <mi>𝑇</mi>
+                <mo>></mo>
+                <mi>𝑠</mi>
+              </mrow>
+              <mo>}</mo>
+            </mrow>
+            <mo>=</mo>
+            <mfrac>
+              <mrow>
+                <mo lspace="0em" rspace="0em">Pr</mo>
+                <mrow>
+                  <mo>{</mo>
+                  <mrow>
+                    <mi>𝑇</mi>
+                    <mo>></mo>
+                    <mi>𝑠</mi>
+                    <mo>+</mo>
+                    <mi>𝑡</mi>
+                  </mrow>
+                  <mo>}</mo>
+                </mrow>
+              </mrow>
+              <mrow>
+                <mo lspace="0em" rspace="0em">Pr</mo>
+                <mrow>
+                  <mo>{</mo>
+                  <mrow>
+                    <mi>𝑇</mi>
+                    <mo>></mo>
+                    <mi>𝑠</mi>
+                  </mrow>
+                  <mo>}</mo>
+                </mrow>
+              </mrow>
+            </mfrac>
+            <mo>=</mo>
+            <mfrac>
+              <msup>
+                <mi>𝑒</mi>
+                <mrow>
+                  <mo>−</mo>
+                  <mi>𝜆</mi>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <mi>𝑠</mi>
+                      <mo lspace="0em" rspace="0em">+</mo>
+                      <mi>𝑡</mi>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                </mrow>
+              </msup>
+              <msup>
+                <mi>𝑒</mi>
+                <mrow>
+                  <mo>−</mo>
+                  <mi>𝜆</mi>
+                  <mi>𝑠</mi>
+                </mrow>
+              </msup>
+            </mfrac>
+            <mo>=</mo>
+            <msup>
+              <mi>𝑒</mi>
+              <mrow>
+                <mo>−</mo>
+                <mi>𝜆</mi>
+                <mi>𝑡</mi>
+              </mrow>
+            </msup>
+            <mo>=</mo>
+            <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
+            <mrow>
+              <mo>{</mo>
+              <mrow>
+                <mi>𝑇</mi>
+                <mo>></mo>
+                <mi>𝑡</mi>
+              </mrow>
+              <mo>}</mo>
+            </mrow>
+          </math>
+        </div>
+      </div>
+      <p>すでに<math><mi displaystyle="true">𝑠</mi></math>だけ待っていても、そこから先の待ち時間の分布は最初と変わらない。 これはポアソン過程の独立性・定常性（過去に何が起きたかが未来に影響しない）を、時間の側から言い換えたものである。</p>
+      <h3 id="loc-7">3.3. 発展：<math><mi displaystyle="true">𝑛</mi></math>回目までの時間と<math><mi mathvariant="normal" displaystyle="true">Γ</mi></math>分布</h3>
+      <p><math><mi displaystyle="true">𝑛</mi></math>回目の事象が起こる時刻<math><msub displaystyle="true"><mi>𝑆</mi><mi>𝑛</mi></msub></math>は、定義から<math><msub displaystyle="true"><mi>𝑆</mi><mi>𝑛</mi></msub><mo displaystyle="true">=</mo><msub displaystyle="true"><mi>𝑇</mi><mn>1</mn></msub><mo displaystyle="true">+</mo><mi displaystyle="true">⋯</mi><mo displaystyle="true">+</mo><msub displaystyle="true"><mi>𝑇</mi><mi>𝑛</mi></msub></math>である。 「<math><mi displaystyle="true">𝑛</mi></math>回目が時刻<math><mi displaystyle="true">𝑡</mi></math>までに起こる」ことと「時刻<math><mi displaystyle="true">𝑡</mi></math>までに<math><mi displaystyle="true">𝑛</mi></math>回以上起こる」ことは同じなので</p>
+      <div class="math-block">
         <math display="block">
           <mo lspace="0em" rspace="0em">Pr</mo>
           <mrow>
             <mo>{</mo>
             <mrow>
-              <mi>𝑇</mi>
-              <mo>></mo>
-              <mi>𝑠</mi>
-              <mo>+</mo>
+              <msub>
+                <mi>𝑆</mi>
+                <mi>𝑛</mi>
+              </msub>
+              <mo>≤</mo>
               <mi>𝑡</mi>
-              <mo fence="false" stretchy="true" symmetric="true">|</mo>
-              <mi>𝑇</mi>
-              <mo>></mo>
-              <mi>𝑠</mi>
             </mrow>
             <mo>}</mo>
           </mrow>
           <mo>=</mo>
-          <mfrac>
+          <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
+          <mrow>
+            <mo>{</mo>
             <mrow>
-              <mo lspace="0em" rspace="0em">Pr</mo>
+              <mi>𝐴</mi>
               <mrow>
-                <mo>{</mo>
+                <mo>(</mo>
+                <mi>𝑡</mi>
+                <mo>)</mo>
+              </mrow>
+              <mo>≥</mo>
+              <mi>𝑛</mi>
+            </mrow>
+            <mo>}</mo>
+          </mrow>
+          <mo>=</mo>
+          <munderover>
+            <mo form="prefix" lspace="0em">∑</mo>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo lspace="0em" rspace="0em">=</mo>
+              <mi>𝑛</mi>
+            </mrow>
+            <mi>∞</mi>
+          </munderover>
+          <mfrac>
+            <msup>
+              <mrow>
+                <mo>(</mo>
                 <mrow>
-                  <mi>𝑇</mi>
-                  <mo>></mo>
-                  <mi>𝑠</mi>
-                  <mo>+</mo>
+                  <mi>𝜆</mi>
                   <mi>𝑡</mi>
                 </mrow>
-                <mo>}</mo>
+                <mo>)</mo>
               </mrow>
-            </mrow>
+              <mi>𝑘</mi>
+            </msup>
             <mrow>
-              <mo lspace="0em" rspace="0em">Pr</mo>
-              <mrow>
-                <mo>{</mo>
-                <mrow>
-                  <mi>𝑇</mi>
-                  <mo>></mo>
-                  <mi>𝑠</mi>
-                </mrow>
-                <mo>}</mo>
-              </mrow>
+              <mi>𝑘</mi>
+              <mo>!</mo>
             </mrow>
           </mfrac>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+              <mi>𝑡</mi>
+            </mrow>
+          </msup>
+        </math>
+      </div>
+      <p>これを<math><mi displaystyle="true">𝑡</mi></math>で微分すると、各項の微分</p>
+      <div class="math-block">
+        <math display="block">
+          <mfrac>
+            <mi>𝑑</mi>
+            <mrow>
+              <mi>𝑑</mi>
+              <mi>𝑡</mi>
+            </mrow>
+          </mfrac>
+          <mrow>
+            <mo>[</mo>
+            <mrow>
+              <mfrac>
+                <msup>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <mi>𝜆</mi>
+                      <mi>𝑡</mi>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                  <mi>𝑘</mi>
+                </msup>
+                <mrow>
+                  <mi>𝑘</mi>
+                  <mo>!</mo>
+                </mrow>
+              </mfrac>
+              <msup>
+                <mi>𝑒</mi>
+                <mrow>
+                  <mo>−</mo>
+                  <mi>𝜆</mi>
+                  <mi>𝑡</mi>
+                </mrow>
+              </msup>
+            </mrow>
+            <mo>]</mo>
+          </mrow>
           <mo>=</mo>
+          <mi>𝜆</mi>
           <mfrac>
             <msup>
-              <mi>𝑒</mi>
               <mrow>
-                <mo>−</mo>
-                <mi>𝜆</mi>
+                <mo>(</mo>
                 <mrow>
-                  <mo>(</mo>
-                  <mrow>
-                    <mi>𝑠</mi>
-                    <mo lspace="0em" rspace="0em">+</mo>
-                    <mi>𝑡</mi>
-                  </mrow>
-                  <mo>)</mo>
+                  <mi>𝜆</mi>
+                  <mi>𝑡</mi>
                 </mrow>
+                <mo>)</mo>
               </mrow>
-            </msup>
-            <msup>
-              <mi>𝑒</mi>
               <mrow>
-                <mo>−</mo>
-                <mi>𝜆</mi>
-                <mi>𝑠</mi>
+                <mi>𝑘</mi>
+                <mo lspace="0em" rspace="0em">−</mo>
+                <mn>1</mn>
               </mrow>
             </msup>
+            <mrow>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mi>𝑘</mi>
+                  <mo>−</mo>
+                  <mn>1</mn>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+              <mo>!</mo>
+            </mrow>
           </mfrac>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+              <mi>𝑡</mi>
+            </mrow>
+          </msup>
+          <mo>−</mo>
+          <mi>𝜆</mi>
+          <mfrac>
+            <msup>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mi>𝜆</mi>
+                  <mi>𝑡</mi>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+              <mi>𝑘</mi>
+            </msup>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo>!</mo>
+            </mrow>
+          </mfrac>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+              <mi>𝑡</mi>
+            </mrow>
+          </msup>
+        </math>
+      </div>
+      <p>を足し合わせたときに隣どうしが打ち消し合い、最初の項だけが残る。</p>
+      <div class="math-block">
+        <math display="block">
+          <msub>
+            <mi>𝑓</mi>
+            <msub>
+              <mi>𝑆</mi>
+              <mi>𝑛</mi>
+            </msub>
+          </msub>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝑡</mi>
+            <mo>)</mo>
+          </mrow>
           <mo>=</mo>
+          <mi>𝜆</mi>
+          <mfrac>
+            <msup>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mi>𝜆</mi>
+                  <mi>𝑡</mi>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+              <mrow>
+                <mi>𝑛</mi>
+                <mo lspace="0em" rspace="0em">−</mo>
+                <mn>1</mn>
+              </mrow>
+            </msup>
+            <mrow>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mi>𝑛</mi>
+                  <mo>−</mo>
+                  <mn>1</mn>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+              <mo>!</mo>
+            </mrow>
+          </mfrac>
           <msup>
             <mi>𝑒</mi>
             <mrow>
@@ -3183,532 +3496,297 @@
             </mrow>
           </msup>
           <mo>=</mo>
-          <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
-          <mrow>
-            <mo>{</mo>
+          <mfrac>
+            <msup>
+              <mi>𝜆</mi>
+              <mi>𝑛</mi>
+            </msup>
             <mrow>
-              <mi>𝑇</mi>
-              <mo>></mo>
+              <mi mathvariant="normal">Γ</mi>
+              <mrow>
+                <mo>(</mo>
+                <mi>𝑛</mi>
+                <mo>)</mo>
+              </mrow>
+            </mrow>
+          </mfrac>
+          <msup>
+            <mi>𝑡</mi>
+            <mrow>
+              <mi>𝑛</mi>
+              <mo lspace="0em" rspace="0em">−</mo>
+              <mn>1</mn>
+            </mrow>
+          </msup>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
               <mi>𝑡</mi>
             </mrow>
-            <mo>}</mo>
-          </mrow>
+          </msup>
         </math>
       </div>
-      <p>すでに<math><mi displaystyle="true">𝑠</mi></math>だけ待っていても、そこから先の待ち時間の分布は最初と変わらない。 これはポアソン過程の独立性・定常性（過去に何が起きたかが未来に影響しない）を、時間の側から言い換えたものである。</p>
-      <h3 id="loc-7">3.3. 発展：<math><mi displaystyle="true">𝑛</mi></math>回目までの時間と<math><mi mathvariant="normal" displaystyle="true">Γ</mi></math>分布</h3>
-      <p><math><mi displaystyle="true">𝑛</mi></math>回目の事象が起こる時刻<math><msub displaystyle="true"><mi>𝑆</mi><mi>𝑛</mi></msub></math>は、定義から<math><msub displaystyle="true"><mi>𝑆</mi><mi>𝑛</mi></msub><mo displaystyle="true">=</mo><msub displaystyle="true"><mi>𝑇</mi><mn>1</mn></msub><mo displaystyle="true">+</mo><mi displaystyle="true">⋯</mi><mo displaystyle="true">+</mo><msub displaystyle="true"><mi>𝑇</mi><mi>𝑛</mi></msub></math>である。 「<math><mi displaystyle="true">𝑛</mi></math>回目が時刻<math><mi displaystyle="true">𝑡</mi></math>までに起こる」ことと「時刻<math><mi displaystyle="true">𝑡</mi></math>までに<math><mi displaystyle="true">𝑛</mi></math>回以上起こる」ことは同じなので</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
-          <mrow>
-            <msub>
-              <mi>𝑆</mi>
-              <mi>𝑛</mi>
-            </msub>
-            <mo>≤</mo>
-            <mi>𝑡</mi>
-          </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
-          <mrow>
-            <mi>𝐴</mi>
-            <mrow>
-              <mo>(</mo>
-              <mi>𝑡</mi>
-              <mo>)</mo>
-            </mrow>
-            <mo>≥</mo>
-            <mi>𝑛</mi>
-          </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <munderover>
-          <mo form="prefix" lspace="0em">∑</mo>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mi>𝑛</mi>
-          </mrow>
-          <mi>∞</mi>
-        </munderover>
-        <mfrac>
-          <msup>
-            <mrow>
-              <mo>(</mo>
-              <mrow>
-                <mi>𝜆</mi>
-                <mi>𝑡</mi>
-              </mrow>
-              <mo>)</mo>
-            </mrow>
-            <mi>𝑘</mi>
-          </msup>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-            <mi>𝑡</mi>
-          </mrow>
-        </msup>
-      </math>
-      <p>これを<math><mi displaystyle="true">𝑡</mi></math>で微分すると、各項の微分</p>
-      <math display="block">
-        <mfrac>
-          <mi>𝑑</mi>
-          <mrow>
-            <mi>𝑑</mi>
-            <mi>𝑡</mi>
-          </mrow>
-        </mfrac>
-        <mrow>
-          <mo>[</mo>
-          <mrow>
-            <mfrac>
-              <msup>
-                <mrow>
-                  <mo>(</mo>
-                  <mrow>
-                    <mi>𝜆</mi>
-                    <mi>𝑡</mi>
-                  </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mi>𝑘</mi>
-              </msup>
-              <mrow>
-                <mi>𝑘</mi>
-                <mo>!</mo>
-              </mrow>
-            </mfrac>
-            <msup>
-              <mi>𝑒</mi>
-              <mrow>
-                <mo>−</mo>
-                <mi>𝜆</mi>
-                <mi>𝑡</mi>
-              </mrow>
-            </msup>
-          </mrow>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝜆</mi>
-        <mfrac>
-          <msup>
-            <mrow>
-              <mo>(</mo>
-              <mrow>
-                <mi>𝜆</mi>
-                <mi>𝑡</mi>
-              </mrow>
-              <mo>)</mo>
-            </mrow>
-            <mrow>
-              <mi>𝑘</mi>
-              <mo lspace="0em" rspace="0em">−</mo>
-              <mn>1</mn>
-            </mrow>
-          </msup>
-          <mrow>
-            <mrow>
-              <mo>(</mo>
-              <mrow>
-                <mi>𝑘</mi>
-                <mo>−</mo>
-                <mn>1</mn>
-              </mrow>
-              <mo>)</mo>
-            </mrow>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-            <mi>𝑡</mi>
-          </mrow>
-        </msup>
-        <mo>−</mo>
-        <mi>𝜆</mi>
-        <mfrac>
-          <msup>
-            <mrow>
-              <mo>(</mo>
-              <mrow>
-                <mi>𝜆</mi>
-                <mi>𝑡</mi>
-              </mrow>
-              <mo>)</mo>
-            </mrow>
-            <mi>𝑘</mi>
-          </msup>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-            <mi>𝑡</mi>
-          </mrow>
-        </msup>
-      </math>
-      <p>を足し合わせたときに隣どうしが打ち消し合い、最初の項だけが残る。</p>
-      <math display="block">
-        <msub>
-          <mi>𝑓</mi>
-          <msub>
-            <mi>𝑆</mi>
-            <mi>𝑛</mi>
-          </msub>
-        </msub>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝑡</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝜆</mi>
-        <mfrac>
-          <msup>
-            <mrow>
-              <mo>(</mo>
-              <mrow>
-                <mi>𝜆</mi>
-                <mi>𝑡</mi>
-              </mrow>
-              <mo>)</mo>
-            </mrow>
-            <mrow>
-              <mi>𝑛</mi>
-              <mo lspace="0em" rspace="0em">−</mo>
-              <mn>1</mn>
-            </mrow>
-          </msup>
-          <mrow>
-            <mrow>
-              <mo>(</mo>
-              <mrow>
-                <mi>𝑛</mi>
-                <mo>−</mo>
-                <mn>1</mn>
-              </mrow>
-              <mo>)</mo>
-            </mrow>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-            <mi>𝑡</mi>
-          </mrow>
-        </msup>
-        <mo>=</mo>
-        <mfrac>
-          <msup>
-            <mi>𝜆</mi>
-            <mi>𝑛</mi>
-          </msup>
-          <mrow>
-            <mi mathvariant="normal">Γ</mi>
-            <mrow>
-              <mo>(</mo>
-              <mi>𝑛</mi>
-              <mo>)</mo>
-            </mrow>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑡</mi>
-          <mrow>
-            <mi>𝑛</mi>
-            <mo lspace="0em" rspace="0em">−</mo>
-            <mn>1</mn>
-          </mrow>
-        </msup>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-            <mi>𝑡</mi>
-          </mrow>
-        </msup>
-      </math>
       <p>これは<math><mi mathvariant="normal" displaystyle="true">Γ</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>,</mo><mi>𝜆</mi></mrow><mo>)</mo></mrow></math>の確率密度関数であり、指数分布<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>の<math><mi displaystyle="true">𝑛</mi></math>個の和が<math><mi mathvariant="normal" displaystyle="true">Γ</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>,</mo><mi>𝜆</mi></mrow><mo>)</mo></mrow></math>になることが確かめられた。</p>
       <hr>
       <h2 id="loc-8">4. ポアソン分布の平均・分散</h2>
       <p><math><mi displaystyle="true">𝑋</mi><mo displaystyle="true">∼</mo><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>とする。</p>
       <h3 id="loc-9">4.1. 定義から直接求める</h3>
-      <math display="block">
-        <mi>𝔼</mi>
-        <mrow>
-          <mo>[</mo>
-          <mi>𝑋</mi>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <munderover>
-          <mo form="prefix" lspace="0em">∑</mo>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝔼</mi>
           <mrow>
-            <mi>𝑘</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mn>0</mn>
+            <mo>[</mo>
+            <mi>𝑋</mi>
+            <mo>]</mo>
           </mrow>
-          <mi>∞</mi>
-        </munderover>
-        <mi>𝑘</mi>
-        <mfrac>
-          <msup>
-            <mi>𝜆</mi>
-            <mi>𝑘</mi>
-          </msup>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-          </mrow>
-        </msup>
-        <mo>=</mo>
-        <mi>𝜆</mi>
-        <munderover>
-          <mo form="prefix">∑</mo>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mn>1</mn>
-          </mrow>
-          <mi>∞</mi>
-        </munderover>
-        <mfrac>
-          <msup>
-            <mi>𝜆</mi>
+          <mo>=</mo>
+          <munderover>
+            <mo form="prefix" lspace="0em">∑</mo>
             <mrow>
               <mi>𝑘</mi>
-              <mo lspace="0em" rspace="0em">−</mo>
+              <mo lspace="0em" rspace="0em">=</mo>
+              <mn>0</mn>
+            </mrow>
+            <mi>∞</mi>
+          </munderover>
+          <mi>𝑘</mi>
+          <mfrac>
+            <msup>
+              <mi>𝜆</mi>
+              <mi>𝑘</mi>
+            </msup>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo>!</mo>
+            </mrow>
+          </mfrac>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+            </mrow>
+          </msup>
+          <mo>=</mo>
+          <mi>𝜆</mi>
+          <munderover>
+            <mo form="prefix">∑</mo>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo lspace="0em" rspace="0em">=</mo>
               <mn>1</mn>
             </mrow>
-          </msup>
-          <mrow>
-            <mrow>
-              <mo>(</mo>
+            <mi>∞</mi>
+          </munderover>
+          <mfrac>
+            <msup>
+              <mi>𝜆</mi>
               <mrow>
                 <mi>𝑘</mi>
-                <mo>−</mo>
+                <mo lspace="0em" rspace="0em">−</mo>
                 <mn>1</mn>
               </mrow>
-              <mo>)</mo>
+            </msup>
+            <mrow>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mi>𝑘</mi>
+                  <mo>−</mo>
+                  <mn>1</mn>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+              <mo>!</mo>
             </mrow>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-          </mrow>
-        </msup>
-        <mo>=</mo>
-        <mi>𝜆</mi>
-      </math>
+          </mfrac>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+            </mrow>
+          </msup>
+          <mo>=</mo>
+          <mi>𝜆</mi>
+        </math>
+      </div>
       <p>（最後の和は<math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>の確率の総和なので<math><mn displaystyle="true">1</mn></math>。）</p>
       <p>分散は<math><mi displaystyle="true">𝔼</mi><mrow displaystyle="true"><mo>[</mo><msup><mi>𝑋</mi><mn>2</mn></msup><mo>]</mo></mrow></math>より<math><mi displaystyle="true">𝔼</mi><mrow displaystyle="true"><mo>[</mo><mrow><mi>𝑋</mi><mrow><mo>(</mo><mrow><mi>𝑋</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow></math>のほうが計算しやすい。</p>
-      <math display="block">
-        <mi>𝔼</mi>
-        <mrow>
-          <mo>[</mo>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝔼</mi>
           <mrow>
-            <mi>𝑋</mi>
+            <mo>[</mo>
             <mrow>
-              <mo>(</mo>
+              <mi>𝑋</mi>
               <mrow>
-                <mi>𝑋</mi>
-                <mo>−</mo>
-                <mn>1</mn>
+                <mo>(</mo>
+                <mrow>
+                  <mi>𝑋</mi>
+                  <mo>−</mo>
+                  <mn>1</mn>
+                </mrow>
+                <mo>)</mo>
               </mrow>
-              <mo>)</mo>
             </mrow>
+            <mo>]</mo>
           </mrow>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <munderover>
-          <mo form="prefix" lspace="0em">∑</mo>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mn>2</mn>
-          </mrow>
-          <mi>∞</mi>
-        </munderover>
-        <mi>𝑘</mi>
-        <mrow>
-          <mo>(</mo>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo>−</mo>
-            <mn>1</mn>
-          </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mfrac>
-          <msup>
-            <mi>𝜆</mi>
-            <mi>𝑘</mi>
-          </msup>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-          </mrow>
-        </msup>
-        <mo>=</mo>
-        <msup>
-          <mi>𝜆</mi>
-          <mn>2</mn>
-        </msup>
-        <munderover>
-          <mo form="prefix">∑</mo>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mn>2</mn>
-          </mrow>
-          <mi>∞</mi>
-        </munderover>
-        <mfrac>
-          <msup>
-            <mi>𝜆</mi>
+          <mo>=</mo>
+          <munderover>
+            <mo form="prefix" lspace="0em">∑</mo>
             <mrow>
               <mi>𝑘</mi>
-              <mo lspace="0em" rspace="0em">−</mo>
+              <mo lspace="0em" rspace="0em">=</mo>
               <mn>2</mn>
             </mrow>
-          </msup>
-          <mrow>
-            <mrow>
-              <mo>(</mo>
-              <mrow>
-                <mi>𝑘</mi>
-                <mo>−</mo>
-                <mn>2</mn>
-              </mrow>
-              <mo>)</mo>
-            </mrow>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-          </mrow>
-        </msup>
-        <mo>=</mo>
-        <msup>
-          <mi>𝜆</mi>
-          <mn>2</mn>
-        </msup>
-      </math>
-      <p>よって</p>
-      <math display="block">
-        <mtext>Var</mtext>
-        <mrow>
-          <mo>[</mo>
-          <mi>𝑋</mi>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝔼</mi>
-        <mrow>
-          <mo>[</mo>
-          <mrow>
-            <mi>𝑋</mi>
-            <mrow>
-              <mo>(</mo>
-              <mrow>
-                <mi>𝑋</mi>
-                <mo>−</mo>
-                <mn>1</mn>
-              </mrow>
-              <mo>)</mo>
-            </mrow>
-          </mrow>
-          <mo>]</mo>
-        </mrow>
-        <mo>+</mo>
-        <mi>𝔼</mi>
-        <mrow>
-          <mo>[</mo>
-          <mi>𝑋</mi>
-          <mo>]</mo>
-        </mrow>
-        <mo>−</mo>
-        <msup>
+            <mi>∞</mi>
+          </munderover>
+          <mi>𝑘</mi>
           <mrow>
             <mo>(</mo>
             <mrow>
-              <mi>𝔼</mi>
-              <mrow>
-                <mo>[</mo>
-                <mi>𝑋</mi>
-                <mo>]</mo>
-              </mrow>
+              <mi>𝑘</mi>
+              <mo>−</mo>
+              <mn>1</mn>
             </mrow>
             <mo>)</mo>
           </mrow>
-          <mn>2</mn>
-        </msup>
-        <mo>=</mo>
-        <msup>
+          <mfrac>
+            <msup>
+              <mi>𝜆</mi>
+              <mi>𝑘</mi>
+            </msup>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo>!</mo>
+            </mrow>
+          </mfrac>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+            </mrow>
+          </msup>
+          <mo>=</mo>
+          <msup>
+            <mi>𝜆</mi>
+            <mn>2</mn>
+          </msup>
+          <munderover>
+            <mo form="prefix">∑</mo>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo lspace="0em" rspace="0em">=</mo>
+              <mn>2</mn>
+            </mrow>
+            <mi>∞</mi>
+          </munderover>
+          <mfrac>
+            <msup>
+              <mi>𝜆</mi>
+              <mrow>
+                <mi>𝑘</mi>
+                <mo lspace="0em" rspace="0em">−</mo>
+                <mn>2</mn>
+              </mrow>
+            </msup>
+            <mrow>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mi>𝑘</mi>
+                  <mo>−</mo>
+                  <mn>2</mn>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+              <mo>!</mo>
+            </mrow>
+          </mfrac>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+            </mrow>
+          </msup>
+          <mo>=</mo>
+          <msup>
+            <mi>𝜆</mi>
+            <mn>2</mn>
+          </msup>
+        </math>
+      </div>
+      <p>よって</p>
+      <div class="math-block">
+        <math display="block">
+          <mtext>Var</mtext>
+          <mrow>
+            <mo>[</mo>
+            <mi>𝑋</mi>
+            <mo>]</mo>
+          </mrow>
+          <mo>=</mo>
+          <mi>𝔼</mi>
+          <mrow>
+            <mo>[</mo>
+            <mrow>
+              <mi>𝑋</mi>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mi>𝑋</mi>
+                  <mo>−</mo>
+                  <mn>1</mn>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+            </mrow>
+            <mo>]</mo>
+          </mrow>
+          <mo>+</mo>
+          <mi>𝔼</mi>
+          <mrow>
+            <mo>[</mo>
+            <mi>𝑋</mi>
+            <mo>]</mo>
+          </mrow>
+          <mo>−</mo>
+          <msup>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <mi>𝔼</mi>
+                <mrow>
+                  <mo>[</mo>
+                  <mi>𝑋</mi>
+                  <mo>]</mo>
+                </mrow>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+            <mn>2</mn>
+          </msup>
+          <mo>=</mo>
+          <msup>
+            <mi>𝜆</mi>
+            <mn>2</mn>
+          </msup>
+          <mo>+</mo>
           <mi>𝜆</mi>
-          <mn>2</mn>
-        </msup>
-        <mo>+</mo>
-        <mi>𝜆</mi>
-        <mo>−</mo>
-        <msup>
+          <mo>−</mo>
+          <msup>
+            <mi>𝜆</mi>
+            <mn>2</mn>
+          </msup>
+          <mo>=</mo>
           <mi>𝜆</mi>
-          <mn>2</mn>
-        </msup>
-        <mo>=</mo>
-        <mi>𝜆</mi>
-      </math>
+        </math>
+      </div>
       <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方</p>
         階乗を含む分布では、<math>
@@ -3740,6 +3818,55 @@
       <h3 id="loc-10">4.2. モーメント母関数から求める</h3>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理</p>
+        <div class="math-block">
+          <math display="block">
+            <msub>
+              <mi>𝑀</mi>
+              <mi>𝑋</mi>
+            </msub>
+            <mrow>
+              <mo>(</mo>
+              <mi>𝜃</mi>
+              <mo>)</mo>
+            </mrow>
+            <mo>=</mo>
+            <mi>𝔼</mi>
+            <mrow>
+              <mo>[</mo>
+              <msup>
+                <mi>𝑒</mi>
+                <mrow>
+                  <mi>𝜃</mi>
+                  <mi>𝑋</mi>
+                </mrow>
+              </msup>
+              <mo>]</mo>
+            </mrow>
+            <mo>=</mo>
+            <mo form="prefix" lspace="0em" rspace="0em">exp</mo>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <mi>𝜆</mi>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <msup>
+                      <mi>𝑒</mi>
+                      <mi>𝜃</mi>
+                    </msup>
+                    <mo>−</mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+          </math>
+        </div>
+      </div>
+      <div class="math-block">
         <math display="block">
           <msub>
             <mi>𝑀</mi>
@@ -3751,190 +3878,57 @@
             <mo>)</mo>
           </mrow>
           <mo>=</mo>
-          <mi>𝔼</mi>
-          <mrow>
-            <mo>[</mo>
-            <msup>
-              <mi>𝑒</mi>
-              <mrow>
-                <mi>𝜃</mi>
-                <mi>𝑋</mi>
-              </mrow>
-            </msup>
-            <mo>]</mo>
-          </mrow>
-          <mo>=</mo>
-          <mo form="prefix" lspace="0em" rspace="0em">exp</mo>
-          <mrow>
-            <mo>(</mo>
+          <munderover>
+            <mo form="prefix" lspace="0em">∑</mo>
             <mrow>
+              <mi>𝑘</mi>
+              <mo lspace="0em" rspace="0em">=</mo>
+              <mn>0</mn>
+            </mrow>
+            <mi>∞</mi>
+          </munderover>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mi>𝜃</mi>
+              <mi>𝑘</mi>
+            </mrow>
+          </msup>
+          <mfrac>
+            <msup>
               <mi>𝜆</mi>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <msup>
-                    <mi>𝑒</mi>
-                    <mi>𝜃</mi>
-                  </msup>
-                  <mo>−</mo>
-                  <mn>1</mn>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
-            </mrow>
-            <mo>)</mo>
-          </mrow>
-        </math>
-      </div>
-      <math display="block">
-        <msub>
-          <mi>𝑀</mi>
-          <mi>𝑋</mi>
-        </msub>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝜃</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <munderover>
-          <mo form="prefix" lspace="0em">∑</mo>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mn>0</mn>
-          </mrow>
-          <mi>∞</mi>
-        </munderover>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mi>𝜃</mi>
-            <mi>𝑘</mi>
-          </mrow>
-        </msup>
-        <mfrac>
-          <msup>
-            <mi>𝜆</mi>
-            <mi>𝑘</mi>
-          </msup>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-          </mrow>
-        </msup>
-        <mo>=</mo>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-          </mrow>
-        </msup>
-        <munderover>
-          <mo form="prefix">∑</mo>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mn>0</mn>
-          </mrow>
-          <mi>∞</mi>
-        </munderover>
-        <mfrac>
-          <msup>
+              <mi>𝑘</mi>
+            </msup>
             <mrow>
-              <mo>(</mo>
-              <mrow>
-                <mi>𝜆</mi>
-                <msup>
-                  <mi>𝑒</mi>
-                  <mi>𝜃</mi>
-                </msup>
-              </mrow>
-              <mo>)</mo>
+              <mi>𝑘</mi>
+              <mo>!</mo>
             </mrow>
-            <mi>𝑘</mi>
+          </mfrac>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+            </mrow>
           </msup>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-        <mo>=</mo>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-          </mrow>
-        </msup>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mi>𝜆</mi>
-            <msup>
-              <mi>𝑒</mi>
-              <mi>𝜃</mi>
-            </msup>
-          </mrow>
-        </msup>
-      </math>
-      <p>微分すると</p>
-      <math display="block">
-        <msubsup>
-          <mi>𝑀</mi>
-          <mi>𝑋</mi>
-          <mo>′</mo>
-        </msubsup>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝜃</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝜆</mi>
-        <msup>
-          <mi>𝑒</mi>
-          <mi>𝜃</mi>
-        </msup>
-        <msub>
-          <mi>𝑀</mi>
-          <mi>𝑋</mi>
-        </msub>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝜃</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo rspace="0em">,</mo>
-        <mspace width="2em"/>
-        <msubsup>
-          <mi>𝑀</mi>
-          <mi>𝑋</mi>
-          <mo>″</mo>
-        </msubsup>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝜃</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mrow>
-          <mo>(</mo>
-          <mrow>
-            <mi>𝜆</mi>
-            <msup>
-              <mi>𝑒</mi>
-              <mi>𝜃</mi>
-            </msup>
-            <mo>+</mo>
+          <mo>=</mo>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+            </mrow>
+          </msup>
+          <munderover>
+            <mo form="prefix">∑</mo>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo lspace="0em" rspace="0em">=</mo>
+              <mn>0</mn>
+            </mrow>
+            <mi>∞</mi>
+          </munderover>
+          <mfrac>
             <msup>
               <mrow>
                 <mo>(</mo>
@@ -3947,325 +3941,487 @@
                 </mrow>
                 <mo>)</mo>
               </mrow>
+              <mi>𝑘</mi>
+            </msup>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo>!</mo>
+            </mrow>
+          </mfrac>
+          <mo>=</mo>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+            </mrow>
+          </msup>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mi>𝜆</mi>
+              <msup>
+                <mi>𝑒</mi>
+                <mi>𝜃</mi>
+              </msup>
+            </mrow>
+          </msup>
+        </math>
+      </div>
+      <p>微分すると</p>
+      <div class="math-block">
+        <math display="block">
+          <msubsup>
+            <mi>𝑀</mi>
+            <mi>𝑋</mi>
+            <mo>′</mo>
+          </msubsup>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝜃</mi>
+            <mo>)</mo>
+          </mrow>
+          <mo>=</mo>
+          <mi>𝜆</mi>
+          <msup>
+            <mi>𝑒</mi>
+            <mi>𝜃</mi>
+          </msup>
+          <msub>
+            <mi>𝑀</mi>
+            <mi>𝑋</mi>
+          </msub>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝜃</mi>
+            <mo>)</mo>
+          </mrow>
+          <mo rspace="0em">,</mo>
+          <mspace width="2em"/>
+          <msubsup>
+            <mi>𝑀</mi>
+            <mi>𝑋</mi>
+            <mo>″</mo>
+          </msubsup>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝜃</mi>
+            <mo>)</mo>
+          </mrow>
+          <mo>=</mo>
+          <mrow>
+            <mo>(</mo>
+            <mrow>
+              <mi>𝜆</mi>
+              <msup>
+                <mi>𝑒</mi>
+                <mi>𝜃</mi>
+              </msup>
+              <mo>+</mo>
+              <msup>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <mi>𝜆</mi>
+                    <msup>
+                      <mi>𝑒</mi>
+                      <mi>𝜃</mi>
+                    </msup>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+                <mn>2</mn>
+              </msup>
+            </mrow>
+            <mo>)</mo>
+          </mrow>
+          <msub>
+            <mi>𝑀</mi>
+            <mi>𝑋</mi>
+          </msub>
+          <mrow>
+            <mo>(</mo>
+            <mi>𝜃</mi>
+            <mo>)</mo>
+          </mrow>
+        </math>
+      </div>
+      <p>なので、<math><mi displaystyle="true">𝜃</mi><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>を代入して</p>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝔼</mi>
+          <mrow>
+            <mo>[</mo>
+            <mi>𝑋</mi>
+            <mo>]</mo>
+          </mrow>
+          <mo>=</mo>
+          <msubsup>
+            <mi>𝑀</mi>
+            <mi>𝑋</mi>
+            <mo>′</mo>
+          </msubsup>
+          <mrow>
+            <mo>(</mo>
+            <mn>0</mn>
+            <mo>)</mo>
+          </mrow>
+          <mo>=</mo>
+          <mi>𝜆</mi>
+          <mo rspace="0em">,</mo>
+          <mspace width="2em"/>
+          <mi>𝔼</mi>
+          <mrow>
+            <mo>[</mo>
+            <msup>
+              <mi>𝑋</mi>
               <mn>2</mn>
             </msup>
+            <mo>]</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <msub>
-          <mi>𝑀</mi>
-          <mi>𝑋</mi>
-        </msub>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝜃</mi>
-          <mo>)</mo>
-        </mrow>
-      </math>
-      <p>なので、<math><mi displaystyle="true">𝜃</mi><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>を代入して</p>
-      <math display="block">
-        <mi>𝔼</mi>
-        <mrow>
-          <mo>[</mo>
-          <mi>𝑋</mi>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <msubsup>
-          <mi>𝑀</mi>
-          <mi>𝑋</mi>
-          <mo>′</mo>
-        </msubsup>
-        <mrow>
-          <mo>(</mo>
-          <mn>0</mn>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝜆</mi>
-        <mo rspace="0em">,</mo>
-        <mspace width="2em"/>
-        <mi>𝔼</mi>
-        <mrow>
-          <mo>[</mo>
-          <msup>
+          <mo>=</mo>
+          <msubsup>
+            <mi>𝑀</mi>
             <mi>𝑋</mi>
+            <mo>″</mo>
+          </msubsup>
+          <mrow>
+            <mo>(</mo>
+            <mn>0</mn>
+            <mo>)</mo>
+          </mrow>
+          <mo>=</mo>
+          <mi>𝜆</mi>
+          <mo>+</mo>
+          <msup>
+            <mi>𝜆</mi>
             <mn>2</mn>
           </msup>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <msubsup>
-          <mi>𝑀</mi>
-          <mi>𝑋</mi>
-          <mo>″</mo>
-        </msubsup>
-        <mrow>
-          <mo>(</mo>
-          <mn>0</mn>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝜆</mi>
-        <mo>+</mo>
-        <msup>
+          <mo rspace="0em">,</mo>
+          <mspace width="2em"/>
+          <mtext>Var</mtext>
+          <mrow>
+            <mo>[</mo>
+            <mi>𝑋</mi>
+            <mo>]</mo>
+          </mrow>
+          <mo>=</mo>
           <mi>𝜆</mi>
-          <mn>2</mn>
-        </msup>
-        <mo rspace="0em">,</mo>
-        <mspace width="2em"/>
-        <mtext>Var</mtext>
-        <mrow>
-          <mo>[</mo>
-          <mi>𝑋</mi>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝜆</mi>
-      </math>
+        </math>
+      </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理：再生性</p>
         <p>独立に<math><msub displaystyle="true"><mi>𝑋</mi><mn>1</mn></msub><mo displaystyle="true">∼</mo><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><msub><mi>𝜆</mi><mn>1</mn></msub><mo>)</mo></mrow></math>、<math><msub displaystyle="true"><mi>𝑋</mi><mn>2</mn></msub><mo displaystyle="true">∼</mo><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><msub><mi>𝜆</mi><mn>2</mn></msub><mo>)</mo></mrow></math>なら</p>
-        <math display="block">
-          <msub>
-            <mi>𝑀</mi>
+        <div class="math-block">
+          <math display="block">
+            <msub>
+              <mi>𝑀</mi>
+              <mrow>
+                <msub>
+                  <mi>𝑋</mi>
+                  <mn>1</mn>
+                </msub>
+                <mo lspace="0em" rspace="0em">+</mo>
+                <msub>
+                  <mi>𝑋</mi>
+                  <mn>2</mn>
+                </msub>
+              </mrow>
+            </msub>
             <mrow>
+              <mo>(</mo>
+              <mi>𝜃</mi>
+              <mo>)</mo>
+            </mrow>
+            <mo>=</mo>
+            <msub>
+              <mi>𝑀</mi>
               <msub>
                 <mi>𝑋</mi>
                 <mn>1</mn>
               </msub>
-              <mo lspace="0em" rspace="0em">+</mo>
+            </msub>
+            <mrow>
+              <mo>(</mo>
+              <mi>𝜃</mi>
+              <mo>)</mo>
+            </mrow>
+            <msub>
+              <mi>𝑀</mi>
               <msub>
                 <mi>𝑋</mi>
                 <mn>2</mn>
               </msub>
+            </msub>
+            <mrow>
+              <mo>(</mo>
+              <mi>𝜃</mi>
+              <mo>)</mo>
             </mrow>
+            <mo>=</mo>
+            <mo form="prefix" lspace="0em" rspace="0em">exp</mo>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <msub>
+                      <mi>𝜆</mi>
+                      <mn>1</mn>
+                    </msub>
+                    <mo>+</mo>
+                    <msub>
+                      <mi>𝜆</mi>
+                      <mn>2</mn>
+                    </msub>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <msup>
+                      <mi>𝑒</mi>
+                      <mi>𝜃</mi>
+                    </msup>
+                    <mo>−</mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+          </math>
+        </div>
+        より<math>
+          <msub displaystyle="true">
+            <mi>𝑋</mi>
+            <mn>1</mn>
           </msub>
-          <mrow>
-            <mo>(</mo>
-            <mi>𝜃</mi>
-            <mo>)</mo>
-          </mrow>
-          <mo>=</mo>
-          <msub>
-            <mi>𝑀</mi>
-            <msub>
-              <mi>𝑋</mi>
-              <mn>1</mn>
-            </msub>
+          <mo displaystyle="true">+</mo>
+          <msub displaystyle="true">
+            <mi>𝑋</mi>
+            <mn>2</mn>
           </msub>
-          <mrow>
-            <mo>(</mo>
-            <mi>𝜃</mi>
-            <mo>)</mo>
-          </mrow>
-          <msub>
-            <mi>𝑀</mi>
-            <msub>
-              <mi>𝑋</mi>
-              <mn>2</mn>
-            </msub>
-          </msub>
-          <mrow>
-            <mo>(</mo>
-            <mi>𝜃</mi>
-            <mo>)</mo>
-          </mrow>
-          <mo>=</mo>
-          <mo form="prefix" lspace="0em" rspace="0em">exp</mo>
-          <mrow>
+          <mo displaystyle="true">∼</mo>
+          <mtext displaystyle="true">𝑃𝑜</mtext>
+          <mrow displaystyle="true">
             <mo>(</mo>
             <mrow>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <msub>
-                    <mi>𝜆</mi>
-                    <mn>1</mn>
-                  </msub>
-                  <mo>+</mo>
-                  <msub>
-                    <mi>𝜆</mi>
-                    <mn>2</mn>
-                  </msub>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <msup>
-                    <mi>𝑒</mi>
-                    <mi>𝜃</mi>
-                  </msup>
-                  <mo>−</mo>
-                  <mn>1</mn>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
+              <msub>
+                <mi>𝜆</mi>
+                <mn>1</mn>
+              </msub>
+              <mo>+</mo>
+              <msub>
+                <mi>𝜆</mi>
+                <mn>2</mn>
+              </msub>
             </mrow>
             <mo>)</mo>
           </mrow>
-        </math>
-        <p>より<math><msub displaystyle="true"><mi>𝑋</mi><mn>1</mn></msub><mo displaystyle="true">+</mo><msub displaystyle="true"><mi>𝑋</mi><mn>2</mn></msub><mo displaystyle="true">∼</mo><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mrow><msub><mi>𝜆</mi><mn>1</mn></msub><mo>+</mo><msub><mi>𝜆</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow></math>。</p>
+        </math>。
       </div>
       <p>これは「時間<math><mi displaystyle="true">𝑠</mi></math>の回数と、それに続く時間<math><mi displaystyle="true">𝑡</mi></math>の回数を合わせると、時間<math><mi displaystyle="true">𝑠</mi><mo displaystyle="true">+</mo><mi displaystyle="true">𝑡</mi></math>の回数になる」（<math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜆</mi><mi>𝑠</mi></mrow><mo>)</mo></mrow></math>と<math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜆</mi><mi>𝑡</mi></mrow><mo>)</mo></mrow></math>の和が<math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜆</mi><mrow><mo>(</mo><mrow><mi>𝑠</mi><mo>+</mo><mi>𝑡</mi></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></math>）というポアソン過程の性質と対応している。</p>
       <h2 id="loc-11">5. 指数分布の平均・分散</h2>
       <p><math><mi displaystyle="true">𝑇</mi><mo displaystyle="true">∼</mo><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>とする。</p>
       <h3 id="loc-12">5.1. 定義から直接求める</h3>
       <p><a href="../sampling-distributions/"><math><mi mathvariant="normal" displaystyle="true">Γ</mi></math>関数</a>の性質<math><msubsup displaystyle="true"><mo lspace="0em">∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup displaystyle="true"><mi>𝑡</mi><mi>𝑛</mi></msup><msup displaystyle="true"><mi>𝑒</mi><mrow><mo>−</mo><mi>𝜆</mi><mi>𝑡</mi></mrow></msup><mi displaystyle="true">𝑑</mi><mi displaystyle="true">𝑡</mi><mo displaystyle="true">=</mo><mfrac displaystyle="true"><mrow><mi>𝑛</mi><mo>!</mo></mrow><msup><mi>𝜆</mi><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">+</mo><mn>1</mn></mrow></msup></mfrac></math>を使うと</p>
-      <math display="block">
-        <mtable class="multiline-equation aligned">
-          <mtr>
-            <mtd>
-              <mi>𝔼</mi>
-              <mrow>
-                <mo>[</mo>
-                <mi>𝑇</mi>
-                <mo>]</mo>
-              </mrow>
-            </mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <msubsup>
-                <mo form="prefix" lspace="0em">∫</mo>
-                <mn>0</mn>
-                <mi>∞</mi>
-              </msubsup>
-              <mi>𝑡</mi>
-              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
-              <mi>𝜆</mi>
-              <msup>
-                <mi>𝑒</mi>
+      <div class="math-block">
+        <math display="block">
+          <mtable class="multiline-equation aligned">
+            <mtr>
+              <mtd>
+                <mi>𝔼</mi>
                 <mrow>
-                  <mo>−</mo>
-                  <mi>𝜆</mi>
-                  <mi>𝑡</mi>
+                  <mo>[</mo>
+                  <mi>𝑇</mi>
+                  <mo>]</mo>
                 </mrow>
-              </msup>
-              <mi>𝑑</mi>
-              <mi>𝑡</mi>
-              <mo>=</mo>
-              <mi>𝜆</mi>
-              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
-              <mfrac>
-                <mrow>
-                  <mn>1</mn>
-                  <mo>!</mo>
-                </mrow>
+              </mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <msubsup>
+                  <mo form="prefix" lspace="0em">∫</mo>
+                  <mn>0</mn>
+                  <mi>∞</mi>
+                </msubsup>
+                <mi>𝑡</mi>
+                <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
+                <mi>𝜆</mi>
                 <msup>
+                  <mi>𝑒</mi>
+                  <mrow>
+                    <mo>−</mo>
+                    <mi>𝜆</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                </msup>
+                <mi>𝑑</mi>
+                <mi>𝑡</mi>
+                <mo>=</mo>
+                <mi>𝜆</mi>
+                <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
+                <mfrac>
+                  <mrow>
+                    <mn>1</mn>
+                    <mo>!</mo>
+                  </mrow>
+                  <msup>
+                    <mi>𝜆</mi>
+                    <mn>2</mn>
+                  </msup>
+                </mfrac>
+                <mo>=</mo>
+                <mfrac>
+                  <mn>1</mn>
                   <mi>𝜆</mi>
+                </mfrac>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mi>𝔼</mi>
+                <mrow>
+                  <mo>[</mo>
+                  <msup>
+                    <mi>𝑇</mi>
+                    <mn>2</mn>
+                  </msup>
+                  <mo>]</mo>
+                </mrow>
+              </mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <msubsup>
+                  <mo form="prefix" lspace="0em">∫</mo>
+                  <mn>0</mn>
+                  <mi>∞</mi>
+                </msubsup>
+                <msup>
+                  <mi>𝑡</mi>
                   <mn>2</mn>
                 </msup>
-              </mfrac>
-              <mo>=</mo>
+                <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
+                <mi>𝜆</mi>
+                <msup>
+                  <mi>𝑒</mi>
+                  <mrow>
+                    <mo>−</mo>
+                    <mi>𝜆</mi>
+                    <mi>𝑡</mi>
+                  </mrow>
+                </msup>
+                <mi>𝑑</mi>
+                <mi>𝑡</mi>
+                <mo>=</mo>
+                <mi>𝜆</mi>
+                <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
+                <mfrac>
+                  <mrow>
+                    <mn>2</mn>
+                    <mo>!</mo>
+                  </mrow>
+                  <msup>
+                    <mi>𝜆</mi>
+                    <mn>3</mn>
+                  </msup>
+                </mfrac>
+                <mo>=</mo>
+                <mfrac>
+                  <mn>2</mn>
+                  <msup>
+                    <mi>𝜆</mi>
+                    <mn>2</mn>
+                  </msup>
+                </mfrac>
+              </mtd>
+            </mtr>
+          </mtable>
+        </math>
+      </div>
+      <p>よって</p>
+      <div class="math-block">
+        <math display="block">
+          <mtext>Var</mtext>
+          <mrow>
+            <mo>[</mo>
+            <mi>𝑇</mi>
+            <mo>]</mo>
+          </mrow>
+          <mo>=</mo>
+          <mfrac>
+            <mn>2</mn>
+            <msup>
+              <mi>𝜆</mi>
+              <mn>2</mn>
+            </msup>
+          </mfrac>
+          <mo>−</mo>
+          <msup>
+            <mrow>
+              <mo>(</mo>
               <mfrac>
                 <mn>1</mn>
                 <mi>𝜆</mi>
               </mfrac>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd>
-              <mi>𝔼</mi>
-              <mrow>
-                <mo>[</mo>
-                <msup>
-                  <mi>𝑇</mi>
-                  <mn>2</mn>
-                </msup>
-                <mo>]</mo>
-              </mrow>
-            </mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <msubsup>
-                <mo form="prefix" lspace="0em">∫</mo>
-                <mn>0</mn>
-                <mi>∞</mi>
-              </msubsup>
-              <msup>
-                <mi>𝑡</mi>
-                <mn>2</mn>
-              </msup>
-              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
-              <mi>𝜆</mi>
-              <msup>
-                <mi>𝑒</mi>
-                <mrow>
-                  <mo>−</mo>
-                  <mi>𝜆</mi>
-                  <mi>𝑡</mi>
-                </mrow>
-              </msup>
-              <mi>𝑑</mi>
-              <mi>𝑡</mi>
-              <mo>=</mo>
-              <mi>𝜆</mi>
-              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
-              <mfrac>
-                <mrow>
-                  <mn>2</mn>
-                  <mo>!</mo>
-                </mrow>
-                <msup>
-                  <mi>𝜆</mi>
-                  <mn>3</mn>
-                </msup>
-              </mfrac>
-              <mo>=</mo>
-              <mfrac>
-                <mn>2</mn>
-                <msup>
-                  <mi>𝜆</mi>
-                  <mn>2</mn>
-                </msup>
-              </mfrac>
-            </mtd>
-          </mtr>
-        </mtable>
-      </math>
-      <p>よって</p>
-      <math display="block">
-        <mtext>Var</mtext>
-        <mrow>
-          <mo>[</mo>
-          <mi>𝑇</mi>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <mfrac>
-          <mn>2</mn>
-          <msup>
-            <mi>𝜆</mi>
+              <mo>)</mo>
+            </mrow>
             <mn>2</mn>
           </msup>
-        </mfrac>
-        <mo>−</mo>
-        <msup>
-          <mrow>
-            <mo>(</mo>
-            <mfrac>
-              <mn>1</mn>
+          <mo>=</mo>
+          <mfrac>
+            <mn>1</mn>
+            <msup>
               <mi>𝜆</mi>
-            </mfrac>
-            <mo>)</mo>
-          </mrow>
-          <mn>2</mn>
-        </msup>
-        <mo>=</mo>
-        <mfrac>
-          <mn>1</mn>
-          <msup>
-            <mi>𝜆</mi>
-            <mn>2</mn>
-          </msup>
-        </mfrac>
-      </math>
+              <mn>2</mn>
+            </msup>
+          </mfrac>
+        </math>
+      </div>
       <h3 id="loc-13">5.2. モーメント母関数から求める</h3>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理</p>
         <p><math><mi displaystyle="true">𝜃</mi><mo displaystyle="true">&lt;</mo><mi displaystyle="true">𝜆</mi></math>について</p>
+        <div class="math-block">
+          <math display="block">
+            <msub>
+              <mi>𝑀</mi>
+              <mi>𝑇</mi>
+            </msub>
+            <mrow>
+              <mo>(</mo>
+              <mi>𝜃</mi>
+              <mo>)</mo>
+            </mrow>
+            <mo>=</mo>
+            <mi>𝔼</mi>
+            <mrow>
+              <mo>[</mo>
+              <msup>
+                <mi>𝑒</mi>
+                <mrow>
+                  <mi>𝜃</mi>
+                  <mi>𝑇</mi>
+                </mrow>
+              </msup>
+              <mo>]</mo>
+            </mrow>
+            <mo>=</mo>
+            <mfrac>
+              <mi>𝜆</mi>
+              <mrow>
+                <mi>𝜆</mi>
+                <mo>−</mo>
+                <mi>𝜃</mi>
+              </mrow>
+            </mfrac>
+          </math>
+        </div>
+      </div>
+      <div class="math-block">
         <math display="block">
           <msub>
             <mi>𝑀</mi>
@@ -4277,18 +4433,54 @@
             <mo>)</mo>
           </mrow>
           <mo>=</mo>
-          <mi>𝔼</mi>
-          <mrow>
-            <mo>[</mo>
-            <msup>
-              <mi>𝑒</mi>
+          <msubsup>
+            <mo form="prefix" lspace="0em">∫</mo>
+            <mn>0</mn>
+            <mi>∞</mi>
+          </msubsup>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mi>𝜃</mi>
+              <mi>𝑡</mi>
+            </mrow>
+          </msup>
+          <mi>𝜆</mi>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+              <mi>𝑡</mi>
+            </mrow>
+          </msup>
+          <mi>𝑑</mi>
+          <mi>𝑡</mi>
+          <mo>=</mo>
+          <mi>𝜆</mi>
+          <msubsup>
+            <mo form="prefix">∫</mo>
+            <mn>0</mn>
+            <mi>∞</mi>
+          </msubsup>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
               <mrow>
-                <mi>𝜃</mi>
-                <mi>𝑇</mi>
+                <mo>(</mo>
+                <mrow>
+                  <mi>𝜆</mi>
+                  <mo lspace="0em" rspace="0em">−</mo>
+                  <mi>𝜃</mi>
+                </mrow>
+                <mo>)</mo>
               </mrow>
-            </msup>
-            <mo>]</mo>
-          </mrow>
+              <mi>𝑡</mi>
+            </mrow>
+          </msup>
+          <mi>𝑑</mi>
+          <mi>𝑡</mi>
           <mo>=</mo>
           <mfrac>
             <mi>𝜆</mi>
@@ -4300,225 +4492,160 @@
           </mfrac>
         </math>
       </div>
-      <math display="block">
-        <msub>
-          <mi>𝑀</mi>
-          <mi>𝑇</mi>
-        </msub>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝜃</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <msubsup>
-          <mo form="prefix" lspace="0em">∫</mo>
-          <mn>0</mn>
-          <mi>∞</mi>
-        </msubsup>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mi>𝜃</mi>
-            <mi>𝑡</mi>
-          </mrow>
-        </msup>
-        <mi>𝜆</mi>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-            <mi>𝑡</mi>
-          </mrow>
-        </msup>
-        <mi>𝑑</mi>
-        <mi>𝑡</mi>
-        <mo>=</mo>
-        <mi>𝜆</mi>
-        <msubsup>
-          <mo form="prefix">∫</mo>
-          <mn>0</mn>
-          <mi>∞</mi>
-        </msubsup>
-        <msup>
-          <mi>𝑒</mi>
-          <mrow>
-            <mo>−</mo>
-            <mrow>
-              <mo>(</mo>
-              <mrow>
-                <mi>𝜆</mi>
-                <mo lspace="0em" rspace="0em">−</mo>
-                <mi>𝜃</mi>
-              </mrow>
-              <mo>)</mo>
-            </mrow>
-            <mi>𝑡</mi>
-          </mrow>
-        </msup>
-        <mi>𝑑</mi>
-        <mi>𝑡</mi>
-        <mo>=</mo>
-        <mfrac>
-          <mi>𝜆</mi>
-          <mrow>
-            <mi>𝜆</mi>
-            <mo>−</mo>
-            <mi>𝜃</mi>
-          </mrow>
-        </mfrac>
-      </math>
       <p>（<math><mi displaystyle="true">𝜃</mi><mo displaystyle="true">&lt;</mo><mi displaystyle="true">𝜆</mi></math>でないと積分が発散する。）</p>
       <p>これを等比級数として展開すると</p>
-      <math display="block">
-        <msub>
-          <mi>𝑀</mi>
-          <mi>𝑇</mi>
-        </msub>
-        <mrow>
-          <mo>(</mo>
-          <mi>𝜃</mi>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mfrac>
-          <mn>1</mn>
-          <mrow>
-            <mn>1</mn>
-            <mo>−</mo>
-            <mi>𝜃</mi>
-            <mspace width="0.2222em"/>
-            <mtext>/</mtext>
-            <mspace width="0.2222em"/>
-            <mi>𝜆</mi>
-          </mrow>
-        </mfrac>
-        <mo>=</mo>
-        <munderover>
-          <mo form="prefix" lspace="0em">∑</mo>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mn>0</mn>
-          </mrow>
-          <mi>∞</mi>
-        </munderover>
-        <msup>
+      <div class="math-block">
+        <math display="block">
+          <msub>
+            <mi>𝑀</mi>
+            <mi>𝑇</mi>
+          </msub>
           <mrow>
             <mo>(</mo>
-            <mfrac>
-              <mi>𝜃</mi>
-              <mi>𝜆</mi>
-            </mfrac>
+            <mi>𝜃</mi>
             <mo>)</mo>
           </mrow>
-          <mi>𝑘</mi>
-        </msup>
-        <mo>=</mo>
-        <munderover>
-          <mo form="prefix" lspace="0em">∑</mo>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mn>0</mn>
-          </mrow>
-          <mi>∞</mi>
-        </munderover>
-        <mfrac>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo>!</mo>
-          </mrow>
+          <mo>=</mo>
+          <mfrac>
+            <mn>1</mn>
+            <mrow>
+              <mn>1</mn>
+              <mo>−</mo>
+              <mi>𝜃</mi>
+              <mspace width="0.2222em"/>
+              <mtext>/</mtext>
+              <mspace width="0.2222em"/>
+              <mi>𝜆</mi>
+            </mrow>
+          </mfrac>
+          <mo>=</mo>
+          <munderover>
+            <mo form="prefix" lspace="0em">∑</mo>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo lspace="0em" rspace="0em">=</mo>
+              <mn>0</mn>
+            </mrow>
+            <mi>∞</mi>
+          </munderover>
           <msup>
-            <mi>𝜆</mi>
+            <mrow>
+              <mo>(</mo>
+              <mfrac>
+                <mi>𝜃</mi>
+                <mi>𝜆</mi>
+              </mfrac>
+              <mo>)</mo>
+            </mrow>
             <mi>𝑘</mi>
           </msup>
-        </mfrac>
-        <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
-        <mfrac>
-          <msup>
-            <mi>𝜃</mi>
-            <mi>𝑘</mi>
-          </msup>
-          <mrow>
-            <mi>𝑘</mi>
-            <mo>!</mo>
-          </mrow>
-        </mfrac>
-      </math>
+          <mo>=</mo>
+          <munderover>
+            <mo form="prefix" lspace="0em">∑</mo>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo lspace="0em" rspace="0em">=</mo>
+              <mn>0</mn>
+            </mrow>
+            <mi>∞</mi>
+          </munderover>
+          <mfrac>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo>!</mo>
+            </mrow>
+            <msup>
+              <mi>𝜆</mi>
+              <mi>𝑘</mi>
+            </msup>
+          </mfrac>
+          <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo>
+          <mfrac>
+            <msup>
+              <mi>𝜃</mi>
+              <mi>𝑘</mi>
+            </msup>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo>!</mo>
+            </mrow>
+          </mfrac>
+        </math>
+      </div>
       <p>モーメント母関数の展開<math><msub displaystyle="true"><mi>𝑀</mi><mi>𝑇</mi></msub><mrow displaystyle="true"><mo>(</mo><mi>𝜃</mi><mo>)</mo></mrow><mo displaystyle="true">=</mo><munder displaystyle="true"><mo form="prefix" lspace="0em">∑</mo><mi>𝑘</mi></munder><mi displaystyle="true">𝔼</mi><mrow displaystyle="true"><mo>[</mo><msup><mi>𝑇</mi><mi>𝑘</mi></msup><mo>]</mo></mrow><mfrac displaystyle="true"><msup><mi>𝜃</mi><mi>𝑘</mi></msup><mrow><mi>𝑘</mi><mo>!</mo></mrow></mfrac></math>と係数を比べて</p>
-      <math display="block">
-        <mi>𝔼</mi>
-        <mrow>
-          <mo>[</mo>
-          <msup>
-            <mi>𝑇</mi>
-            <mi>𝑘</mi>
-          </msup>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <mfrac>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝔼</mi>
           <mrow>
-            <mi>𝑘</mi>
-            <mo>!</mo>
+            <mo>[</mo>
+            <msup>
+              <mi>𝑇</mi>
+              <mi>𝑘</mi>
+            </msup>
+            <mo>]</mo>
           </mrow>
-          <msup>
-            <mi>𝜆</mi>
-            <mi>𝑘</mi>
-          </msup>
-        </mfrac>
-        <mspace width="1em"/>
-        <mo lspace="0em" rspace="0em" stretchy="false">⟹</mo>
-        <mspace width="1em"/>
-        <mi>𝔼</mi>
-        <mrow>
-          <mo>[</mo>
-          <mi>𝑇</mi>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <mfrac>
-          <mn>1</mn>
-          <mi>𝜆</mi>
-        </mfrac>
-        <mo rspace="0em">,</mo>
-        <mspace width="2em"/>
-        <mi>𝔼</mi>
-        <mrow>
-          <mo>[</mo>
-          <msup>
+          <mo>=</mo>
+          <mfrac>
+            <mrow>
+              <mi>𝑘</mi>
+              <mo>!</mo>
+            </mrow>
+            <msup>
+              <mi>𝜆</mi>
+              <mi>𝑘</mi>
+            </msup>
+          </mfrac>
+          <mspace width="1em"/>
+          <mo lspace="0em" rspace="0em" stretchy="false">⟹</mo>
+          <mspace width="1em"/>
+          <mi>𝔼</mi>
+          <mrow>
+            <mo>[</mo>
             <mi>𝑇</mi>
-            <mn>2</mn>
-          </msup>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <mfrac>
-          <mn>2</mn>
-          <msup>
+            <mo>]</mo>
+          </mrow>
+          <mo>=</mo>
+          <mfrac>
+            <mn>1</mn>
             <mi>𝜆</mi>
+          </mfrac>
+          <mo rspace="0em">,</mo>
+          <mspace width="2em"/>
+          <mi>𝔼</mi>
+          <mrow>
+            <mo>[</mo>
+            <msup>
+              <mi>𝑇</mi>
+              <mn>2</mn>
+            </msup>
+            <mo>]</mo>
+          </mrow>
+          <mo>=</mo>
+          <mfrac>
             <mn>2</mn>
-          </msup>
-        </mfrac>
-        <mo rspace="0em">,</mo>
-        <mspace width="2em"/>
-        <mtext>Var</mtext>
-        <mrow>
-          <mo>[</mo>
-          <mi>𝑇</mi>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <mfrac>
-          <mn>1</mn>
-          <msup>
-            <mi>𝜆</mi>
-            <mn>2</mn>
-          </msup>
-        </mfrac>
-      </math>
+            <msup>
+              <mi>𝜆</mi>
+              <mn>2</mn>
+            </msup>
+          </mfrac>
+          <mo rspace="0em">,</mo>
+          <mspace width="2em"/>
+          <mtext>Var</mtext>
+          <mrow>
+            <mo>[</mo>
+            <mi>𝑇</mi>
+            <mo>]</mo>
+          </mrow>
+          <mo>=</mo>
+          <mfrac>
+            <mn>1</mn>
+            <msup>
+              <mi>𝜆</mi>
+              <mn>2</mn>
+            </msup>
+          </mfrac>
+        </math>
+      </div>
       <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方</p>
         <ul>
@@ -4527,36 +4654,38 @@
         </ul>
       </div>
       <h2 id="loc-14">6. まとめ</h2>
-      <table>
-        <tr>
-          <td><strong><strong>分布</strong></strong></td>
-          <td><strong><strong>意味</strong></strong></td>
-          <td><strong><strong>平均</strong></strong></td>
-          <td><strong><strong>分散</strong></strong></td>
-          <td><strong><strong>モーメント母関数</strong></strong></td>
-        </tr>
-        <tr>
-          <td><math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math></td>
-          <td>単位時間の回数</td>
-          <td><math><mi displaystyle="true">𝜆</mi></math></td>
-          <td><math><mi displaystyle="true">𝜆</mi></math></td>
-          <td><math><mo lspace="0em" rspace="0em" displaystyle="true">exp</mo><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜆</mi><mrow><mo>(</mo><mrow><msup><mi>𝑒</mi><mi>𝜃</mi></msup><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></math></td>
-        </tr>
-        <tr>
-          <td><math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math></td>
-          <td>次の発生までの時間</td>
-          <td><math><mfrac displaystyle="true"><mn>1</mn><mi>𝜆</mi></mfrac></math></td>
-          <td><math><mfrac displaystyle="true"><mn>1</mn><msup><mi>𝜆</mi><mn>2</mn></msup></mfrac></math></td>
-          <td><math><mfrac displaystyle="true"><mi>𝜆</mi><mrow><mi>𝜆</mi><mo>−</mo><mi>𝜃</mi></mrow></mfrac></math></td>
-        </tr>
-        <tr>
-          <td><math><mi mathvariant="normal" displaystyle="true">Γ</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>,</mo><mi>𝜆</mi></mrow><mo>)</mo></mrow></math></td>
-          <td><math><mi displaystyle="true">𝑛</mi></math>回目までの時間</td>
-          <td><math><mfrac displaystyle="true"><mi>𝑛</mi><mi>𝜆</mi></mfrac></math></td>
-          <td><math><mfrac displaystyle="true"><mi>𝑛</mi><msup><mi>𝜆</mi><mn>2</mn></msup></mfrac></math></td>
-          <td><math><msup displaystyle="true"><mrow><mo>(</mo><mfrac><mi>𝜆</mi><mrow><mi>𝜆</mi><mo>−</mo><mi>𝜃</mi></mrow></mfrac><mo>)</mo></mrow><mi>𝑛</mi></msup></math></td>
-        </tr>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <td><strong><strong>分布</strong></strong></td>
+            <td><strong><strong>意味</strong></strong></td>
+            <td><strong><strong>平均</strong></strong></td>
+            <td><strong><strong>分散</strong></strong></td>
+            <td><strong><strong>モーメント母関数</strong></strong></td>
+          </tr>
+          <tr>
+            <td><math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math></td>
+            <td>単位時間の回数</td>
+            <td><math><mi displaystyle="true">𝜆</mi></math></td>
+            <td><math><mi displaystyle="true">𝜆</mi></math></td>
+            <td><math><mo lspace="0em" rspace="0em" displaystyle="true">exp</mo><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜆</mi><mrow><mo>(</mo><mrow><msup><mi>𝑒</mi><mi>𝜃</mi></msup><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></math></td>
+          </tr>
+          <tr>
+            <td><math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math></td>
+            <td>次の発生までの時間</td>
+            <td><math><mfrac displaystyle="true"><mn>1</mn><mi>𝜆</mi></mfrac></math></td>
+            <td><math><mfrac displaystyle="true"><mn>1</mn><msup><mi>𝜆</mi><mn>2</mn></msup></mfrac></math></td>
+            <td><math><mfrac displaystyle="true"><mi>𝜆</mi><mrow><mi>𝜆</mi><mo>−</mo><mi>𝜃</mi></mrow></mfrac></math></td>
+          </tr>
+          <tr>
+            <td><math><mi mathvariant="normal" displaystyle="true">Γ</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>,</mo><mi>𝜆</mi></mrow><mo>)</mo></mrow></math></td>
+            <td><math><mi displaystyle="true">𝑛</mi></math>回目までの時間</td>
+            <td><math><mfrac displaystyle="true"><mi>𝑛</mi><mi>𝜆</mi></mfrac></math></td>
+            <td><math><mfrac displaystyle="true"><mi>𝑛</mi><msup><mi>𝜆</mi><mn>2</mn></msup></mfrac></math></td>
+            <td><math><msup displaystyle="true"><mrow><mo>(</mo><mfrac><mi>𝜆</mi><mrow><mi>𝜆</mi><mo>−</mo><mi>𝜃</mi></mrow></mfrac><mo>)</mo></mrow><mi>𝑛</mi></msup></math></td>
+          </tr>
+        </table>
+      </div>
       <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方</p>
         <ul>

@@ -20,11 +20,13 @@
       p{text-align: justify;}
       math{font-family: 'Noto Sans Math', 'Noto Sans JP', 'Noto Emoji', math; padding: 1pt;}
       math[display='block']{flex-grow: 1; flex-shrink: 1; overflow-x: auto;}
+      .math-block{max-width: 100%; overflow-x: auto; overflow-y: hidden;}
       mtable, mrow{width: max-content;}
       code{font-family: 'Noto Sans Mono', 'Noto Sans JP', 'Noto Emoji', monospace;}
       math, pre{overflow-x: auto; overflow-y: hidden; max-width: 100%;}
       a{text-decoration: none; display: inline-block; border-bottom: 1pt currentColor solid;}
-      li{overflow-x: auto;}
+      li, p, dd{overflow-x: auto;}
+      .table-wrap{max-width: 100%; overflow-x: auto;}
       li p:first-child{display: inline;}
       ol{list-style-type: none; counter-reset: dec;}
       ol > li{counter-increment: dec;}
@@ -153,68 +155,70 @@
       </nav>
       <p>統計検定2級の範囲に含まれる基本的な確率分布について、<strong><strong>なぜその分布を考えるのか（動機）</strong></strong>、定義、平均・分散、覚え方をまとめる。 <math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup></math>分布・<math><mi displaystyle="true">𝑡</mi></math>分布・<math><mi displaystyle="true">𝐹</mi></math>分布などは<a href="../sampling-distributions/">標本分布のまとめ</a>に、分布どうしの関係は<a href="../distribution-mandala/">分布の曼陀羅</a>にまとめてある。</p>
       <h2 id="loc-1">1. 一覧</h2>
-      <table>
-        <tr>
-          <td><strong><strong>分布</strong></strong></td>
-          <td><strong><strong>何を表すか</strong></strong></td>
-          <td><strong><strong>平均</strong></strong></td>
-          <td><strong><strong>分散</strong></strong></td>
-        </tr>
-        <tr>
-          <td>ベルヌーイ分布<math><mi displaystyle="true">𝐵</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math></td>
-          <td>1回の試行の成功・失敗</td>
-          <td><math><mi displaystyle="true">𝑝</mi></math></td>
-          <td><math><mi displaystyle="true">𝑝</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math></td>
-        </tr>
-        <tr>
-          <td>二項分布<math><mtext displaystyle="true">𝐵𝑖𝑛</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math></td>
-          <td><math><mi displaystyle="true">𝑛</mi></math>回中の成功回数</td>
-          <td><math><mi displaystyle="true">𝑛</mi><mi displaystyle="true">𝑝</mi></math></td>
-          <td><math><mi displaystyle="true">𝑛</mi><mi displaystyle="true">𝑝</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math></td>
-        </tr>
-        <tr>
-          <td>ポアソン分布<math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math></td>
-          <td>一定時間に起こる稀な事象の回数</td>
-          <td><math><mi displaystyle="true">𝜆</mi></math></td>
-          <td><math><mi displaystyle="true">𝜆</mi></math></td>
-        </tr>
-        <tr>
-          <td>幾何分布<math><mi displaystyle="true">𝐺</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑝</mi><mo>)</mo></mrow></math></td>
-          <td>初めて成功するまでの失敗回数</td>
-          <td><math><mfrac displaystyle="true"><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mi>𝑝</mi></mfrac></math></td>
-          <td><math><mfrac displaystyle="true"><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><msup><mi>𝑝</mi><mn>2</mn></msup></mfrac></math></td>
-        </tr>
-        <tr>
-          <td>負の二項分布<math><mi displaystyle="true">𝑁</mi><mi displaystyle="true">𝐵</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑟</mi><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math></td>
-          <td><math><mi displaystyle="true">𝑟</mi></math>回成功するまでの失敗回数</td>
-          <td><math><mfrac displaystyle="true"><mrow><mi>𝑟</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></mrow><mi>𝑝</mi></mfrac></math></td>
-          <td><math><mfrac displaystyle="true"><mrow><mi>𝑟</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></mrow><msup><mi>𝑝</mi><mn>2</mn></msup></mfrac></math></td>
-        </tr>
-        <tr>
-          <td>超幾何分布<math><mtext displaystyle="true">Hyper</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑁</mi><mo>,</mo><mi>𝑀</mi><mo>,</mo><mi>𝑛</mi></mrow><mo>)</mo></mrow></math></td>
-          <td>非復元抽出での当たりの数</td>
-          <td><math><mi displaystyle="true">𝑛</mi><mfrac displaystyle="true"><mi>𝑀</mi><mi>𝑁</mi></mfrac></math></td>
-          <td><math><mi displaystyle="true">𝑛</mi><mfrac displaystyle="true"><mi>𝑀</mi><mi>𝑁</mi></mfrac><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mi>𝑀</mi><mi>𝑁</mi></mfrac></mrow><mo>)</mo></mrow><mfrac displaystyle="true"><mrow><mi>𝑁</mi><mo>−</mo><mi>𝑛</mi></mrow><mrow><mi>𝑁</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math></td>
-        </tr>
-        <tr>
-          <td>一様分布<math><mi displaystyle="true">𝑈</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math></td>
-          <td>区間内のどこでも同じ確からしさ</td>
-          <td><math><mfrac displaystyle="true"><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mn>2</mn></mfrac></math></td>
-          <td><math><mfrac displaystyle="true"><msup><mrow><mo>(</mo><mrow><mi>𝑏</mi><mo>−</mo><mi>𝑎</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup><mn>12</mn></mfrac></math></td>
-        </tr>
-        <tr>
-          <td>指数分布<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math></td>
-          <td>次の事象が起こるまでの待ち時間</td>
-          <td><math><mfrac displaystyle="true"><mn>1</mn><mi>𝜆</mi></mfrac></math></td>
-          <td><math><mfrac displaystyle="true"><mn>1</mn><msup><mi>𝜆</mi><mn>2</mn></msup></mfrac></math></td>
-        </tr>
-        <tr>
-          <td>正規分布<math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜇</mi><mo>,</mo><msup><mi>𝜎</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow></math></td>
-          <td>多数の小さな誤差の和</td>
-          <td><math><mi displaystyle="true">𝜇</mi></math></td>
-          <td><math><msup displaystyle="true"><mi>𝜎</mi><mn>2</mn></msup></math></td>
-        </tr>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <td><strong><strong>分布</strong></strong></td>
+            <td><strong><strong>何を表すか</strong></strong></td>
+            <td><strong><strong>平均</strong></strong></td>
+            <td><strong><strong>分散</strong></strong></td>
+          </tr>
+          <tr>
+            <td>ベルヌーイ分布<math><mi displaystyle="true">𝐵</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math></td>
+            <td>1回の試行の成功・失敗</td>
+            <td><math><mi displaystyle="true">𝑝</mi></math></td>
+            <td><math><mi displaystyle="true">𝑝</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math></td>
+          </tr>
+          <tr>
+            <td>二項分布<math><mtext displaystyle="true">𝐵𝑖𝑛</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math></td>
+            <td><math><mi displaystyle="true">𝑛</mi></math>回中の成功回数</td>
+            <td><math><mi displaystyle="true">𝑛</mi><mi displaystyle="true">𝑝</mi></math></td>
+            <td><math><mi displaystyle="true">𝑛</mi><mi displaystyle="true">𝑝</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math></td>
+          </tr>
+          <tr>
+            <td>ポアソン分布<math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math></td>
+            <td>一定時間に起こる稀な事象の回数</td>
+            <td><math><mi displaystyle="true">𝜆</mi></math></td>
+            <td><math><mi displaystyle="true">𝜆</mi></math></td>
+          </tr>
+          <tr>
+            <td>幾何分布<math><mi displaystyle="true">𝐺</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑝</mi><mo>)</mo></mrow></math></td>
+            <td>初めて成功するまでの失敗回数</td>
+            <td><math><mfrac displaystyle="true"><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mi>𝑝</mi></mfrac></math></td>
+            <td><math><mfrac displaystyle="true"><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><msup><mi>𝑝</mi><mn>2</mn></msup></mfrac></math></td>
+          </tr>
+          <tr>
+            <td>負の二項分布<math><mi displaystyle="true">𝑁</mi><mi displaystyle="true">𝐵</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑟</mi><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math></td>
+            <td><math><mi displaystyle="true">𝑟</mi></math>回成功するまでの失敗回数</td>
+            <td><math><mfrac displaystyle="true"><mrow><mi>𝑟</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></mrow><mi>𝑝</mi></mfrac></math></td>
+            <td><math><mfrac displaystyle="true"><mrow><mi>𝑟</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></mrow><msup><mi>𝑝</mi><mn>2</mn></msup></mfrac></math></td>
+          </tr>
+          <tr>
+            <td>超幾何分布<math><mtext displaystyle="true">Hyper</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑁</mi><mo>,</mo><mi>𝑀</mi><mo>,</mo><mi>𝑛</mi></mrow><mo>)</mo></mrow></math></td>
+            <td>非復元抽出での当たりの数</td>
+            <td><math><mi displaystyle="true">𝑛</mi><mfrac displaystyle="true"><mi>𝑀</mi><mi>𝑁</mi></mfrac></math></td>
+            <td><math><mi displaystyle="true">𝑛</mi><mfrac displaystyle="true"><mi>𝑀</mi><mi>𝑁</mi></mfrac><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mi>𝑀</mi><mi>𝑁</mi></mfrac></mrow><mo>)</mo></mrow><mfrac displaystyle="true"><mrow><mi>𝑁</mi><mo>−</mo><mi>𝑛</mi></mrow><mrow><mi>𝑁</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math></td>
+          </tr>
+          <tr>
+            <td>一様分布<math><mi displaystyle="true">𝑈</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math></td>
+            <td>区間内のどこでも同じ確からしさ</td>
+            <td><math><mfrac displaystyle="true"><mrow><mi>𝑎</mi><mo>+</mo><mi>𝑏</mi></mrow><mn>2</mn></mfrac></math></td>
+            <td><math><mfrac displaystyle="true"><msup><mrow><mo>(</mo><mrow><mi>𝑏</mi><mo>−</mo><mi>𝑎</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup><mn>12</mn></mfrac></math></td>
+          </tr>
+          <tr>
+            <td>指数分布<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math></td>
+            <td>次の事象が起こるまでの待ち時間</td>
+            <td><math><mfrac displaystyle="true"><mn>1</mn><mi>𝜆</mi></mfrac></math></td>
+            <td><math><mfrac displaystyle="true"><mn>1</mn><msup><mi>𝜆</mi><mn>2</mn></msup></mfrac></math></td>
+          </tr>
+          <tr>
+            <td>正規分布<math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜇</mi><mo>,</mo><msup><mi>𝜎</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow></math></td>
+            <td>多数の小さな誤差の和</td>
+            <td><math><mi displaystyle="true">𝜇</mi></math></td>
+            <td><math><msup displaystyle="true"><mi>𝜎</mi><mn>2</mn></msup></math></td>
+          </tr>
+        </table>
+      </div>
       <h2 id="loc-2">2. 離散型の分布</h2>
       <h3 id="loc-3">2.1. ベルヌーイ分布</h3>
       <div style="border-left: 4px solid #0891b2; background-color: #0891b21f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
@@ -227,37 +231,41 @@
       </div>
       <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義</p>
-        <math display="block">
-          <mo lspace="0em" rspace="0em">Pr</mo>
-          <mrow>
-            <mo>{</mo>
+        <div class="math-block">
+          <math display="block">
+            <mo lspace="0em" rspace="0em">Pr</mo>
             <mrow>
-              <mi>𝑋</mi>
-              <mo>=</mo>
-              <mn>1</mn>
+              <mo>{</mo>
+              <mrow>
+                <mi>𝑋</mi>
+                <mo>=</mo>
+                <mn>1</mn>
+              </mrow>
+              <mo>}</mo>
             </mrow>
-            <mo>}</mo>
-          </mrow>
-          <mo>=</mo>
-          <mi>𝑝</mi>
-          <mo rspace="0em">,</mo>
-          <mspace width="2em"/>
-          <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
-          <mrow>
-            <mo>{</mo>
+            <mo>=</mo>
+            <mi>𝑝</mi>
+            <mo rspace="0em">,</mo>
+            <mspace width="2em"/>
+            <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
             <mrow>
-              <mi>𝑋</mi>
-              <mo>=</mo>
-              <mn>0</mn>
+              <mo>{</mo>
+              <mrow>
+                <mi>𝑋</mi>
+                <mo>=</mo>
+                <mn>0</mn>
+              </mrow>
+              <mo>}</mo>
             </mrow>
-            <mo>}</mo>
-          </mrow>
-          <mo>=</mo>
-          <mn>1</mn>
-          <mo>−</mo>
-          <mi>𝑝</mi>
-        </math>
-        <p>このような確率変数<math><mi displaystyle="true">𝑋</mi></math>の分布を<strong><strong>ベルヌーイ分布</strong></strong>という。</p>
+            <mo>=</mo>
+            <mn>1</mn>
+            <mo>−</mo>
+            <mi>𝑝</mi>
+          </math>
+        </div>
+        このような確率変数<math>
+          <mi displaystyle="true">𝑋</mi>
+        </math>の分布を<strong><strong>ベルヌーイ分布</strong></strong>という。
       </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理：性質</p>
@@ -298,64 +306,77 @@
       </div>
       <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義</p>
-        <math display="block">
-          <mo lspace="0em" rspace="0em">Pr</mo>
-          <mrow>
-            <mo>{</mo>
+        <div class="math-block">
+          <math display="block">
+            <mo lspace="0em" rspace="0em">Pr</mo>
             <mrow>
-              <mi>𝑋</mi>
-              <mo>=</mo>
-              <mi>𝑘</mi>
+              <mo>{</mo>
+              <mrow>
+                <mi>𝑋</mi>
+                <mo>=</mo>
+                <mi>𝑘</mi>
+              </mrow>
+              <mo>}</mo>
             </mrow>
-            <mo>}</mo>
-          </mrow>
-          <mo>=</mo>
-          <mrow>
-            <mo>(</mo>
-            <mfrac linethickness="0">
-              <mi>𝑛</mi>
+            <mo>=</mo>
+            <mrow>
+              <mo>(</mo>
+              <mfrac linethickness="0">
+                <mi>𝑛</mi>
+                <mi>𝑘</mi>
+              </mfrac>
+              <mo>)</mo>
+            </mrow>
+            <msup>
+              <mi>𝑝</mi>
               <mi>𝑘</mi>
-            </mfrac>
-            <mo>)</mo>
-          </mrow>
-          <msup>
-            <mi>𝑝</mi>
-            <mi>𝑘</mi>
-          </msup>
-          <msup>
+            </msup>
+            <msup>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mn>1</mn>
+                  <mo>−</mo>
+                  <mi>𝑝</mi>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+              <mrow>
+                <mi>𝑛</mi>
+                <mo lspace="0em" rspace="0em">−</mo>
+                <mi>𝑘</mi>
+              </mrow>
+            </msup>
+            <mspace width="2em"/>
             <mrow>
               <mo>(</mo>
               <mrow>
+                <mi>𝑘</mi>
+                <mo>=</mo>
+                <mn>0</mn>
+                <mo>,</mo>
                 <mn>1</mn>
-                <mo>−</mo>
-                <mi>𝑝</mi>
+                <mo>,</mo>
+                <mi>…</mi>
+                <mo>,</mo>
+                <mi>𝑛</mi>
               </mrow>
               <mo>)</mo>
             </mrow>
-            <mrow>
-              <mi>𝑛</mi>
-              <mo lspace="0em" rspace="0em">−</mo>
-              <mi>𝑘</mi>
-            </mrow>
-          </msup>
-          <mspace width="2em"/>
-          <mrow>
+          </math>
+        </div>
+        で与えられる分布を<strong><strong>二項分布</strong></strong>といい、<math>
+          <mtext displaystyle="true">𝐵𝑖𝑛</mtext>
+          <mrow displaystyle="true">
             <mo>(</mo>
             <mrow>
-              <mi>𝑘</mi>
-              <mo>=</mo>
-              <mn>0</mn>
-              <mo>,</mo>
-              <mn>1</mn>
-              <mo>,</mo>
-              <mi>…</mi>
-              <mo>,</mo>
               <mi>𝑛</mi>
+              <mo>,</mo>
+              <mi>𝑝</mi>
             </mrow>
             <mo>)</mo>
           </mrow>
-        </math>
-        <p>で与えられる分布を<strong><strong>二項分布</strong></strong>といい、<math><mtext displaystyle="true">𝐵𝑖𝑛</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math>で表す。</p>
+        </math>で表す。
       </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理：性質</p>
@@ -381,55 +402,64 @@
       </div>
       <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義</p>
-        <math display="block">
-          <mo lspace="0em" rspace="0em">Pr</mo>
-          <mrow>
-            <mo>{</mo>
+        <div class="math-block">
+          <math display="block">
+            <mo lspace="0em" rspace="0em">Pr</mo>
             <mrow>
-              <mi>𝑋</mi>
-              <mo>=</mo>
-              <mi>𝑘</mi>
-            </mrow>
-            <mo>}</mo>
-          </mrow>
-          <mo>=</mo>
-          <mfrac>
-            <mrow>
-              <msup>
-                <mi>𝜆</mi>
+              <mo>{</mo>
+              <mrow>
+                <mi>𝑋</mi>
+                <mo>=</mo>
                 <mi>𝑘</mi>
-              </msup>
-              <msup>
-                <mi>𝑒</mi>
-                <mrow>
-                  <mo>−</mo>
+              </mrow>
+              <mo>}</mo>
+            </mrow>
+            <mo>=</mo>
+            <mfrac>
+              <mrow>
+                <msup>
                   <mi>𝜆</mi>
-                </mrow>
-              </msup>
-            </mrow>
+                  <mi>𝑘</mi>
+                </msup>
+                <msup>
+                  <mi>𝑒</mi>
+                  <mrow>
+                    <mo>−</mo>
+                    <mi>𝜆</mi>
+                  </mrow>
+                </msup>
+              </mrow>
+              <mrow>
+                <mi>𝑘</mi>
+                <mo>!</mo>
+              </mrow>
+            </mfrac>
+            <mspace width="2em"/>
             <mrow>
-              <mi>𝑘</mi>
-              <mo>!</mo>
+              <mo>(</mo>
+              <mrow>
+                <mi>𝑘</mi>
+                <mo>=</mo>
+                <mn>0</mn>
+                <mo>,</mo>
+                <mn>1</mn>
+                <mo>,</mo>
+                <mn>2</mn>
+                <mo>,</mo>
+                <mi>…</mi>
+              </mrow>
+              <mo>)</mo>
             </mrow>
-          </mfrac>
-          <mspace width="2em"/>
-          <mrow>
+          </math>
+        </div>
+        で与えられる分布を<strong><strong>ポアソン分布</strong></strong>といい、<math>
+          <mtext displaystyle="true">𝑃𝑜</mtext>
+          <mrow displaystyle="true">
             <mo>(</mo>
-            <mrow>
-              <mi>𝑘</mi>
-              <mo>=</mo>
-              <mn>0</mn>
-              <mo>,</mo>
-              <mn>1</mn>
-              <mo>,</mo>
-              <mn>2</mn>
-              <mo>,</mo>
-              <mi>…</mi>
-            </mrow>
+            <mi>𝜆</mi>
             <mo>)</mo>
           </mrow>
-        </math>
-        <p>で与えられる分布を<strong><strong>ポアソン分布</strong></strong>といい、<math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>で表す。</p>
+        </math>で表す。
       </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理：性質</p>
@@ -455,49 +485,58 @@
       <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義</p>
         <p>成功確率<math><mi displaystyle="true">𝑝</mi></math>のベルヌーイ試行を繰り返し、初めて成功するまでの<strong><strong>失敗の回数</strong></strong>を<math><mi displaystyle="true">𝑋</mi></math>とするとき、</p>
-        <math display="block">
-          <mo lspace="0em" rspace="0em">Pr</mo>
-          <mrow>
-            <mo>{</mo>
+        <div class="math-block">
+          <math display="block">
+            <mo lspace="0em" rspace="0em">Pr</mo>
             <mrow>
-              <mi>𝑋</mi>
-              <mo>=</mo>
-              <mi>𝑘</mi>
+              <mo>{</mo>
+              <mrow>
+                <mi>𝑋</mi>
+                <mo>=</mo>
+                <mi>𝑘</mi>
+              </mrow>
+              <mo>}</mo>
             </mrow>
-            <mo>}</mo>
-          </mrow>
-          <mo>=</mo>
-          <mi>𝑝</mi>
-          <msup>
+            <mo>=</mo>
+            <mi>𝑝</mi>
+            <msup>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mn>1</mn>
+                  <mo>−</mo>
+                  <mi>𝑝</mi>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+              <mi>𝑘</mi>
+            </msup>
+            <mspace width="2em"/>
             <mrow>
               <mo>(</mo>
               <mrow>
+                <mi>𝑘</mi>
+                <mo>=</mo>
+                <mn>0</mn>
+                <mo>,</mo>
                 <mn>1</mn>
-                <mo>−</mo>
-                <mi>𝑝</mi>
+                <mo>,</mo>
+                <mn>2</mn>
+                <mo>,</mo>
+                <mi>…</mi>
               </mrow>
               <mo>)</mo>
             </mrow>
-            <mi>𝑘</mi>
-          </msup>
-          <mspace width="2em"/>
-          <mrow>
+          </math>
+        </div>
+        この分布を<strong><strong>幾何分布</strong></strong>といい、<math>
+          <mi displaystyle="true">𝐺</mi>
+          <mrow displaystyle="true">
             <mo>(</mo>
-            <mrow>
-              <mi>𝑘</mi>
-              <mo>=</mo>
-              <mn>0</mn>
-              <mo>,</mo>
-              <mn>1</mn>
-              <mo>,</mo>
-              <mn>2</mn>
-              <mo>,</mo>
-              <mi>…</mi>
-            </mrow>
+            <mi>𝑝</mi>
             <mo>)</mo>
           </mrow>
-        </math>
-        <p>この分布を<strong><strong>幾何分布</strong></strong>といい、<math><mi displaystyle="true">𝐺</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑝</mi><mo>)</mo></mrow></math>で表す。</p>
+        </math>で表す。
       </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理：性質</p>
@@ -590,66 +629,80 @@
       <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義</p>
         <p>成功確率<math><mi displaystyle="true">𝑝</mi></math>のベルヌーイ試行を繰り返し、<math><mi displaystyle="true">𝑟</mi></math>回目の成功までの<strong><strong>失敗の回数</strong></strong>を<math><mi displaystyle="true">𝑋</mi></math>とするとき、</p>
-        <math display="block">
-          <mo lspace="0em" rspace="0em">Pr</mo>
-          <mrow>
-            <mo>{</mo>
+        <div class="math-block">
+          <math display="block">
+            <mo lspace="0em" rspace="0em">Pr</mo>
             <mrow>
-              <mi>𝑋</mi>
-              <mo>=</mo>
-              <mi>𝑘</mi>
-            </mrow>
-            <mo>}</mo>
-          </mrow>
-          <mo>=</mo>
-          <mrow>
-            <mo>(</mo>
-            <mfrac linethickness="0">
+              <mo>{</mo>
               <mrow>
-                <mi>𝑟</mi>
-                <mo>+</mo>
+                <mi>𝑋</mi>
+                <mo>=</mo>
                 <mi>𝑘</mi>
-                <mo>−</mo>
-                <mn>1</mn>
+              </mrow>
+              <mo>}</mo>
+            </mrow>
+            <mo>=</mo>
+            <mrow>
+              <mo>(</mo>
+              <mfrac linethickness="0">
+                <mrow>
+                  <mi>𝑟</mi>
+                  <mo>+</mo>
+                  <mi>𝑘</mi>
+                  <mo>−</mo>
+                  <mn>1</mn>
+                </mrow>
+                <mi>𝑘</mi>
+              </mfrac>
+              <mo>)</mo>
+            </mrow>
+            <msup>
+              <mi>𝑝</mi>
+              <mi>𝑟</mi>
+            </msup>
+            <msup>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <mn>1</mn>
+                  <mo>−</mo>
+                  <mi>𝑝</mi>
+                </mrow>
+                <mo>)</mo>
               </mrow>
               <mi>𝑘</mi>
-            </mfrac>
-            <mo>)</mo>
-          </mrow>
-          <msup>
-            <mi>𝑝</mi>
-            <mi>𝑟</mi>
-          </msup>
-          <msup>
+            </msup>
+            <mspace width="2em"/>
             <mrow>
               <mo>(</mo>
               <mrow>
+                <mi>𝑘</mi>
+                <mo>=</mo>
+                <mn>0</mn>
+                <mo>,</mo>
                 <mn>1</mn>
-                <mo>−</mo>
-                <mi>𝑝</mi>
+                <mo>,</mo>
+                <mn>2</mn>
+                <mo>,</mo>
+                <mi>…</mi>
               </mrow>
               <mo>)</mo>
             </mrow>
-            <mi>𝑘</mi>
-          </msup>
-          <mspace width="2em"/>
-          <mrow>
+          </math>
+        </div>
+        この分布を<strong><strong>負の二項分布</strong></strong>といい、<math>
+          <mi displaystyle="true">𝑁</mi>
+          <mi displaystyle="true">𝐵</mi>
+          <mrow displaystyle="true">
             <mo>(</mo>
             <mrow>
-              <mi>𝑘</mi>
-              <mo>=</mo>
-              <mn>0</mn>
+              <mi>𝑟</mi>
               <mo>,</mo>
-              <mn>1</mn>
-              <mo>,</mo>
-              <mn>2</mn>
-              <mo>,</mo>
-              <mi>…</mi>
+              <mi>𝑝</mi>
             </mrow>
             <mo>)</mo>
           </mrow>
-        </math>
-        <p>この分布を<strong><strong>負の二項分布</strong></strong>といい、<math><mi displaystyle="true">𝑁</mi><mi displaystyle="true">𝐵</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑟</mi><mo>,</mo><mi>𝑝</mi></mrow><mo>)</mo></mrow></math>で表す。</p>
+        </math>で表す。
       </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理：性質</p>
@@ -685,56 +738,71 @@
       </div>
       <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義</p>
-        <math display="block">
-          <mo lspace="0em" rspace="0em">Pr</mo>
-          <mrow>
-            <mo>{</mo>
+        <div class="math-block">
+          <math display="block">
+            <mo lspace="0em" rspace="0em">Pr</mo>
             <mrow>
-              <mi>𝑋</mi>
-              <mo>=</mo>
-              <mi>𝑘</mi>
-            </mrow>
-            <mo>}</mo>
-          </mrow>
-          <mo>=</mo>
-          <mfrac>
-            <mrow>
+              <mo>{</mo>
               <mrow>
-                <mo>(</mo>
-                <mfrac linethickness="0">
-                  <mi>𝑀</mi>
-                  <mi>𝑘</mi>
-                </mfrac>
-                <mo>)</mo>
+                <mi>𝑋</mi>
+                <mo>=</mo>
+                <mi>𝑘</mi>
               </mrow>
+              <mo>}</mo>
+            </mrow>
+            <mo>=</mo>
+            <mfrac>
               <mrow>
-                <mo>(</mo>
-                <mfrac linethickness="0">
-                  <mrow>
-                    <mi>𝑁</mi>
-                    <mo lspace="0em" rspace="0em">−</mo>
+                <mrow>
+                  <mo>(</mo>
+                  <mfrac linethickness="0">
                     <mi>𝑀</mi>
-                  </mrow>
-                  <mrow>
-                    <mi>𝑛</mi>
-                    <mo lspace="0em" rspace="0em">−</mo>
                     <mi>𝑘</mi>
-                  </mrow>
+                  </mfrac>
+                  <mo>)</mo>
+                </mrow>
+                <mrow>
+                  <mo>(</mo>
+                  <mfrac linethickness="0">
+                    <mrow>
+                      <mi>𝑁</mi>
+                      <mo lspace="0em" rspace="0em">−</mo>
+                      <mi>𝑀</mi>
+                    </mrow>
+                    <mrow>
+                      <mi>𝑛</mi>
+                      <mo lspace="0em" rspace="0em">−</mo>
+                      <mi>𝑘</mi>
+                    </mrow>
+                  </mfrac>
+                  <mo>)</mo>
+                </mrow>
+              </mrow>
+              <mrow>
+                <mo>(</mo>
+                <mfrac linethickness="0">
+                  <mi>𝑁</mi>
+                  <mi>𝑛</mi>
                 </mfrac>
                 <mo>)</mo>
               </mrow>
-            </mrow>
+            </mfrac>
+          </math>
+        </div>
+        で与えられる分布を<strong><strong>超幾何分布</strong></strong>といい、<math>
+          <mtext displaystyle="true">Hyper</mtext>
+          <mrow displaystyle="true">
+            <mo>(</mo>
             <mrow>
-              <mo>(</mo>
-              <mfrac linethickness="0">
-                <mi>𝑁</mi>
-                <mi>𝑛</mi>
-              </mfrac>
-              <mo>)</mo>
+              <mi>𝑁</mi>
+              <mo>,</mo>
+              <mi>𝑀</mi>
+              <mo>,</mo>
+              <mi>𝑛</mi>
             </mrow>
-          </mfrac>
-        </math>
-        <p>で与えられる分布を<strong><strong>超幾何分布</strong></strong>といい、<math><mtext displaystyle="true">Hyper</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑁</mi><mo>,</mo><mi>𝑀</mi><mo>,</mo><mi>𝑛</mi></mrow><mo>)</mo></mrow></math>で表す。</p>
+            <mo>)</mo>
+          </mrow>
+        </math>で表す。
       </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理：性質</p>
@@ -761,36 +829,49 @@
       </div>
       <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義</p>
-        <math display="block">
-          <mi>𝑓</mi>
-          <mrow>
-            <mo>(</mo>
-            <mi>𝑥</mi>
-            <mo>)</mo>
-          </mrow>
-          <mo>=</mo>
-          <mfrac>
-            <mn>1</mn>
+        <div class="math-block">
+          <math display="block">
+            <mi>𝑓</mi>
             <mrow>
-              <mi>𝑏</mi>
-              <mo>−</mo>
-              <mi>𝑎</mi>
-            </mrow>
-          </mfrac>
-          <mspace width="2em"/>
-          <mrow>
-            <mo>(</mo>
-            <mrow>
-              <mi>𝑎</mi>
-              <mo>≤</mo>
+              <mo>(</mo>
               <mi>𝑥</mi>
-              <mo>≤</mo>
+              <mo>)</mo>
+            </mrow>
+            <mo>=</mo>
+            <mfrac>
+              <mn>1</mn>
+              <mrow>
+                <mi>𝑏</mi>
+                <mo>−</mo>
+                <mi>𝑎</mi>
+              </mrow>
+            </mfrac>
+            <mspace width="2em"/>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <mi>𝑎</mi>
+                <mo>≤</mo>
+                <mi>𝑥</mi>
+                <mo>≤</mo>
+                <mi>𝑏</mi>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+          </math>
+        </div>
+        で与えられる分布を<strong><strong>一様分布</strong></strong>といい、<math>
+          <mi displaystyle="true">𝑈</mi>
+          <mrow displaystyle="true">
+            <mo>(</mo>
+            <mrow>
+              <mi>𝑎</mi>
+              <mo>,</mo>
               <mi>𝑏</mi>
             </mrow>
             <mo>)</mo>
           </mrow>
-        </math>
-        <p>で与えられる分布を<strong><strong>一様分布</strong></strong>といい、<math><mi displaystyle="true">𝑈</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑎</mi><mo>,</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow></math>で表す。</p>
+        </math>で表す。
       </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理：性質</p>
@@ -837,35 +918,44 @@
       </div>
       <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義</p>
-        <math display="block">
-          <mi>𝑓</mi>
-          <mrow>
+        <div class="math-block">
+          <math display="block">
+            <mi>𝑓</mi>
+            <mrow>
+              <mo>(</mo>
+              <mi>𝑥</mi>
+              <mo>)</mo>
+            </mrow>
+            <mo>=</mo>
+            <mi>𝜆</mi>
+            <msup>
+              <mi>𝑒</mi>
+              <mrow>
+                <mo>−</mo>
+                <mi>𝜆</mi>
+                <mi>𝑥</mi>
+              </mrow>
+            </msup>
+            <mspace width="2em"/>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <mi>𝑥</mi>
+                <mo>≥</mo>
+                <mn>0</mn>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+          </math>
+        </div>
+        で与えられる分布を<strong><strong>指数分布</strong></strong>といい、<math>
+          <mtext displaystyle="true">𝐸𝑥</mtext>
+          <mrow displaystyle="true">
             <mo>(</mo>
-            <mi>𝑥</mi>
+            <mi>𝜆</mi>
             <mo>)</mo>
           </mrow>
-          <mo>=</mo>
-          <mi>𝜆</mi>
-          <msup>
-            <mi>𝑒</mi>
-            <mrow>
-              <mo>−</mo>
-              <mi>𝜆</mi>
-              <mi>𝑥</mi>
-            </mrow>
-          </msup>
-          <mspace width="2em"/>
-          <mrow>
-            <mo>(</mo>
-            <mrow>
-              <mi>𝑥</mi>
-              <mo>≥</mo>
-              <mn>0</mn>
-            </mrow>
-            <mo>)</mo>
-          </mrow>
-        </math>
-        <p>で与えられる分布を<strong><strong>指数分布</strong></strong>といい、<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>で表す。</p>
+        </math>で表す。
       </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理：性質</p>
@@ -892,55 +982,82 @@
       </div>
       <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義</p>
-        <math display="block">
-          <mi>𝑓</mi>
-          <mrow>
-            <mo>(</mo>
-            <mi>𝑥</mi>
-            <mo>)</mo>
-          </mrow>
-          <mo>=</mo>
-          <mfrac>
-            <mn>1</mn>
+        <div class="math-block">
+          <math display="block">
+            <mi>𝑓</mi>
             <mrow>
-              <msqrt>
-                <mn>2</mn>
-                <mi>𝜋</mi>
-              </msqrt>
-              <mi>𝜎</mi>
+              <mo>(</mo>
+              <mi>𝑥</mi>
+              <mo>)</mo>
             </mrow>
-          </mfrac>
-          <mo form="prefix" lspace="0.16666666666666666em" rspace="0em">exp</mo>
-          <mrow>
-            <mo>(</mo>
+            <mo>=</mo>
+            <mfrac>
+              <mn>1</mn>
+              <mrow>
+                <msqrt>
+                  <mn>2</mn>
+                  <mi>𝜋</mi>
+                </msqrt>
+                <mi>𝜎</mi>
+              </mrow>
+            </mfrac>
+            <mo form="prefix" lspace="0.16666666666666666em" rspace="0em">exp</mo>
             <mrow>
-              <mo>−</mo>
-              <mfrac>
-                <msup>
-                  <mrow>
-                    <mo>(</mo>
-                    <mrow>
-                      <mi>𝑥</mi>
-                      <mo>−</mo>
-                      <mi>𝜇</mi>
-                    </mrow>
-                    <mo>)</mo>
-                  </mrow>
-                  <mn>2</mn>
-                </msup>
-                <mrow>
-                  <mn>2</mn>
+              <mo>(</mo>
+              <mrow>
+                <mo>−</mo>
+                <mfrac>
                   <msup>
-                    <mi>𝜎</mi>
+                    <mrow>
+                      <mo>(</mo>
+                      <mrow>
+                        <mi>𝑥</mi>
+                        <mo>−</mo>
+                        <mi>𝜇</mi>
+                      </mrow>
+                      <mo>)</mo>
+                    </mrow>
                     <mn>2</mn>
                   </msup>
-                </mrow>
-              </mfrac>
+                  <mrow>
+                    <mn>2</mn>
+                    <msup>
+                      <mi>𝜎</mi>
+                      <mn>2</mn>
+                    </msup>
+                  </mrow>
+                </mfrac>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+          </math>
+        </div>
+        で与えられる分布を<strong><strong>正規分布</strong></strong>といい、<math>
+          <mi displaystyle="true">𝑁</mi>
+          <mrow displaystyle="true">
+            <mo>(</mo>
+            <mrow>
+              <mi>𝜇</mi>
+              <mo>,</mo>
+              <msup>
+                <mi>𝜎</mi>
+                <mn>2</mn>
+              </msup>
             </mrow>
             <mo>)</mo>
           </mrow>
-        </math>
-        <p>で与えられる分布を<strong><strong>正規分布</strong></strong>といい、<math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜇</mi><mo>,</mo><msup><mi>𝜎</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow></math>で表す。 <math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>を<strong><strong>標準正規分布</strong></strong>という。</p>
+        </math>で表す。 <math>
+          <mi displaystyle="true">𝑁</mi>
+          <mrow displaystyle="true">
+            <mo>(</mo>
+            <mrow>
+              <mn>0</mn>
+              <mo>,</mo>
+              <mn>1</mn>
+            </mrow>
+            <mo>)</mo>
+          </mrow>
+        </math>を<strong><strong>標準正規分布</strong></strong>という。
       </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理：性質</p>
@@ -968,148 +1085,150 @@
       <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義</p>
         <p><math><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑋</mi><mo>,</mo><mi>𝑌</mi></mrow><mo>)</mo></mrow></math>が平均<math><mrow displaystyle="true"><mo>(</mo><mrow><msub><mi>𝜇</mi><mi>𝑋</mi></msub><mo>,</mo><msub><mi>𝜇</mi><mi>𝑌</mi></msub></mrow><mo>)</mo></mrow></math>、分散<math><msubsup displaystyle="true"><mi>𝜎</mi><mi>𝑋</mi><mn>2</mn></msubsup><mo displaystyle="true">,</mo><msubsup displaystyle="true"><mi>𝜎</mi><mi>𝑌</mi><mn>2</mn></msubsup></math>、相関係数<math><mi displaystyle="true">𝜌</mi></math>の<strong><strong>2変量正規分布</strong></strong>に従うとき、その同時確率密度関数は</p>
-        <math display="block">
-          <mi>𝑓</mi>
-          <mrow>
-            <mo>(</mo>
+        <div class="math-block">
+          <math display="block">
+            <mi>𝑓</mi>
             <mrow>
-              <mi>𝑥</mi>
-              <mo>,</mo>
-              <mi>𝑦</mi>
-            </mrow>
-            <mo>)</mo>
-          </mrow>
-          <mo>=</mo>
-          <mfrac>
-            <mn>1</mn>
-            <mrow>
-              <mn>2</mn>
-              <mi>𝜋</mi>
-              <msub>
-                <mi>𝜎</mi>
-                <mi>𝑋</mi>
-              </msub>
-              <msub>
-                <mi>𝜎</mi>
-                <mi>𝑌</mi>
-              </msub>
-              <msqrt>
-                <mn>1</mn>
-                <mo>−</mo>
-                <msup>
-                  <mi>𝜌</mi>
-                  <mn>2</mn>
-                </msup>
-              </msqrt>
-            </mrow>
-          </mfrac>
-          <mo form="prefix" lspace="0.16666666666666666em" rspace="0em">exp</mo>
-          <mrow>
-            <mo>[</mo>
-            <mrow>
-              <mo>−</mo>
-              <mfrac>
-                <mn>1</mn>
-                <mrow>
-                  <mn>2</mn>
-                  <mrow>
-                    <mo>(</mo>
-                    <mrow>
-                      <mn>1</mn>
-                      <mo>−</mo>
-                      <msup>
-                        <mi>𝜌</mi>
-                        <mn>2</mn>
-                      </msup>
-                    </mrow>
-                    <mo>)</mo>
-                  </mrow>
-                </mrow>
-              </mfrac>
+              <mo>(</mo>
               <mrow>
-                <mo>{</mo>
-                <mrow>
+                <mi>𝑥</mi>
+                <mo>,</mo>
+                <mi>𝑦</mi>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+            <mo>=</mo>
+            <mfrac>
+              <mn>1</mn>
+              <mrow>
+                <mn>2</mn>
+                <mi>𝜋</mi>
+                <msub>
+                  <mi>𝜎</mi>
+                  <mi>𝑋</mi>
+                </msub>
+                <msub>
+                  <mi>𝜎</mi>
+                  <mi>𝑌</mi>
+                </msub>
+                <msqrt>
+                  <mn>1</mn>
+                  <mo>−</mo>
                   <msup>
+                    <mi>𝜌</mi>
+                    <mn>2</mn>
+                  </msup>
+                </msqrt>
+              </mrow>
+            </mfrac>
+            <mo form="prefix" lspace="0.16666666666666666em" rspace="0em">exp</mo>
+            <mrow>
+              <mo>[</mo>
+              <mrow>
+                <mo>−</mo>
+                <mfrac>
+                  <mn>1</mn>
+                  <mrow>
+                    <mn>2</mn>
                     <mrow>
                       <mo>(</mo>
-                      <mfrac>
-                        <mrow>
-                          <mi>𝑥</mi>
-                          <mo>−</mo>
+                      <mrow>
+                        <mn>1</mn>
+                        <mo>−</mo>
+                        <msup>
+                          <mi>𝜌</mi>
+                          <mn>2</mn>
+                        </msup>
+                      </mrow>
+                      <mo>)</mo>
+                    </mrow>
+                  </mrow>
+                </mfrac>
+                <mrow>
+                  <mo>{</mo>
+                  <mrow>
+                    <msup>
+                      <mrow>
+                        <mo>(</mo>
+                        <mfrac>
+                          <mrow>
+                            <mi>𝑥</mi>
+                            <mo>−</mo>
+                            <msub>
+                              <mi>𝜇</mi>
+                              <mi>𝑋</mi>
+                            </msub>
+                          </mrow>
                           <msub>
-                            <mi>𝜇</mi>
+                            <mi>𝜎</mi>
                             <mi>𝑋</mi>
                           </msub>
-                        </mrow>
+                        </mfrac>
+                        <mo>)</mo>
+                      </mrow>
+                      <mn>2</mn>
+                    </msup>
+                    <mo>−</mo>
+                    <mn>2</mn>
+                    <mi>𝜌</mi>
+                    <mfrac>
+                      <mrow>
+                        <mi>𝑥</mi>
+                        <mo>−</mo>
                         <msub>
-                          <mi>𝜎</mi>
+                          <mi>𝜇</mi>
                           <mi>𝑋</mi>
                         </msub>
-                      </mfrac>
-                      <mo>)</mo>
-                    </mrow>
-                    <mn>2</mn>
-                  </msup>
-                  <mo>−</mo>
-                  <mn>2</mn>
-                  <mi>𝜌</mi>
-                  <mfrac>
-                    <mrow>
-                      <mi>𝑥</mi>
-                      <mo>−</mo>
+                      </mrow>
                       <msub>
-                        <mi>𝜇</mi>
+                        <mi>𝜎</mi>
                         <mi>𝑋</mi>
                       </msub>
-                    </mrow>
-                    <msub>
-                      <mi>𝜎</mi>
-                      <mi>𝑋</mi>
-                    </msub>
-                  </mfrac>
-                  <mfrac>
-                    <mrow>
-                      <mi>𝑦</mi>
-                      <mo>−</mo>
-                      <msub>
-                        <mi>𝜇</mi>
-                        <mi>𝑌</mi>
-                      </msub>
-                    </mrow>
-                    <msub>
-                      <mi>𝜎</mi>
-                      <mi>𝑌</mi>
-                    </msub>
-                  </mfrac>
-                  <mo>+</mo>
-                  <msup>
-                    <mrow>
-                      <mo>(</mo>
-                      <mfrac>
-                        <mrow>
-                          <mi>𝑦</mi>
-                          <mo>−</mo>
-                          <msub>
-                            <mi>𝜇</mi>
-                            <mi>𝑌</mi>
-                          </msub>
-                        </mrow>
+                    </mfrac>
+                    <mfrac>
+                      <mrow>
+                        <mi>𝑦</mi>
+                        <mo>−</mo>
                         <msub>
-                          <mi>𝜎</mi>
+                          <mi>𝜇</mi>
                           <mi>𝑌</mi>
                         </msub>
-                      </mfrac>
-                      <mo>)</mo>
-                    </mrow>
-                    <mn>2</mn>
-                  </msup>
+                      </mrow>
+                      <msub>
+                        <mi>𝜎</mi>
+                        <mi>𝑌</mi>
+                      </msub>
+                    </mfrac>
+                    <mo>+</mo>
+                    <msup>
+                      <mrow>
+                        <mo>(</mo>
+                        <mfrac>
+                          <mrow>
+                            <mi>𝑦</mi>
+                            <mo>−</mo>
+                            <msub>
+                              <mi>𝜇</mi>
+                              <mi>𝑌</mi>
+                            </msub>
+                          </mrow>
+                          <msub>
+                            <mi>𝜎</mi>
+                            <mi>𝑌</mi>
+                          </msub>
+                        </mfrac>
+                        <mo>)</mo>
+                      </mrow>
+                      <mn>2</mn>
+                    </msup>
+                  </mrow>
+                  <mo>}</mo>
                 </mrow>
-                <mo>}</mo>
               </mrow>
+              <mo>]</mo>
             </mrow>
-            <mo>]</mo>
-          </mrow>
-        </math>
+          </math>
+        </div>
       </div>
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理：性質</p>
@@ -1119,68 +1238,70 @@
           <li><strong><strong><math><mi displaystyle="true">𝑋</mi></math>と<math><mi displaystyle="true">𝑌</mi></math>が独立 <math><mo lspace="0em" rspace="0em" stretchy="false" displaystyle="true">⟺</mo></math> <math><mi displaystyle="true">𝜌</mi><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math></strong></strong></li>
           <li>
             <p>条件付き分布も正規分布：</p>
-            <math display="block">
-              <mi>𝑌</mi>
-              <mo fence="false">|</mo>
-              <mi>𝑋</mi>
-              <mo>=</mo>
-              <mi>𝑥</mi>
-              <mo>∼</mo>
-              <mi>𝑁</mi>
-              <mrow>
-                <mo>(</mo>
+            <div class="math-block">
+              <math display="block">
+                <mi>𝑌</mi>
+                <mo fence="false">|</mo>
+                <mi>𝑋</mi>
+                <mo>=</mo>
+                <mi>𝑥</mi>
+                <mo>∼</mo>
+                <mi>𝑁</mi>
                 <mrow>
-                  <msub>
-                    <mi>𝜇</mi>
-                    <mi>𝑌</mi>
-                  </msub>
-                  <mo>+</mo>
-                  <mi>𝜌</mi>
-                  <mfrac>
+                  <mo>(</mo>
+                  <mrow>
                     <msub>
-                      <mi>𝜎</mi>
+                      <mi>𝜇</mi>
                       <mi>𝑌</mi>
                     </msub>
-                    <msub>
-                      <mi>𝜎</mi>
-                      <mi>𝑋</mi>
-                    </msub>
-                  </mfrac>
-                  <mrow>
-                    <mo>(</mo>
-                    <mrow>
-                      <mi>𝑥</mi>
-                      <mo>−</mo>
+                    <mo>+</mo>
+                    <mi>𝜌</mi>
+                    <mfrac>
                       <msub>
-                        <mi>𝜇</mi>
+                        <mi>𝜎</mi>
+                        <mi>𝑌</mi>
+                      </msub>
+                      <msub>
+                        <mi>𝜎</mi>
                         <mi>𝑋</mi>
                       </msub>
-                    </mrow>
-                    <mo>)</mo>
-                  </mrow>
-                  <mo rspace="0em">,</mo>
-                  <mspace width="0.1667em"/>
-                  <msubsup>
-                    <mi>𝜎</mi>
-                    <mi>𝑌</mi>
-                    <mn>2</mn>
-                  </msubsup>
-                  <mrow>
-                    <mo>(</mo>
+                    </mfrac>
                     <mrow>
-                      <mn>1</mn>
-                      <mo>−</mo>
-                      <msup>
-                        <mi>𝜌</mi>
-                        <mn>2</mn>
-                      </msup>
+                      <mo>(</mo>
+                      <mrow>
+                        <mi>𝑥</mi>
+                        <mo>−</mo>
+                        <msub>
+                          <mi>𝜇</mi>
+                          <mi>𝑋</mi>
+                        </msub>
+                      </mrow>
+                      <mo>)</mo>
                     </mrow>
-                    <mo>)</mo>
+                    <mo rspace="0em">,</mo>
+                    <mspace width="0.1667em"/>
+                    <msubsup>
+                      <mi>𝜎</mi>
+                      <mi>𝑌</mi>
+                      <mn>2</mn>
+                    </msubsup>
+                    <mrow>
+                      <mo>(</mo>
+                      <mrow>
+                        <mn>1</mn>
+                        <mo>−</mo>
+                        <msup>
+                          <mi>𝜌</mi>
+                          <mn>2</mn>
+                        </msup>
+                      </mrow>
+                      <mo>)</mo>
+                    </mrow>
                   </mrow>
+                  <mo>)</mo>
                 </mrow>
-                <mo>)</mo>
-              </mrow>
-            </math>
+              </math>
+            </div>
           </li>
         </ul>
       </div>
@@ -1195,7 +1316,7 @@
       <h2 id="loc-14">4. ポアソン過程：ポアソン分布と指数分布の関係</h2>
       <p>ポアソン分布と指数分布は、<strong><strong>同じ現象を「回数」と「時間」の両側から見たもの</strong></strong>である。 事象が単位時間あたり平均<math><mi displaystyle="true">𝜆</mi></math>回、互いに独立かつランダムに起こる状況を<strong><strong>ポアソン過程</strong></strong>という（客の到着、電話の着信など）。 この設定からポアソン分布・指数分布を導出し、平均・分散・モーメント母関数を求める計算は<a href="../poisson-exponential/">ポアソン分布と指数分布の導出</a>にまとめてある。</p>
       <figure>
-        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; overflow-x: auto; display: inline-block;">
+        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; max-width: calc(100% - 1em); box-sizing: border-box; overflow-x: auto; display: inline-block;">
           <svg style="overflow: visible; width: 32.75297262em; height: 11.603147101em; display: block" viewBox="0 0 360.282698819 127.63461811" width="360.282698819pt" height="127.63461811pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
             <g>
               <path fill="#efeef9" fill-rule="nonzero" stroke="#ffffff" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(1.80375 27.541523622)" d="M 0 0v 22.677165354h 22.677165354v -22.677165354h -22.677165354Z "/>
@@ -2015,7 +2136,7 @@
       <p>赤に注目すると、<math><mn displaystyle="true">0</mn></math>回の区間（<math><mrow displaystyle="true"><mo>[</mo><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow><mo>)</mo></mrow></math>、<math><mrow displaystyle="true"><mo>[</mo><mrow><mn>5</mn><mo>,</mo><mn>6</mn></mrow><mo>)</mo></mrow></math>、<math><mrow displaystyle="true"><mo>[</mo><mrow><mn>8</mn><mo>,</mo><mn>9</mn></mrow><mo>)</mo></mrow></math>）には、それぞれその区間を丸ごと含む長い間隔がある。「区間で<math><mn displaystyle="true">0</mn></math>回」ということは「その区間をまたぐ長さ<math><mn displaystyle="true">1</mn></math>以上の間隔がある」ということと同じである。 このように、<strong><strong>回数が少ないこと</strong></strong>と<strong><strong>間隔が長いこと</strong></strong>は同じ出来事の言い換えになっている。 理論上も、<math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math>で<math><mn displaystyle="true">0</mn></math>回の確率と、<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math>で間隔が<math><mn displaystyle="true">1</mn></math>より長い確率は、どちらも<math><msup displaystyle="true"><mi>𝑒</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo displaystyle="true">≈</mo><mn displaystyle="true">0.37</mn></math>で等しい。</p>
       <p>次の図は、同じ関係を累計回数のグラフで表し、さらに待ち行列への応用まで描いたものである。</p>
       <figure>
-        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; overflow-x: auto; display: inline-block;">
+        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; max-width: calc(100% - 1em); box-sizing: border-box; overflow-x: auto; display: inline-block;">
           <svg style="overflow: visible; width: 27.65017466em; height: 28.149919757em; display: block" viewBox="0 0 304.15192126 309.649117323" width="304.15192126pt" height="309.649117323pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
             <g>
               <path fill="none" stroke="#6e6e6e" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" transform="translate(2.125984252 92.628644882)" d="M 0 0h 197.570796476"/>
@@ -2662,78 +2783,82 @@
         </ul>
       </div>
       <p>この2つが表裏一体であることは、「時刻<math><mi displaystyle="true">𝑡</mi></math>までに1回も起こらない」という同じ出来事を2通りに書くとわかる。</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">Pr</mo>
           <mrow>
-            <mi>𝐴</mi>
+            <mo>{</mo>
             <mrow>
-              <mo>(</mo>
-              <mi>𝑡</mi>
-              <mo>)</mo>
+              <mi>𝐴</mi>
+              <mrow>
+                <mo>(</mo>
+                <mi>𝑡</mi>
+                <mo>)</mo>
+              </mrow>
+              <mo>=</mo>
+              <mn>0</mn>
             </mrow>
-            <mo>=</mo>
-            <mn>0</mn>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <msup>
-          <mi>𝑒</mi>
+          <mo>=</mo>
+          <msup>
+            <mi>𝑒</mi>
+            <mrow>
+              <mo>−</mo>
+              <mi>𝜆</mi>
+              <mi>𝑡</mi>
+            </mrow>
+          </msup>
+          <mo>=</mo>
+          <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
           <mrow>
-            <mo>−</mo>
-            <mi>𝜆</mi>
-            <mi>𝑡</mi>
+            <mo>{</mo>
+            <mrow>
+              <msub>
+                <mi>𝑇</mi>
+                <mn>1</mn>
+              </msub>
+              <mo>></mo>
+              <mi>𝑡</mi>
+            </mrow>
+            <mo>}</mo>
           </mrow>
-        </msup>
-        <mo>=</mo>
-        <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
-          <mrow>
-            <msub>
-              <mi>𝑇</mi>
-              <mn>1</mn>
-            </msub>
-            <mo>></mo>
-            <mi>𝑡</mi>
-          </mrow>
-          <mo>}</mo>
-        </mrow>
-      </math>
+        </math>
+      </div>
       <p>左辺はポアソン分布<math><mtext displaystyle="true">𝑃𝑜</mtext><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜆</mi><mi>𝑡</mi></mrow><mo>)</mo></mrow></math>で<math><mn displaystyle="true">0</mn></math>回の確率、右辺は指数分布<math><mtext displaystyle="true">𝐸𝑥</mtext><mrow displaystyle="true"><mo>(</mo><mi>𝜆</mi><mo>)</mo></mrow></math>で待ち時間が<math><mi displaystyle="true">𝑡</mi></math>を超える確率である。 一般に「時刻<math><mi displaystyle="true">𝑡</mi></math>までに<math><mi displaystyle="true">𝑛</mi></math>回以上起こる」ことと「<math><mi displaystyle="true">𝑛</mi></math>回目が時刻<math><mi displaystyle="true">𝑡</mi></math>までに起こる」ことは同じなので</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">Pr</mo>
           <mrow>
-            <mi>𝐴</mi>
+            <mo>{</mo>
             <mrow>
-              <mo>(</mo>
-              <mi>𝑡</mi>
-              <mo>)</mo>
-            </mrow>
-            <mo>≥</mo>
-            <mi>𝑛</mi>
-          </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
-          <mrow>
-            <msub>
-              <mi>𝑆</mi>
+              <mi>𝐴</mi>
+              <mrow>
+                <mo>(</mo>
+                <mi>𝑡</mi>
+                <mo>)</mo>
+              </mrow>
+              <mo>≥</mo>
               <mi>𝑛</mi>
-            </msub>
-            <mo>≤</mo>
-            <mi>𝑡</mi>
+            </mrow>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-      </math>
+          <mo>=</mo>
+          <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
+          <mrow>
+            <mo>{</mo>
+            <mrow>
+              <msub>
+                <mi>𝑆</mi>
+                <mi>𝑛</mi>
+              </msub>
+              <mo>≤</mo>
+              <mi>𝑡</mi>
+            </mrow>
+            <mo>}</mo>
+          </mrow>
+        </math>
+      </div>
       <p>が成り立ち、ポアソン分布と<math><mi mathvariant="normal" displaystyle="true">Γ</mi></math>分布もこの式で結ばれる。</p>
       <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方</p>
@@ -2748,19 +2873,57 @@
       <div style="border-left: 4px solid #059669; background-color: #0596691f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #059669; margin: .5em 0;">定理</p>
         <p><math><mi displaystyle="true">𝜌</mi><mo displaystyle="true">=</mo><mfrac displaystyle="true"><mi>𝜆</mi><mi>𝜇</mi></mfrac><mo displaystyle="true">&lt;</mo><mn displaystyle="true">1</mn></math>のとき、十分時間が経つと系内人数<math><mi displaystyle="true">𝑁</mi></math>の分布は</p>
-        <math display="block">
-          <mo lspace="0em" rspace="0em">Pr</mo>
-          <mrow>
-            <mo>{</mo>
+        <div class="math-block">
+          <math display="block">
+            <mo lspace="0em" rspace="0em">Pr</mo>
             <mrow>
-              <mi>𝑁</mi>
-              <mo>=</mo>
-              <mi>𝑛</mi>
+              <mo>{</mo>
+              <mrow>
+                <mi>𝑁</mi>
+                <mo>=</mo>
+                <mi>𝑛</mi>
+              </mrow>
+              <mo>}</mo>
             </mrow>
-            <mo>}</mo>
-          </mrow>
-          <mo>=</mo>
-          <mrow>
+            <mo>=</mo>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <mn>1</mn>
+                <mo>−</mo>
+                <mi>𝜌</mi>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+            <msup>
+              <mi>𝜌</mi>
+              <mi>𝑛</mi>
+            </msup>
+            <mspace width="2em"/>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <mi>𝑛</mi>
+                <mo>=</mo>
+                <mn>0</mn>
+                <mo>,</mo>
+                <mn>1</mn>
+                <mo>,</mo>
+                <mn>2</mn>
+                <mo>,</mo>
+                <mi>…</mi>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+          </math>
+        </div>
+        となる。これは成功確率<math>
+          <mn displaystyle="true">1</mn>
+          <mo displaystyle="true">−</mo>
+          <mi displaystyle="true">𝜌</mi>
+        </math>の幾何分布<math>
+          <mi displaystyle="true">𝐺</mi>
+          <mrow displaystyle="true">
             <mo>(</mo>
             <mrow>
               <mn>1</mn>
@@ -2769,28 +2932,16 @@
             </mrow>
             <mo>)</mo>
           </mrow>
-          <msup>
+        </math>であり、平均系内人数は<math>
+          <mfrac displaystyle="true">
             <mi>𝜌</mi>
-            <mi>𝑛</mi>
-          </msup>
-          <mspace width="2em"/>
-          <mrow>
-            <mo>(</mo>
             <mrow>
-              <mi>𝑛</mi>
-              <mo>=</mo>
-              <mn>0</mn>
-              <mo>,</mo>
               <mn>1</mn>
-              <mo>,</mo>
-              <mn>2</mn>
-              <mo>,</mo>
-              <mi>…</mi>
+              <mo>−</mo>
+              <mi>𝜌</mi>
             </mrow>
-            <mo>)</mo>
-          </mrow>
-        </math>
-        <p>となる。これは成功確率<math><mn displaystyle="true">1</mn><mo displaystyle="true">−</mo><mi displaystyle="true">𝜌</mi></math>の幾何分布<math><mi displaystyle="true">𝐺</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝜌</mi></mrow><mo>)</mo></mrow></math>であり、平均系内人数は<math><mfrac displaystyle="true"><mi>𝜌</mi><mrow><mn>1</mn><mo>−</mo><mi>𝜌</mi></mrow></mfrac></math>。</p>
+          </mfrac>
+        </math>。
       </div>
       <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方</p>

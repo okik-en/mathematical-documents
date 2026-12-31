@@ -20,11 +20,13 @@
       p{text-align: justify;}
       math{font-family: 'Noto Sans Math', 'Noto Sans JP', 'Noto Emoji', math; padding: 1pt;}
       math[display='block']{flex-grow: 1; flex-shrink: 1; overflow-x: auto;}
+      .math-block{max-width: 100%; overflow-x: auto; overflow-y: hidden;}
       mtable, mrow{width: max-content;}
       code{font-family: 'Noto Sans Mono', 'Noto Sans JP', 'Noto Emoji', monospace;}
       math, pre{overflow-x: auto; overflow-y: hidden; max-width: 100%;}
       a{text-decoration: none; display: inline-block; border-bottom: 1pt currentColor solid;}
-      li{overflow-x: auto;}
+      li, p, dd{overflow-x: auto;}
+      .table-wrap{max-width: 100%; overflow-x: auto;}
       li p:first-child{display: inline;}
       ol{list-style-type: none; counter-reset: dec;}
       ol > li{counter-increment: dec;}
@@ -137,166 +139,172 @@
       </ol>
       <h2 id="loc-2">2. 内積</h2>
       <p><math><mi displaystyle="true">𝑎</mi><mo displaystyle="true">∈</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>と<math><mi displaystyle="true">𝑏</mi><mo displaystyle="true">∈</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>の内積<math><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">×</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo stretchy="false" displaystyle="true">→</mo><mi displaystyle="true">ℝ</mi></math>を次で定義する。</p>
-      <math display="block">
-        <mrow>
-          <mo>⟨</mo>
+      <div class="math-block">
+        <math display="block">
           <mrow>
-            <mi>𝑎</mi>
-            <mo>,</mo>
-            <mi>𝑏</mi>
+            <mo>⟨</mo>
+            <mrow>
+              <mi>𝑎</mi>
+              <mo>,</mo>
+              <mi>𝑏</mi>
+            </mrow>
+            <mo>⟩</mo>
           </mrow>
-          <mo>⟩</mo>
-        </mrow>
-        <mo>=</mo>
-        <munderover>
-          <mo form="prefix" lspace="0em">∑</mo>
-          <mrow>
+          <mo>=</mo>
+          <munderover>
+            <mo form="prefix" lspace="0em">∑</mo>
+            <mrow>
+              <mi>𝑖</mi>
+              <mo lspace="0em" rspace="0em">=</mo>
+              <mn>0</mn>
+            </mrow>
+            <mrow>
+              <mi>𝑛</mi>
+              <mo lspace="0em" rspace="0em">−</mo>
+              <mn>1</mn>
+            </mrow>
+          </munderover>
+          <msub>
+            <mi>𝑎</mi>
             <mi>𝑖</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mn>0</mn>
-          </mrow>
-          <mrow>
-            <mi>𝑛</mi>
-            <mo lspace="0em" rspace="0em">−</mo>
-            <mn>1</mn>
-          </mrow>
-        </munderover>
-        <msub>
-          <mi>𝑎</mi>
-          <mi>𝑖</mi>
-        </msub>
-        <msub>
-          <mi>𝑏</mi>
-          <mi>𝑖</mi>
-        </msub>
-      </math>
+          </msub>
+          <msub>
+            <mi>𝑏</mi>
+            <mi>𝑖</mi>
+          </msub>
+        </math>
+      </div>
       <p>これは双線形写像として扱うことができる。しかし一般に、双線形写像の条件を満たすような写像<math><mi displaystyle="true">𝑓</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em" displaystyle="true">:</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">×</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo stretchy="false" displaystyle="true">→</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">×</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>は存在しない。 なぜなら、そのような写像<math><mi displaystyle="true">𝑓</mi></math>があるとすると</p>
-      <math display="block">
-        <mi>𝑓</mi>
-        <mrow>
-          <mo>(</mo>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝑓</mi>
           <mrow>
-            <mn>0</mn>
-            <mo>,</mo>
-            <mi>𝑎</mi>
+            <mo>(</mo>
+            <mrow>
+              <mn>0</mn>
+              <mo>,</mo>
+              <mi>𝑎</mi>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝑓</mi>
-        <mrow>
-          <mo>(</mo>
+          <mo>=</mo>
+          <mi>𝑓</mi>
           <mrow>
-            <mn>0</mn>
-            <mo>+</mo>
-            <mn>0</mn>
-            <mo>,</mo>
-            <mi>𝑎</mi>
+            <mo>(</mo>
+            <mrow>
+              <mn>0</mn>
+              <mo>+</mo>
+              <mn>0</mn>
+              <mo>,</mo>
+              <mi>𝑎</mi>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝑓</mi>
-        <mrow>
-          <mo>(</mo>
+          <mo>=</mo>
+          <mi>𝑓</mi>
           <mrow>
-            <mn>0</mn>
-            <mo>,</mo>
-            <mi>𝑎</mi>
+            <mo>(</mo>
+            <mrow>
+              <mn>0</mn>
+              <mo>,</mo>
+              <mi>𝑎</mi>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo>+</mo>
-        <mi>𝑓</mi>
-        <mrow>
-          <mo>(</mo>
+          <mo>+</mo>
+          <mi>𝑓</mi>
           <mrow>
-            <mn>0</mn>
-            <mo>,</mo>
-            <mi>𝑎</mi>
+            <mo>(</mo>
+            <mrow>
+              <mn>0</mn>
+              <mo>,</mo>
+              <mi>𝑎</mi>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-      </math>
+        </math>
+      </div>
       <p>より<math><mi displaystyle="true">𝑓</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mi>𝑎</mi></mrow><mo>)</mo></mrow><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>でなければならない。同様に<math><mi displaystyle="true">𝑎</mi><mo displaystyle="true">≠</mo><mi displaystyle="true">𝑏</mi></math>たる<math><mi displaystyle="true">𝑏</mi></math>についても<math><mi displaystyle="true">𝑓</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mi>𝑏</mi></mrow><mo>)</mo></mrow><mo displaystyle="true">=</mo><mn displaystyle="true">0</mn></math>となり、矛盾する。</p>
       <p>そこで、<math><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">×</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>上ではなく、新たな線形空間<math><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">⊗</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>への双線形写像を考える。</p>
       <h2 id="loc-3">3. Tensor積</h2>
       <p>今、<math><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>の標準基底<math><mi displaystyle="true">ℰ︀</mi><mo displaystyle="true">=</mo><mrow displaystyle="true"><mo>{</mo><mrow><msub><mi>𝑒</mi><mn>0</mn></msub><mo>,</mo><msub><mi>𝑒</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>𝑒</mi><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></mrow><mo>}</mo></mrow></math>について、形式的な記号<math><mo lspace="0em" rspace="0em" displaystyle="true">⊗</mo></math>により<math><mrow displaystyle="true"><mo>{</mo><mrow><msub><mi>𝑒</mi><mi>𝑖</mi></msub><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo><msub><mi>𝑒</mi><mi>𝑗</mi></msub></mrow><mo>}</mo></mrow></math>を基底とする線形空間を<math><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">⊗</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo displaystyle="true">=</mo><mrow displaystyle="true"><mo>{</mo><mrow><munder><mo lspace="0em">∑</mo><mrow><mi>𝑖</mi><mo rspace="0em">,</mo><mi>𝑗</mi></mrow></munder><msub><mi>𝜆</mi><mrow><mi>𝑖</mi><mo rspace="0em">,</mo><mi>𝑗</mi></mrow></msub><mrow><mo>(</mo><mrow><msub><mi>𝑒</mi><mi>𝑖</mi></msub><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo><msub><mi>𝑒</mi><mi>𝑗</mi></msub></mrow><mo>)</mo></mrow><mo fence="false" stretchy="true" symmetric="true">|</mo><msub><mi>𝜆</mi><mrow><mi>𝑖</mi><mo rspace="0em">,</mo><mi>𝑗</mi></mrow></msub><mo>∈</mo><mi>ℝ</mi></mrow><mo>}</mo></mrow></math>とする。</p>
       <p>いま、演算<math><mo form="infix" lspace="0em" rspace="0em" displaystyle="true">⊗</mo><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em" displaystyle="true">:</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">×</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo stretchy="false" displaystyle="true">→</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">⊗</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>を次で定義する。</p>
-      <math display="block">
-        <mrow>
-          <mo>(</mo>
+      <div class="math-block">
+        <math display="block">
           <mrow>
-            <munder>
-              <mo lspace="0em">∑</mo>
-              <mi>𝑖</mi>
-            </munder>
-            <msub>
-              <mi>𝜆</mi>
-              <mi>𝑖</mi>
-            </msub>
-            <msub>
-              <mi>𝑒</mi>
-              <mi>𝑖</mi>
-            </msub>
+            <mo>(</mo>
+            <mrow>
+              <munder>
+                <mo lspace="0em">∑</mo>
+                <mi>𝑖</mi>
+              </munder>
+              <msub>
+                <mi>𝜆</mi>
+                <mi>𝑖</mi>
+              </msub>
+              <msub>
+                <mi>𝑒</mi>
+                <mi>𝑖</mi>
+              </msub>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-        <mrow>
-          <mo>(</mo>
+          <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
           <mrow>
-            <munder>
-              <mo lspace="0em">∑</mo>
-              <mi>𝑗</mi>
-            </munder>
-            <msub>
-              <mi>𝜇</mi>
-              <mi>𝑗</mi>
-            </msub>
-            <msub>
-              <mi>𝑒</mi>
-              <mi>𝑗</mi>
-            </msub>
+            <mo>(</mo>
+            <mrow>
+              <munder>
+                <mo lspace="0em">∑</mo>
+                <mi>𝑗</mi>
+              </munder>
+              <msub>
+                <mi>𝜇</mi>
+                <mi>𝑗</mi>
+              </msub>
+              <msub>
+                <mi>𝑒</mi>
+                <mi>𝑗</mi>
+              </msub>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <munder>
-          <mo form="prefix" lspace="0em">∑</mo>
-          <mrow>
+          <mo>=</mo>
+          <munder>
+            <mo form="prefix" lspace="0em">∑</mo>
+            <mrow>
+              <mi>𝑖</mi>
+              <mo rspace="0em">,</mo>
+              <mi>𝑗</mi>
+            </mrow>
+          </munder>
+          <msub>
+            <mi>𝜆</mi>
             <mi>𝑖</mi>
-            <mo rspace="0em">,</mo>
+          </msub>
+          <msub>
+            <mi>𝜇</mi>
             <mi>𝑗</mi>
-          </mrow>
-        </munder>
-        <msub>
-          <mi>𝜆</mi>
-          <mi>𝑖</mi>
-        </msub>
-        <msub>
-          <mi>𝜇</mi>
-          <mi>𝑗</mi>
-        </msub>
-        <mrow>
-          <mo>(</mo>
+          </msub>
           <mrow>
-            <msub>
-              <mi>𝑒</mi>
-              <mi>𝑖</mi>
-            </msub>
-            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-            <msub>
-              <mi>𝑒</mi>
-              <mi>𝑗</mi>
-            </msub>
+            <mo>(</mo>
+            <mrow>
+              <msub>
+                <mi>𝑒</mi>
+                <mi>𝑖</mi>
+              </msub>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+              <msub>
+                <mi>𝑒</mi>
+                <mi>𝑗</mi>
+              </msub>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-      </math>
+        </math>
+      </div>
       <p>ここで演算<math><mo lspace="0em" rspace="0em" displaystyle="true">⊗</mo></math>は<strong><strong>Tensor積</strong></strong>といわれる。 ここでTensor積は双線形写像である。</p>
       <figure>
-        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; overflow-x: auto; display: inline-block;">
+        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; max-width: calc(100% - 1em); box-sizing: border-box; overflow-x: auto; display: inline-block;">
           <svg style="overflow: visible; width: 13.166097383em; height: 7.277446671em; display: block" viewBox="0 0 144.827071216 80.051913386" width="144.827071216pt" height="80.051913386pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
             <g>
               <path fill="none" transform="translate(1.452)" d="M 0 0h 44.124488889v 15.854h -44.124488889v -15.854Z "/>
@@ -432,268 +440,244 @@
         <figcaption>図 1: 内積</figcaption>
       </figure>
       <p>さらに、例えば<math><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>上の内積<math><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">×</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo stretchy="false" displaystyle="true">⟶</mo><mi displaystyle="true">ℝ</mi></math>について、写像<math><mi displaystyle="true">𝑓</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em" displaystyle="true">:</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">⊗</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo stretchy="false" displaystyle="true">→</mo><mi displaystyle="true">ℝ</mi></math>を任意の標準基底<math><msub displaystyle="true"><mi>𝑒</mi><mi>𝑖</mi></msub></math>、<math><msub displaystyle="true"><mi>𝑒</mi><mi>𝑗</mi></msub></math>に対して</p>
-      <math display="block">
-        <mi>𝑓</mi>
-        <mrow>
-          <mo>(</mo>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝑓</mi>
           <mrow>
-            <msub>
-              <mi>𝑒</mi>
-              <mi>𝑖</mi>
-            </msub>
-            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-            <msub>
-              <mi>𝑒</mi>
-              <mi>𝑗</mi>
-            </msub>
+            <mo>(</mo>
+            <mrow>
+              <msub>
+                <mi>𝑒</mi>
+                <mi>𝑖</mi>
+              </msub>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+              <msub>
+                <mi>𝑒</mi>
+                <mi>𝑗</mi>
+              </msub>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mrow>
-          <mo>⟨</mo>
+          <mo>=</mo>
           <mrow>
-            <msub>
-              <mi>𝑒</mi>
-              <mi>𝑖</mi>
-            </msub>
-            <mo>,</mo>
-            <msub>
-              <mi>𝑒</mi>
-              <mi>𝑗</mi>
-            </msub>
+            <mo>⟨</mo>
+            <mrow>
+              <msub>
+                <mi>𝑒</mi>
+                <mi>𝑖</mi>
+              </msub>
+              <mo>,</mo>
+              <msub>
+                <mi>𝑒</mi>
+                <mi>𝑗</mi>
+              </msub>
+            </mrow>
+            <mo>⟩</mo>
           </mrow>
-          <mo>⟩</mo>
-        </mrow>
-      </math>
+        </math>
+      </div>
       <p>を満たす線形写像として定めると、任意の<math><mi displaystyle="true">𝑎</mi><mo displaystyle="true">,</mo><mi displaystyle="true">𝑏</mi><mo displaystyle="true">∈</mo><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>に対して</p>
-      <math display="block">
-        <mi>𝑓</mi>
-        <mrow>
-          <mo>(</mo>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝑓</mi>
           <mrow>
-            <mi>𝑎</mi>
-            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-            <mi>𝑏</mi>
+            <mo>(</mo>
+            <mrow>
+              <mi>𝑎</mi>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+              <mi>𝑏</mi>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mrow>
-          <mo>⟨</mo>
+          <mo>=</mo>
           <mrow>
-            <mi>𝑎</mi>
-            <mo>,</mo>
-            <mi>𝑏</mi>
+            <mo>⟨</mo>
+            <mrow>
+              <mi>𝑎</mi>
+              <mo>,</mo>
+              <mi>𝑏</mi>
+            </mrow>
+            <mo>⟩</mo>
           </mrow>
-          <mo>⟩</mo>
-        </mrow>
-      </math>
+        </math>
+      </div>
       <p>が成り立つ。しかも<math><mi displaystyle="true">𝑓</mi></math>は一意的である（ことが示される）。</p>
       <p>とくに具体的に計算すると</p>
-      <math display="block">
-        <mrow>
-          <mo>⟨</mo>
+      <div class="math-block">
+        <math display="block">
           <mrow>
+            <mo>⟨</mo>
             <mrow>
-              <mo>(</mo>
-              <mtable>
-                <mtr>
-                  <mtd>
-                    <msub>
-                      <mi>𝑎</mi>
-                      <mn>0</mn>
-                    </msub>
-                  </mtd>
-                </mtr>
-                <mtr>
-                  <mtd>
-                    <mi>⋮</mi>
-                  </mtd>
-                </mtr>
-                <mtr>
-                  <mtd>
-                    <msub>
-                      <mi>𝑎</mi>
-                      <mrow>
-                        <mi>𝑛</mi>
-                        <mo lspace="0em" rspace="0em">−</mo>
-                        <mn>1</mn>
-                      </mrow>
-                    </msub>
-                  </mtd>
-                </mtr>
-              </mtable>
-              <mo>)</mo>
+              <mrow>
+                <mo>(</mo>
+                <mtable>
+                  <mtr>
+                    <mtd>
+                      <msub>
+                        <mi>𝑎</mi>
+                        <mn>0</mn>
+                      </msub>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <mi>⋮</mi>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <msub>
+                        <mi>𝑎</mi>
+                        <mrow>
+                          <mi>𝑛</mi>
+                          <mo lspace="0em" rspace="0em">−</mo>
+                          <mn>1</mn>
+                        </mrow>
+                      </msub>
+                    </mtd>
+                  </mtr>
+                </mtable>
+                <mo>)</mo>
+              </mrow>
+              <mo>,</mo>
+              <mrow>
+                <mo>(</mo>
+                <mtable>
+                  <mtr>
+                    <mtd>
+                      <msub>
+                        <mi>𝑏</mi>
+                        <mn>0</mn>
+                      </msub>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <mi>⋮</mi>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd>
+                      <msub>
+                        <mi>𝑏</mi>
+                        <mrow>
+                          <mi>𝑛</mi>
+                          <mo lspace="0em" rspace="0em">−</mo>
+                          <mn>1</mn>
+                        </mrow>
+                      </msub>
+                    </mtd>
+                  </mtr>
+                </mtable>
+                <mo>)</mo>
+              </mrow>
             </mrow>
-            <mo>,</mo>
+            <mo>⟩</mo>
+          </mrow>
+          <mo>=</mo>
+          <munderover>
+            <mo form="prefix" lspace="0em">∑</mo>
             <mrow>
-              <mo>(</mo>
-              <mtable>
-                <mtr>
-                  <mtd>
-                    <msub>
-                      <mi>𝑏</mi>
-                      <mn>0</mn>
-                    </msub>
-                  </mtd>
-                </mtr>
-                <mtr>
-                  <mtd>
-                    <mi>⋮</mi>
-                  </mtd>
-                </mtr>
-                <mtr>
-                  <mtd>
-                    <msub>
-                      <mi>𝑏</mi>
-                      <mrow>
-                        <mi>𝑛</mi>
-                        <mo lspace="0em" rspace="0em">−</mo>
-                        <mn>1</mn>
-                      </mrow>
-                    </msub>
-                  </mtd>
-                </mtr>
-              </mtable>
-              <mo>)</mo>
-            </mrow>
-          </mrow>
-          <mo>⟩</mo>
-        </mrow>
-        <mo>=</mo>
-        <munderover>
-          <mo form="prefix" lspace="0em">∑</mo>
-          <mrow>
-            <mi>𝑖</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mn>0</mn>
-          </mrow>
-          <mrow>
-            <mi>𝑛</mi>
-            <mo lspace="0em" rspace="0em">−</mo>
-            <mn>1</mn>
-          </mrow>
-        </munderover>
-        <msub>
-          <mi>𝑎</mi>
-          <mi>𝑖</mi>
-        </msub>
-        <msub>
-          <mi>𝑏</mi>
-          <mi>𝑖</mi>
-        </msub>
-      </math>
-      <p>であるから、<math><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>の標準基底について</p>
-      <math display="block">
-        <mi>𝑓</mi>
-        <mrow>
-          <mo>(</mo>
-          <mrow>
-            <msub>
-              <mi>𝑒</mi>
               <mi>𝑖</mi>
-            </msub>
-            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-            <msub>
-              <mi>𝑒</mi>
-              <mi>𝑗</mi>
-            </msub>
-          </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <msub>
-          <mi>𝛿</mi>
-          <mrow>
-            <mi>𝑖</mi>
-            <mo rspace="0em">,</mo>
-            <mi>𝑗</mi>
-          </mrow>
-        </msub>
-      </math>
-      <p>が示される。ゆえに線形写像<math><mi displaystyle="true">𝑓</mi></math>は</p>
-      <math display="block">
-        <mi>𝑓</mi>
-        <mrow>
-          <mo>(</mo>
-          <mrow>
-            <munder>
-              <mo lspace="0em">∑</mo>
-              <mrow>
-                <mi>𝑖</mi>
-                <mo rspace="0em">,</mo>
-                <mi>𝑗</mi>
-              </mrow>
-            </munder>
-            <msub>
-              <mi>𝜆</mi>
-              <mrow>
-                <mi>𝑖</mi>
-                <mo rspace="0em">,</mo>
-                <mi>𝑗</mi>
-              </mrow>
-            </msub>
-            <mrow>
-              <mo>(</mo>
-              <mrow>
-                <msub>
-                  <mi>𝑒</mi>
-                  <mi>𝑖</mi>
-                </msub>
-                <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-                <msub>
-                  <mi>𝑒</mi>
-                  <mi>𝑗</mi>
-                </msub>
-              </mrow>
-              <mo>)</mo>
+              <mo lspace="0em" rspace="0em">=</mo>
+              <mn>0</mn>
             </mrow>
-          </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <munder>
-          <mo form="prefix" lspace="0em">∑</mo>
+            <mrow>
+              <mi>𝑛</mi>
+              <mo lspace="0em" rspace="0em">−</mo>
+              <mn>1</mn>
+            </mrow>
+          </munderover>
+          <msub>
+            <mi>𝑎</mi>
+            <mi>𝑖</mi>
+          </msub>
+          <msub>
+            <mi>𝑏</mi>
+            <mi>𝑖</mi>
+          </msub>
+        </math>
+      </div>
+      <p>であるから、<math><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>の標準基底について</p>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝑓</mi>
           <mrow>
-            <mi>𝑖</mi>
-            <mo rspace="0em">,</mo>
-            <mi>𝑗</mi>
+            <mo>(</mo>
+            <mrow>
+              <msub>
+                <mi>𝑒</mi>
+                <mi>𝑖</mi>
+              </msub>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+              <msub>
+                <mi>𝑒</mi>
+                <mi>𝑗</mi>
+              </msub>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-        </munder>
-        <msub>
-          <mi>𝜆</mi>
+          <mo>=</mo>
+          <msub>
+            <mi>𝛿</mi>
+            <mrow>
+              <mi>𝑖</mi>
+              <mo rspace="0em">,</mo>
+              <mi>𝑗</mi>
+            </mrow>
+          </msub>
+        </math>
+      </div>
+      <p>が示される。ゆえに線形写像<math><mi displaystyle="true">𝑓</mi></math>は</p>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝑓</mi>
           <mrow>
-            <mi>𝑖</mi>
-            <mo rspace="0em">,</mo>
-            <mi>𝑗</mi>
+            <mo>(</mo>
+            <mrow>
+              <munder>
+                <mo lspace="0em">∑</mo>
+                <mrow>
+                  <mi>𝑖</mi>
+                  <mo rspace="0em">,</mo>
+                  <mi>𝑗</mi>
+                </mrow>
+              </munder>
+              <msub>
+                <mi>𝜆</mi>
+                <mrow>
+                  <mi>𝑖</mi>
+                  <mo rspace="0em">,</mo>
+                  <mi>𝑗</mi>
+                </mrow>
+              </msub>
+              <mrow>
+                <mo>(</mo>
+                <mrow>
+                  <msub>
+                    <mi>𝑒</mi>
+                    <mi>𝑖</mi>
+                  </msub>
+                  <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+                  <msub>
+                    <mi>𝑒</mi>
+                    <mi>𝑗</mi>
+                  </msub>
+                </mrow>
+                <mo>)</mo>
+              </mrow>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-        </msub>
-        <msub>
-          <mi>𝛿</mi>
-          <mrow>
-            <mi>𝑖</mi>
-            <mo rspace="0em">,</mo>
-            <mi>𝑗</mi>
-          </mrow>
-        </msub>
-        <mo>=</mo>
-        <munder>
-          <mo form="prefix" lspace="0em">∑</mo>
-          <mi>𝑖</mi>
-        </munder>
-        <msub>
-          <mi>𝜆</mi>
-          <mrow>
-            <mi>𝑖</mi>
-            <mo rspace="0em">,</mo>
-            <mi>𝑖</mi>
-          </mrow>
-        </msub>
-        <mo>=</mo>
-        <mo form="prefix" lspace="0em" rspace="0em">tr</mo>
-        <mrow>
-          <mo>(</mo>
+          <mo>=</mo>
+          <munder>
+            <mo form="prefix" lspace="0em">∑</mo>
+            <mrow>
+              <mi>𝑖</mi>
+              <mo rspace="0em">,</mo>
+              <mi>𝑗</mi>
+            </mrow>
+          </munder>
           <msub>
             <mi>𝜆</mi>
             <mrow>
@@ -702,13 +686,47 @@
               <mi>𝑗</mi>
             </mrow>
           </msub>
-          <mo>)</mo>
-        </mrow>
-      </math>
+          <msub>
+            <mi>𝛿</mi>
+            <mrow>
+              <mi>𝑖</mi>
+              <mo rspace="0em">,</mo>
+              <mi>𝑗</mi>
+            </mrow>
+          </msub>
+          <mo>=</mo>
+          <munder>
+            <mo form="prefix" lspace="0em">∑</mo>
+            <mi>𝑖</mi>
+          </munder>
+          <msub>
+            <mi>𝜆</mi>
+            <mrow>
+              <mi>𝑖</mi>
+              <mo rspace="0em">,</mo>
+              <mi>𝑖</mi>
+            </mrow>
+          </msub>
+          <mo>=</mo>
+          <mo form="prefix" lspace="0em" rspace="0em">tr</mo>
+          <mrow>
+            <mo>(</mo>
+            <msub>
+              <mi>𝜆</mi>
+              <mrow>
+                <mi>𝑖</mi>
+                <mo rspace="0em">,</mo>
+                <mi>𝑗</mi>
+              </mrow>
+            </msub>
+            <mo>)</mo>
+          </mrow>
+        </math>
+      </div>
       <p>であることがわかる。</p>
       <h2 id="loc-4">4. 商空間</h2>
       <figure>
-        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; overflow-x: auto; display: inline-block;">
+        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; max-width: calc(100% - 1em); box-sizing: border-box; overflow-x: auto; display: inline-block;">
           <svg style="overflow: visible; width: 12.884753042em; height: 6.389537581em; display: block" viewBox="0 0 141.732283465 70.284913386" width="141.732283465pt" height="70.284913386pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
             <g>
               <path fill="none" transform="translate(63.300141732 1.738)" d="M 0 0h 15.132v 11.854h -15.132v -11.854Z "/>
@@ -785,583 +803,601 @@
       <p>ある全射たる線形写像<math><mi displaystyle="true">𝑝</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em" displaystyle="true">:</mo><mi displaystyle="true">𝑉</mi><mo stretchy="false" displaystyle="true">→</mo><msup displaystyle="true"><mi>𝑉</mi><mo>′</mo></msup></math>と始域の部分空間<math><mi displaystyle="true">𝑊</mi><mo displaystyle="true">⊆</mo><mi displaystyle="true">𝑉</mi></math>が与えられたとき、<math><mtext displaystyle="true">Ker</mtext><mspace width="0.2222em"/><mi displaystyle="true">𝑝</mi><mo displaystyle="true">=</mo><mrow displaystyle="true"><mo>{</mo><mrow><mi>𝑥</mi><mo>∈</mo><mi>𝑉</mi><mo fence="false" stretchy="true" symmetric="true">|</mo><mi>𝑝</mi><mrow><mo>(</mo><mi>𝑥</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow><mo>}</mo></mrow><mo displaystyle="true">=</mo><mi displaystyle="true">𝑊</mi></math>となるように空間<math><msup displaystyle="true"><mi>𝑉</mi><mo>′</mo></msup></math>をとることができ、しかもその取り方は一意的である。この線形空間<math><msup displaystyle="true"><mi>𝑉</mi><mo>′</mo></msup></math>を<strong><strong>商空間</strong></strong><math><mi displaystyle="true">𝑉</mi><mi displaystyle="true">/</mi><mi displaystyle="true">𝑊</mi></math>という。</p>
       <h2 id="loc-5">5. 外冪と行列式</h2>
       <p><math><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>におけるTensor積空間</p>
-      <math display="block">
-        <msub>
-          <mi>𝔓</mi>
-          <mi>𝑟</mi>
-        </msub>
-        <mo>≔</mo>
-        <mrow>
-          <mo>⟨</mo>
+      <div class="math-block">
+        <math display="block">
+          <msub>
+            <mi>𝔓</mi>
+            <mi>𝑟</mi>
+          </msub>
+          <mo>≔</mo>
           <mrow>
-            <msub>
-              <mi>𝑎</mi>
-              <mn>0</mn>
-            </msub>
-            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-            <mi>⋯</mi>
-            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-            <msub>
-              <mi>𝑎</mi>
-              <mrow>
-                <mi>𝑟</mi>
-                <mo lspace="0em" rspace="0em">−</mo>
-                <mn>1</mn>
-              </mrow>
-            </msub>
-            <mo fence="false" stretchy="true" symmetric="true">|</mo>
-            <msub>
-              <mi>𝑎</mi>
-              <mn>0</mn>
-            </msub>
-            <mo>,</mo>
-            <mi>…</mi>
-            <mo>,</mo>
-            <msub>
-              <mi>𝑎</mi>
-              <mrow>
-                <mi>𝑟</mi>
-                <mo lspace="0em" rspace="0em">−</mo>
-                <mn>1</mn>
-              </mrow>
-            </msub>
-            <mo>∈</mo>
-            <msup>
-              <mi>ℝ</mi>
-              <mi>𝑛</mi>
-            </msup>
+            <mo>⟨</mo>
+            <mrow>
+              <msub>
+                <mi>𝑎</mi>
+                <mn>0</mn>
+              </msub>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+              <mi>⋯</mi>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+              <msub>
+                <mi>𝑎</mi>
+                <mrow>
+                  <mi>𝑟</mi>
+                  <mo lspace="0em" rspace="0em">−</mo>
+                  <mn>1</mn>
+                </mrow>
+              </msub>
+              <mo fence="false" stretchy="true" symmetric="true">|</mo>
+              <msub>
+                <mi>𝑎</mi>
+                <mn>0</mn>
+              </msub>
+              <mo>,</mo>
+              <mi>…</mi>
+              <mo>,</mo>
+              <msub>
+                <mi>𝑎</mi>
+                <mrow>
+                  <mi>𝑟</mi>
+                  <mo lspace="0em" rspace="0em">−</mo>
+                  <mn>1</mn>
+                </mrow>
+              </msub>
+              <mo>∈</mo>
+              <msup>
+                <mi>ℝ</mi>
+                <mi>𝑛</mi>
+              </msup>
+            </mrow>
+            <mo>⟩</mo>
           </mrow>
-          <mo>⟩</mo>
-        </mrow>
-      </math>
+        </math>
+      </div>
       <p>について、その部分（線形）空間</p>
-      <math display="block">
-        <msub>
-          <mi>ℜ</mi>
-          <mi>𝑟</mi>
-        </msub>
-        <mo>≔</mo>
-        <mrow>
-          <mo>⟨</mo>
+      <div class="math-block">
+        <math display="block">
+          <msub>
+            <mi>ℜ</mi>
+            <mi>𝑟</mi>
+          </msub>
+          <mo>≔</mo>
           <mrow>
-            <msub>
-              <mi>𝑎</mi>
-              <mn>0</mn>
-            </msub>
-            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-            <mi>⋯</mi>
-            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-            <msub>
-              <mi>𝑎</mi>
+            <mo>⟨</mo>
+            <mrow>
+              <msub>
+                <mi>𝑎</mi>
+                <mn>0</mn>
+              </msub>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+              <mi>⋯</mi>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+              <msub>
+                <mi>𝑎</mi>
+                <mi>𝑖</mi>
+              </msub>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+              <mi>⋯</mi>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+              <msub>
+                <mi>𝑎</mi>
+                <mi>𝑗</mi>
+              </msub>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+              <mi>⋯</mi>
+              <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+              <msub>
+                <mi>𝑎</mi>
+                <mrow>
+                  <mi>𝑟</mi>
+                  <mo lspace="0em" rspace="0em">−</mo>
+                  <mn>1</mn>
+                </mrow>
+              </msub>
+              <mo fence="false" stretchy="true" symmetric="true">|</mo>
+              <msub>
+                <mi>𝑎</mi>
+                <mn>0</mn>
+              </msub>
+              <mo>,</mo>
+              <mi>…</mi>
+              <mo>,</mo>
+              <msub>
+                <mi>𝑎</mi>
+                <mrow>
+                  <mi>𝑟</mi>
+                  <mo lspace="0em" rspace="0em">−</mo>
+                  <mn>1</mn>
+                </mrow>
+              </msub>
+              <mo>∈</mo>
+              <msup>
+                <mi>ℝ</mi>
+                <mi>𝑛</mi>
+              </msup>
+              <mo>;</mo>
               <mi>𝑖</mi>
-            </msub>
-            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-            <mi>⋯</mi>
-            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-            <msub>
-              <mi>𝑎</mi>
+              <mo>≠</mo>
               <mi>𝑗</mi>
-            </msub>
-            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-            <mi>⋯</mi>
-            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-            <msub>
-              <mi>𝑎</mi>
-              <mrow>
-                <mi>𝑟</mi>
-                <mo lspace="0em" rspace="0em">−</mo>
-                <mn>1</mn>
-              </mrow>
-            </msub>
-            <mo fence="false" stretchy="true" symmetric="true">|</mo>
-            <msub>
-              <mi>𝑎</mi>
-              <mn>0</mn>
-            </msub>
-            <mo>,</mo>
-            <mi>…</mi>
-            <mo>,</mo>
-            <msub>
-              <mi>𝑎</mi>
-              <mrow>
-                <mi>𝑟</mi>
-                <mo lspace="0em" rspace="0em">−</mo>
-                <mn>1</mn>
-              </mrow>
-            </msub>
-            <mo>∈</mo>
-            <msup>
-              <mi>ℝ</mi>
-              <mi>𝑛</mi>
-            </msup>
-            <mo>;</mo>
-            <mi>𝑖</mi>
-            <mo>≠</mo>
-            <mi>𝑗</mi>
-            <mo>∧</mo>
-            <msub>
-              <mi>𝑎</mi>
-              <mi>𝑖</mi>
-            </msub>
-            <mo>=</mo>
-            <msub>
-              <mi>𝑎</mi>
-              <mi>𝑗</mi>
-            </msub>
+              <mo>∧</mo>
+              <msub>
+                <mi>𝑎</mi>
+                <mi>𝑖</mi>
+              </msub>
+              <mo>=</mo>
+              <msub>
+                <mi>𝑎</mi>
+                <mi>𝑗</mi>
+              </msub>
+            </mrow>
+            <mo>⟩</mo>
           </mrow>
-          <mo>⟩</mo>
-        </mrow>
-        <mo>⊆</mo>
-        <msub>
-          <mi>𝔓</mi>
-          <mi>𝑟</mi>
-        </msub>
-      </math>
+          <mo>⊆</mo>
+          <msub>
+            <mi>𝔓</mi>
+            <mi>𝑟</mi>
+          </msub>
+        </math>
+      </div>
       <p>による商空間<math><msub displaystyle="true"><mi>𝔓</mi><mi>𝑟</mi></msub><mi displaystyle="true">/</mi><msub displaystyle="true"><mi>ℜ</mi><mi>𝑟</mi></msub></math>を、<math><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>の<math><mi displaystyle="true">𝑟</mi></math>次<strong><strong>外冪</strong></strong>といって、<math><msup displaystyle="true"><mi mathvariant="normal">Λ</mi><mi>𝑟</mi></msup><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup></math>と表す。</p>
       <p>ここで<math><msub displaystyle="true"><mi>𝑎</mi><mn>0</mn></msub><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">⊗</mo><mi displaystyle="true">⋯</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em" displaystyle="true">⊗</mo><msub displaystyle="true"><mi>𝑎</mi><mrow><mi>𝑟</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math>の像を<math><msub displaystyle="true"><mi>𝑎</mi><mn>0</mn></msub><mo displaystyle="true">∧</mo><mi displaystyle="true">⋯</mi><mo displaystyle="true">∧</mo><msub displaystyle="true"><mi>𝑎</mi><mrow><mi>𝑟</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math>と書き表す。</p>
       <p>いま、<math><mi displaystyle="true">𝑛</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝑟</mi><mo displaystyle="true">=</mo><mn displaystyle="true">2</mn></math>として考えると、</p>
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 1em;">
-        <math id="eq0" display="block">
-          <mi>𝑥</mi>
-          <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
-          <mi>𝑥</mi>
-          <mo>∈</mo>
-          <msub>
-            <mi>ℜ</mi>
-            <mn>2</mn>
-          </msub>
-          <mspace width="2em"/>
-          <mo rspace="0.2777777777777778em">∴</mo>
-          <mi>𝑥</mi>
-          <mo>∧</mo>
-          <mi>𝑥</mi>
-          <mo>=</mo>
-          <mn>0</mn>
-        </math>
+        <div id="eq0" class="math-block">
+          <math display="block">
+            <mi>𝑥</mi>
+            <mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⊗</mo>
+            <mi>𝑥</mi>
+            <mo>∈</mo>
+            <msub>
+              <mi>ℜ</mi>
+              <mn>2</mn>
+            </msub>
+            <mspace width="2em"/>
+            <mo rspace="0.2777777777777778em">∴</mo>
+            <mi>𝑥</mi>
+            <mo>∧</mo>
+            <mi>𝑥</mi>
+            <mo>=</mo>
+            <mn>0</mn>
+          </math>
+        </div>
         <div style="width: 2em; flex-grow: 0; flex-shrink: 0;">[1]</div>
       </div>
       <p>であり、<a href="#eq0">式 [1]</a>において<math><mi displaystyle="true">𝑥</mi><mo displaystyle="true">=</mo><msub displaystyle="true"><mi>𝑒</mi><mn>0</mn></msub><mo displaystyle="true">+</mo><msub displaystyle="true"><mi>𝑒</mi><mn>1</mn></msub></math>とすることで</p>
-      <math display="block">
-        <mrow>
-          <mo>(</mo>
+      <div class="math-block">
+        <math display="block">
           <mrow>
-            <msub>
-              <mi>𝑒</mi>
-              <mn>0</mn>
-            </msub>
-            <mo>+</mo>
-            <msub>
-              <mi>𝑒</mi>
-              <mn>1</mn>
-            </msub>
+            <mo>(</mo>
+            <mrow>
+              <msub>
+                <mi>𝑒</mi>
+                <mn>0</mn>
+              </msub>
+              <mo>+</mo>
+              <msub>
+                <mi>𝑒</mi>
+                <mn>1</mn>
+              </msub>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo>∧</mo>
-        <mrow>
-          <mo>(</mo>
+          <mo>∧</mo>
           <mrow>
-            <msub>
-              <mi>𝑒</mi>
-              <mn>0</mn>
-            </msub>
-            <mo>+</mo>
-            <msub>
-              <mi>𝑒</mi>
-              <mn>1</mn>
-            </msub>
+            <mo>(</mo>
+            <mrow>
+              <msub>
+                <mi>𝑒</mi>
+                <mn>0</mn>
+              </msub>
+              <mo>+</mo>
+              <msub>
+                <mi>𝑒</mi>
+                <mn>1</mn>
+              </msub>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <msub>
-          <mi>𝑒</mi>
+          <mo>=</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>0</mn>
+          </msub>
+          <mo>∧</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>0</mn>
+          </msub>
+          <mo>+</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>0</mn>
+          </msub>
+          <mo>∧</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>1</mn>
+          </msub>
+          <mo>+</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>1</mn>
+          </msub>
+          <mo>∧</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>0</mn>
+          </msub>
+          <mo>+</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>1</mn>
+          </msub>
+          <mo>∧</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>1</mn>
+          </msub>
+          <mo>=</mo>
           <mn>0</mn>
-        </msub>
-        <mo>∧</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>0</mn>
-        </msub>
-        <mo>+</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>0</mn>
-        </msub>
-        <mo>∧</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>1</mn>
-        </msub>
-        <mo>+</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>1</mn>
-        </msub>
-        <mo>∧</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>0</mn>
-        </msub>
-        <mo>+</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>1</mn>
-        </msub>
-        <mo>∧</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>1</mn>
-        </msub>
-        <mo>=</mo>
-        <mn>0</mn>
-      </math>
+        </math>
+      </div>
       <p>が得られる。同時に<a href="#eq0">式 [1]</a>において<math><mi displaystyle="true">𝑥</mi><mo displaystyle="true">=</mo><msub displaystyle="true"><mi>𝑒</mi><mn>0</mn></msub></math>あるいは<math><mi displaystyle="true">𝑥</mi><mo displaystyle="true">=</mo><msub displaystyle="true"><mi>𝑒</mi><mn>1</mn></msub></math>とすることで得られる</p>
-      <math display="block">
-        <msub>
-          <mi>𝑒</mi>
+      <div class="math-block">
+        <math display="block">
+          <msub>
+            <mi>𝑒</mi>
+            <mn>0</mn>
+          </msub>
+          <mo>∧</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>0</mn>
+          </msub>
+          <mo>=</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>1</mn>
+          </msub>
+          <mo>∧</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>1</mn>
+          </msub>
+          <mo>=</mo>
           <mn>0</mn>
-        </msub>
-        <mo>∧</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>0</mn>
-        </msub>
-        <mo>=</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>1</mn>
-        </msub>
-        <mo>∧</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>1</mn>
-        </msub>
-        <mo>=</mo>
-        <mn>0</mn>
-      </math>
+        </math>
+      </div>
       <p>を利用して</p>
-      <math display="block">
-        <msub>
-          <mi>𝑒</mi>
-          <mn>0</mn>
-        </msub>
-        <mo>∧</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>1</mn>
-        </msub>
-        <mo>=</mo>
-        <mo form="prefix">−</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>1</mn>
-        </msub>
-        <mo>∧</mo>
-        <msub>
-          <mi>𝑒</mi>
-          <mn>0</mn>
-        </msub>
-      </math>
+      <div class="math-block">
+        <math display="block">
+          <msub>
+            <mi>𝑒</mi>
+            <mn>0</mn>
+          </msub>
+          <mo>∧</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>1</mn>
+          </msub>
+          <mo>=</mo>
+          <mo form="prefix">−</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>1</mn>
+          </msub>
+          <mo>∧</mo>
+          <msub>
+            <mi>𝑒</mi>
+            <mn>0</mn>
+          </msub>
+        </math>
+      </div>
       <p>を得る。ゆえに一般の<math><msup displaystyle="true"><mi>ℝ</mi><mn>2</mn></msup></math>上の元<math><mi displaystyle="true">𝑎</mi><msub displaystyle="true"><mi>𝑒</mi><mn>0</mn></msub><mo displaystyle="true">+</mo><mi displaystyle="true">𝑐</mi><msub displaystyle="true"><mi>𝑒</mi><mn>1</mn></msub></math>および<math><mi displaystyle="true">𝑏</mi><msub displaystyle="true"><mi>𝑒</mi><mn>0</mn></msub><mo displaystyle="true">+</mo><mi displaystyle="true">𝑑</mi><msub displaystyle="true"><mi>𝑒</mi><mn>1</mn></msub></math>について</p>
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 1em;">
-        <math id="ad-bc" display="block">
-          <mtable class="multiline-equation aligned">
-            <mtr>
-              <mtd>
-                <mrow>
-                  <mo>(</mo>
+        <div id="ad-bc" class="math-block">
+          <math display="block">
+            <mtable class="multiline-equation aligned">
+              <mtr>
+                <mtd>
                   <mrow>
-                    <mi>𝑎</mi>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>0</mn>
-                    </msub>
-                    <mo>+</mo>
-                    <mi>𝑐</mi>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>1</mn>
-                    </msub>
+                    <mo>(</mo>
+                    <mrow>
+                      <mi>𝑎</mi>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>0</mn>
+                      </msub>
+                      <mo>+</mo>
+                      <mi>𝑐</mi>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>1</mn>
+                      </msub>
+                    </mrow>
+                    <mo>)</mo>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mo>∧</mo>
-                <mrow>
-                  <mo>(</mo>
+                  <mo>∧</mo>
                   <mrow>
-                    <mi>𝑏</mi>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>0</mn>
-                    </msub>
-                    <mo>+</mo>
-                    <mi>𝑑</mi>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>1</mn>
-                    </msub>
+                    <mo>(</mo>
+                    <mrow>
+                      <mi>𝑏</mi>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>0</mn>
+                      </msub>
+                      <mo>+</mo>
+                      <mi>𝑑</mi>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>1</mn>
+                      </msub>
+                    </mrow>
+                    <mo>)</mo>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-              </mtd>
-              <mtd>
-                <mo form="infix">=</mo>
-                <mi>𝑎</mi>
-                <mi>𝑏</mi>
-                <mrow>
-                  <mo>(</mo>
+                </mtd>
+                <mtd>
+                  <mo form="infix">=</mo>
+                  <mi>𝑎</mi>
+                  <mi>𝑏</mi>
                   <mrow>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>0</mn>
-                    </msub>
-                    <mo>∧</mo>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>0</mn>
-                    </msub>
+                    <mo>(</mo>
+                    <mrow>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>0</mn>
+                      </msub>
+                      <mo>∧</mo>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>0</mn>
+                      </msub>
+                    </mrow>
+                    <mo>)</mo>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mo>+</mo>
-                <mi>𝑎</mi>
-                <mi>𝑑</mi>
-                <mrow>
-                  <mo>(</mo>
+                  <mo>+</mo>
+                  <mi>𝑎</mi>
+                  <mi>𝑑</mi>
                   <mrow>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>0</mn>
-                    </msub>
-                    <mo>∧</mo>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>1</mn>
-                    </msub>
+                    <mo>(</mo>
+                    <mrow>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>0</mn>
+                      </msub>
+                      <mo>∧</mo>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>1</mn>
+                      </msub>
+                    </mrow>
+                    <mo>)</mo>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mo>+</mo>
-                <mi>𝑐</mi>
-                <mi>𝑏</mi>
-                <mrow>
-                  <mo>(</mo>
+                  <mo>+</mo>
+                  <mi>𝑐</mi>
+                  <mi>𝑏</mi>
                   <mrow>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>1</mn>
-                    </msub>
-                    <mo>∧</mo>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>0</mn>
-                    </msub>
+                    <mo>(</mo>
+                    <mrow>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>1</mn>
+                      </msub>
+                      <mo>∧</mo>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>0</mn>
+                      </msub>
+                    </mrow>
+                    <mo>)</mo>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mo>+</mo>
-                <mi>𝑐</mi>
-                <mi>𝑑</mi>
-                <mrow>
-                  <mo>(</mo>
+                  <mo>+</mo>
+                  <mi>𝑐</mi>
+                  <mi>𝑑</mi>
                   <mrow>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>1</mn>
-                    </msub>
-                    <mo>∧</mo>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>1</mn>
-                    </msub>
+                    <mo>(</mo>
+                    <mrow>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>1</mn>
+                      </msub>
+                      <mo>∧</mo>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>1</mn>
+                      </msub>
+                    </mrow>
+                    <mo>)</mo>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-              </mtd>
-            </mtr>
-            <mtr>
-              <mtd></mtd>
-              <mtd>
-                <mo form="infix">=</mo>
-                <mi>𝑎</mi>
-                <mi>𝑏</mi>
-                <mn>0</mn>
-                <mo>+</mo>
-                <mi>𝑎</mi>
-                <mi>𝑑</mi>
-                <mrow>
-                  <mo>(</mo>
+                </mtd>
+              </mtr>
+              <mtr>
+                <mtd></mtd>
+                <mtd>
+                  <mo form="infix">=</mo>
+                  <mi>𝑎</mi>
+                  <mi>𝑏</mi>
+                  <mn>0</mn>
+                  <mo>+</mo>
+                  <mi>𝑎</mi>
+                  <mi>𝑑</mi>
                   <mrow>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>0</mn>
-                    </msub>
-                    <mo>∧</mo>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>1</mn>
-                    </msub>
+                    <mo>(</mo>
+                    <mrow>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>0</mn>
+                      </msub>
+                      <mo>∧</mo>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>1</mn>
+                      </msub>
+                    </mrow>
+                    <mo>)</mo>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mo>+</mo>
-                <mi>𝑐</mi>
-                <mi>𝑏</mi>
-                <mrow>
-                  <mo>(</mo>
+                  <mo>+</mo>
+                  <mi>𝑐</mi>
+                  <mi>𝑏</mi>
                   <mrow>
-                    <mo>−</mo>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>0</mn>
-                    </msub>
-                    <mo>∧</mo>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>1</mn>
-                    </msub>
+                    <mo>(</mo>
+                    <mrow>
+                      <mo>−</mo>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>0</mn>
+                      </msub>
+                      <mo>∧</mo>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>1</mn>
+                      </msub>
+                    </mrow>
+                    <mo>)</mo>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mo>+</mo>
-                <mi>𝑐</mi>
-                <mi>𝑑</mi>
-                <mn>0</mn>
-              </mtd>
-            </mtr>
-            <mtr>
-              <mtd></mtd>
-              <mtd>
-                <mo form="infix">=</mo>
-                <mrow>
-                  <mo>(</mo>
+                  <mo>+</mo>
+                  <mi>𝑐</mi>
+                  <mi>𝑑</mi>
+                  <mn>0</mn>
+                </mtd>
+              </mtr>
+              <mtr>
+                <mtd></mtd>
+                <mtd>
+                  <mo form="infix">=</mo>
                   <mrow>
-                    <mi>𝑎</mi>
-                    <mi>𝑑</mi>
-                    <mo>−</mo>
-                    <mi>𝑏</mi>
-                    <mi>𝑐</mi>
+                    <mo>(</mo>
+                    <mrow>
+                      <mi>𝑎</mi>
+                      <mi>𝑑</mi>
+                      <mo>−</mo>
+                      <mi>𝑏</mi>
+                      <mi>𝑐</mi>
+                    </mrow>
+                    <mo>)</mo>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mrow>
-                  <mo>(</mo>
                   <mrow>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>0</mn>
-                    </msub>
-                    <mo>∧</mo>
-                    <msub>
-                      <mi>𝑒</mi>
-                      <mn>1</mn>
-                    </msub>
+                    <mo>(</mo>
+                    <mrow>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>0</mn>
+                      </msub>
+                      <mo>∧</mo>
+                      <msub>
+                        <mi>𝑒</mi>
+                        <mn>1</mn>
+                      </msub>
+                    </mrow>
+                    <mo>)</mo>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-              </mtd>
-            </mtr>
-          </mtable>
-        </math>
+                </mtd>
+              </mtr>
+            </mtable>
+          </math>
+        </div>
         <div style="width: 2em; flex-grow: 0; flex-shrink: 0;">[2]</div>
       </div>
       <p>と計算できることがわかる。</p>
       <p>一般に、<math><mo lspace="0em" rspace="0.16666666666666666em" displaystyle="true">dim</mo><msup displaystyle="true"><mi mathvariant="normal">Λ</mi><mi>𝑛</mi></msup><msup displaystyle="true"><mi>ℝ</mi><mi>𝑛</mi></msup><mo displaystyle="true">=</mo><mn displaystyle="true">1</mn></math>であることが知られており、しかもその基底は<math><msub displaystyle="true"><mi>𝑒</mi><mn>0</mn></msub><mo displaystyle="true">∧</mo><mi displaystyle="true">⋯</mi><mo displaystyle="true">∧</mo><msub displaystyle="true"><mi>𝑒</mi><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math>である。ゆえに<math><msub displaystyle="true"><mi>𝑎</mi><mn>0</mn></msub><mo displaystyle="true">,</mo><mi displaystyle="true">…</mi><mo displaystyle="true">,</mo><msub displaystyle="true"><mi>𝑎</mi><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></math>に対して、ある実数<math><mo lspace="0em" rspace="0em" displaystyle="true">det</mo><mrow displaystyle="true"><mo>(</mo><mrow><msub><mi>𝑎</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>𝑎</mi><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></mrow><mo>)</mo></mrow><mo displaystyle="true">∈</mo><mi displaystyle="true">ℝ</mi></math>が存在して</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">det</mo>
-        <mrow>
-          <mo>(</mo>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">det</mo>
           <mrow>
-            <msub>
-              <mi>𝑎</mi>
-              <mn>0</mn>
-            </msub>
-            <mo>,</mo>
-            <mi>…</mi>
-            <mo>,</mo>
-            <msub>
-              <mi>𝑎</mi>
-              <mrow>
-                <mi>𝑛</mi>
-                <mo lspace="0em" rspace="0em">−</mo>
-                <mn>1</mn>
-              </mrow>
-            </msub>
+            <mo>(</mo>
+            <mrow>
+              <msub>
+                <mi>𝑎</mi>
+                <mn>0</mn>
+              </msub>
+              <mo>,</mo>
+              <mi>…</mi>
+              <mo>,</mo>
+              <msub>
+                <mi>𝑎</mi>
+                <mrow>
+                  <mi>𝑛</mi>
+                  <mo lspace="0em" rspace="0em">−</mo>
+                  <mn>1</mn>
+                </mrow>
+              </msub>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mfrac>
-          <mrow>
-            <msub>
-              <mi>𝑎</mi>
-              <mn>0</mn>
-            </msub>
-            <mo>∧</mo>
-            <mi>⋯</mi>
-            <mo>∧</mo>
-            <msub>
-              <mi>𝑎</mi>
-              <mrow>
-                <mi>𝑛</mi>
-                <mo lspace="0em" rspace="0em">−</mo>
-                <mn>1</mn>
-              </mrow>
-            </msub>
-          </mrow>
-          <mrow>
-            <msub>
-              <mi>𝑒</mi>
-              <mn>0</mn>
-            </msub>
-            <mo>∧</mo>
-            <mi>⋯</mi>
-            <mo>∧</mo>
-            <msub>
-              <mi>𝑒</mi>
-              <mrow>
-                <mi>𝑛</mi>
-                <mo lspace="0em" rspace="0em">−</mo>
-                <mn>1</mn>
-              </mrow>
-            </msub>
-          </mrow>
-        </mfrac>
-      </math>
+          <mo>=</mo>
+          <mfrac>
+            <mrow>
+              <msub>
+                <mi>𝑎</mi>
+                <mn>0</mn>
+              </msub>
+              <mo>∧</mo>
+              <mi>⋯</mi>
+              <mo>∧</mo>
+              <msub>
+                <mi>𝑎</mi>
+                <mrow>
+                  <mi>𝑛</mi>
+                  <mo lspace="0em" rspace="0em">−</mo>
+                  <mn>1</mn>
+                </mrow>
+              </msub>
+            </mrow>
+            <mrow>
+              <msub>
+                <mi>𝑒</mi>
+                <mn>0</mn>
+              </msub>
+              <mo>∧</mo>
+              <mi>⋯</mi>
+              <mo>∧</mo>
+              <msub>
+                <mi>𝑒</mi>
+                <mrow>
+                  <mi>𝑛</mi>
+                  <mo lspace="0em" rspace="0em">−</mo>
+                  <mn>1</mn>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </math>
+      </div>
       <p>とかける。これを行列<math><mrow displaystyle="true"><mo>(</mo><mrow><msub><mi>𝑎</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>𝑎</mi><mrow><mi>𝑛</mi><mo lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msub></mrow><mo>)</mo></mrow></math>の<strong><strong>行列式</strong></strong>という。</p>
       <p>例えば、<a href="#ad-bc">式 [2]</a>によれば</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">det</mo>
-        <mrow>
-          <mo>(</mo>
-          <mtable>
-            <mtr>
-              <mtd>
-                <mi>𝑎</mi>
-              </mtd>
-              <mtd>
-                <mi>𝑏</mi>
-              </mtd>
-            </mtr>
-            <mtr>
-              <mtd>
-                <mi>𝑐</mi>
-              </mtd>
-              <mtd>
-                <mi>𝑑</mi>
-              </mtd>
-            </mtr>
-          </mtable>
-          <mo>)</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝑎</mi>
-        <mi>𝑑</mi>
-        <mo>−</mo>
-        <mi>𝑏</mi>
-        <mi>𝑐</mi>
-      </math>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">det</mo>
+          <mrow>
+            <mo>(</mo>
+            <mtable>
+              <mtr>
+                <mtd>
+                  <mi>𝑎</mi>
+                </mtd>
+                <mtd>
+                  <mi>𝑏</mi>
+                </mtd>
+              </mtr>
+              <mtr>
+                <mtd>
+                  <mi>𝑐</mi>
+                </mtd>
+                <mtd>
+                  <mi>𝑑</mi>
+                </mtd>
+              </mtr>
+            </mtable>
+            <mo>)</mo>
+          </mrow>
+          <mo>=</mo>
+          <mi>𝑎</mi>
+          <mi>𝑑</mi>
+          <mo>−</mo>
+          <mi>𝑏</mi>
+          <mi>𝑐</mi>
+        </math>
+      </div>
       <p>である。</p>
     </main>
   </body>

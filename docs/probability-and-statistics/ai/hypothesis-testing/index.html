@@ -20,11 +20,13 @@
       p{text-align: justify;}
       math{font-family: 'Noto Sans Math', 'Noto Sans JP', 'Noto Emoji', math; padding: 1pt;}
       math[display='block']{flex-grow: 1; flex-shrink: 1; overflow-x: auto;}
+      .math-block{max-width: 100%; overflow-x: auto; overflow-y: hidden;}
       mtable, mrow{width: max-content;}
       code{font-family: 'Noto Sans Mono', 'Noto Sans JP', 'Noto Emoji', monospace;}
       math, pre{overflow-x: auto; overflow-y: hidden; max-width: 100%;}
       a{text-decoration: none; display: inline-block; border-bottom: 1pt currentColor solid;}
-      li{overflow-x: auto;}
+      li, p, dd{overflow-x: auto;}
+      .table-wrap{max-width: 100%; overflow-x: auto;}
       li p:first-child{display: inline;}
       ol{list-style-type: none; counter-reset: dec;}
       ol > li{counter-increment: dec;}
@@ -189,28 +191,30 @@
         <dd><math><msub displaystyle="true"><mi>𝐻</mi><mn>1</mn></msub><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em" displaystyle="true">:</mo><mi displaystyle="true">𝜇</mi><mo displaystyle="true">&lt;</mo><msub displaystyle="true"><mi>𝜇</mi><mn>0</mn></msub></math>。棄却域は<math><mi displaystyle="true">𝑍</mi><mo displaystyle="true">&lt;</mo><mo form="prefix" displaystyle="true">−</mo><mi displaystyle="true">𝑧</mi><mrow displaystyle="true"><mo>(</mo><mi>𝛼</mi><mo>)</mo></mrow></math></dd>
       </dl>
       <p>ここで<math><mi displaystyle="true">𝑧</mi><mrow displaystyle="true"><mo>(</mo><mi>𝛼</mi><mo>)</mo></mrow></math>は標準正規分布の上側<math><mn displaystyle="true">100</mn><mi displaystyle="true">𝛼</mi><mi displaystyle="true">%</mi></math>点である。</p>
-      <table>
-        <tr>
-          <td><strong><strong><math><mi displaystyle="true">𝛼</mi></math></strong></strong></td>
-          <td><strong><strong>両側（<math><mi displaystyle="true">𝑧</mi><mrow displaystyle="true"><mo>(</mo><mfrac><mi>𝛼</mi><mn>2</mn></mfrac><mo>)</mo></mrow></math>）</strong></strong></td>
-          <td><strong><strong>片側（<math><mi displaystyle="true">𝑧</mi><mrow displaystyle="true"><mo>(</mo><mi>𝛼</mi><mo>)</mo></mrow></math>）</strong></strong></td>
-        </tr>
-        <tr>
-          <td><math><mn displaystyle="true">0.10</mn></math></td>
-          <td><math><mn displaystyle="true">1.645</mn></math></td>
-          <td><math><mn displaystyle="true">1.282</mn></math></td>
-        </tr>
-        <tr>
-          <td><math><mn displaystyle="true">0.05</mn></math></td>
-          <td><math><mn displaystyle="true">1.960</mn></math></td>
-          <td><math><mn displaystyle="true">1.645</mn></math></td>
-        </tr>
-        <tr>
-          <td><math><mn displaystyle="true">0.01</mn></math></td>
-          <td><math><mn displaystyle="true">2.576</mn></math></td>
-          <td><math><mn displaystyle="true">2.326</mn></math></td>
-        </tr>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <td><strong><strong><math><mi displaystyle="true">𝛼</mi></math></strong></strong></td>
+            <td><strong><strong>両側（<math><mi displaystyle="true">𝑧</mi><mrow displaystyle="true"><mo>(</mo><mfrac><mi>𝛼</mi><mn>2</mn></mfrac><mo>)</mo></mrow></math>）</strong></strong></td>
+            <td><strong><strong>片側（<math><mi displaystyle="true">𝑧</mi><mrow displaystyle="true"><mo>(</mo><mi>𝛼</mi><mo>)</mo></mrow></math>）</strong></strong></td>
+          </tr>
+          <tr>
+            <td><math><mn displaystyle="true">0.10</mn></math></td>
+            <td><math><mn displaystyle="true">1.645</mn></math></td>
+            <td><math><mn displaystyle="true">1.282</mn></math></td>
+          </tr>
+          <tr>
+            <td><math><mn displaystyle="true">0.05</mn></math></td>
+            <td><math><mn displaystyle="true">1.960</mn></math></td>
+            <td><math><mn displaystyle="true">1.645</mn></math></td>
+          </tr>
+          <tr>
+            <td><math><mn displaystyle="true">0.01</mn></math></td>
+            <td><math><mn displaystyle="true">2.576</mn></math></td>
+            <td><math><mn displaystyle="true">2.326</mn></math></td>
+          </tr>
+        </table>
+      </div>
       <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方</p>
         <ul>
@@ -230,18 +234,20 @@
         </math>が正しいとしたとき、<strong><strong>実際に得られた検定統計量と同じか、それより極端な値</strong></strong>が出る確率を<strong><strong><math><mi displaystyle="true">𝑝</mi></math>値</strong></strong>という。
       </div>
       <p><math><mi displaystyle="true">𝑝</mi></math>値を使うと、検定のルールは次のように言い換えられる。</p>
-      <math display="block">
-        <mi>𝑝</mi>
-        <mo>&lt;</mo>
-        <mi>𝛼</mi>
-        <mo stretchy="false">⟺</mo>
-        <msub>
-          <mi>𝐻</mi>
-          <mn>0</mn>
-        </msub>
-        <mspace width="0.2222em"/>
-        <mtext>を棄却する</mtext>
-      </math>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝑝</mi>
+          <mo>&lt;</mo>
+          <mi>𝛼</mi>
+          <mo stretchy="false">⟺</mo>
+          <msub>
+            <mi>𝐻</mi>
+            <mn>0</mn>
+          </msub>
+          <mspace width="0.2222em"/>
+          <mtext>を棄却する</mtext>
+        </math>
+      </div>
       <p>例えば<math><mi displaystyle="true">𝑍</mi></math>検定で検定統計量が<math><msub displaystyle="true"><mi>𝑧</mi><mn>0</mn></msub><mo displaystyle="true">=</mo><mn displaystyle="true">2.0</mn></math>だったとき、</p>
       <ul>
         <li>右側検定なら<math><mi displaystyle="true">𝑝</mi><mo displaystyle="true">=</mo><mo form="prefix" lspace="0em" rspace="0em" displaystyle="true">Pr</mo><mrow displaystyle="true"><mo>{</mo><mrow><mi>𝑍</mi><mo>≥</mo><mn>2.0</mn></mrow><mo>}</mo></mrow><mo displaystyle="true">≈</mo><mn displaystyle="true">0.023</mn></math></li>
@@ -258,23 +264,25 @@
       </div>
       <h2 id="loc-4">4. 第1種の過誤と第2種の過誤</h2>
       <p>検定は確率的な判断なので、2種類の誤りが起こりうる。</p>
-      <table>
-        <tr>
-          <td></td>
-          <td><strong><strong><math><msub displaystyle="true"><mi>𝐻</mi><mn>0</mn></msub></math>が真</strong></strong></td>
-          <td><strong><strong><math><msub displaystyle="true"><mi>𝐻</mi><mn>1</mn></msub></math>が真</strong></strong></td>
-        </tr>
-        <tr>
-          <td><strong><strong><math><msub displaystyle="true"><mi>𝐻</mi><mn>0</mn></msub></math>を棄却</strong></strong></td>
-          <td>第1種の過誤（確率<math><mi displaystyle="true">𝛼</mi></math>）</td>
-          <td>正しい（確率<math><mn displaystyle="true">1</mn><mo displaystyle="true">−</mo><mi displaystyle="true">𝛽</mi></math> = 検出力）</td>
-        </tr>
-        <tr>
-          <td><strong><strong><math><msub displaystyle="true"><mi>𝐻</mi><mn>0</mn></msub></math>を棄却しない</strong></strong></td>
-          <td>正しい（確率<math><mn displaystyle="true">1</mn><mo displaystyle="true">−</mo><mi displaystyle="true">𝛼</mi></math>）</td>
-          <td>第2種の過誤（確率<math><mi displaystyle="true">𝛽</mi></math>）</td>
-        </tr>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <td></td>
+            <td><strong><strong><math><msub displaystyle="true"><mi>𝐻</mi><mn>0</mn></msub></math>が真</strong></strong></td>
+            <td><strong><strong><math><msub displaystyle="true"><mi>𝐻</mi><mn>1</mn></msub></math>が真</strong></strong></td>
+          </tr>
+          <tr>
+            <td><strong><strong><math><msub displaystyle="true"><mi>𝐻</mi><mn>0</mn></msub></math>を棄却</strong></strong></td>
+            <td>第1種の過誤（確率<math><mi displaystyle="true">𝛼</mi></math>）</td>
+            <td>正しい（確率<math><mn displaystyle="true">1</mn><mo displaystyle="true">−</mo><mi displaystyle="true">𝛽</mi></math> = 検出力）</td>
+          </tr>
+          <tr>
+            <td><strong><strong><math><msub displaystyle="true"><mi>𝐻</mi><mn>0</mn></msub></math>を棄却しない</strong></strong></td>
+            <td>正しい（確率<math><mn displaystyle="true">1</mn><mo displaystyle="true">−</mo><mi displaystyle="true">𝛼</mi></math>）</td>
+            <td>第2種の過誤（確率<math><mi displaystyle="true">𝛽</mi></math>）</td>
+          </tr>
+        </table>
+      </div>
       <div style="border-left: 4px solid #2563eb; background-color: #2563eb1f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #2563eb; margin: .5em 0;">定義</p>
         <dl>
@@ -345,61 +353,63 @@
       <p><math><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;" displaystyle="true"><mi>𝑋</mi></mstyle><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜇</mi><mo>,</mo><msup><mn>5</mn><mn>2</mn></msup><mspace width="0.2222em"/><mtext>/</mtext><mspace width="0.2222em"/><mn>25</mn></mrow><mo>)</mo></mrow><mo displaystyle="true">=</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝜇</mi><mo>,</mo><msup><mn>1</mn><mn>2</mn></msup></mrow><mo>)</mo></mrow></math>である。</p>
       <p>棄却域は<math><mfrac displaystyle="true"><mrow><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;"><mi>𝑋</mi></mstyle><mo>−</mo><mn>50</mn></mrow><mn>1</mn></mfrac><mo displaystyle="true">></mo><mn displaystyle="true">1.645</mn></math>、すなわち<math><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;" displaystyle="true"><mi>𝑋</mi></mstyle><mo displaystyle="true">></mo><mn displaystyle="true">51.645</mn></math>である。</p>
       <p>真の平均が<math><mn displaystyle="true">52</mn></math>のとき、<math><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;" displaystyle="true"><mi>𝑋</mi></mstyle><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>52</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>なので、検出力は</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">Pr</mo>
           <mrow>
-            <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-              <mi>𝑋</mi>
-            </mstyle>
-            <mo>></mo>
-            <mn>51.645</mn>
+            <mo>{</mo>
+            <mrow>
+              <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+                <mi>𝑋</mi>
+              </mstyle>
+              <mo>></mo>
+              <mn>51.645</mn>
+            </mrow>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+          <mo>=</mo>
+          <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
           <mrow>
-            <mfrac>
-              <mrow>
-                <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-                  <mi>𝑋</mi>
-                </mstyle>
-                <mo>−</mo>
-                <mn>52</mn>
-              </mrow>
-              <mn>1</mn>
-            </mfrac>
-            <mo>></mo>
-            <mfrac>
-              <mrow>
-                <mn>51.645</mn>
-                <mo>−</mo>
-                <mn>52</mn>
-              </mrow>
-              <mn>1</mn>
-            </mfrac>
+            <mo>{</mo>
+            <mrow>
+              <mfrac>
+                <mrow>
+                  <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+                    <mi>𝑋</mi>
+                  </mstyle>
+                  <mo>−</mo>
+                  <mn>52</mn>
+                </mrow>
+                <mn>1</mn>
+              </mfrac>
+              <mo>></mo>
+              <mfrac>
+                <mrow>
+                  <mn>51.645</mn>
+                  <mo>−</mo>
+                  <mn>52</mn>
+                </mrow>
+                <mn>1</mn>
+              </mfrac>
+            </mrow>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+          <mo>=</mo>
+          <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
           <mrow>
-            <mi>𝑍</mi>
-            <mo>></mo>
-            <mo form="prefix">−</mo>
-            <mn>0.355</mn>
+            <mo>{</mo>
+            <mrow>
+              <mi>𝑍</mi>
+              <mo>></mo>
+              <mo form="prefix">−</mo>
+              <mn>0.355</mn>
+            </mrow>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>≈</mo>
-        <mn>0.64</mn>
-      </math>
+          <mo>≈</mo>
+          <mn>0.64</mn>
+        </math>
+      </div>
       <p>となる。第2種の過誤の確率は<math><mi displaystyle="true">𝛽</mi><mo displaystyle="true">≈</mo><mn displaystyle="true">0.36</mn></math>である。</p>
       <div style="border-left: 4px solid #d97706; background-color: #d977061f; border-radius: 4px; padding: .25em 1em; margin: 1em 0;">
         <p style="font-weight: bold; color: #d97706; margin: .5em 0;">覚え方：検出力が上がる条件</p>
@@ -419,98 +429,100 @@
         <li>検定統計量の実現値が棄却域に入るか（<math><mi displaystyle="true">𝑝</mi><mo displaystyle="true">&lt;</mo><mi displaystyle="true">𝛼</mi></math>か）で判断する</li>
       </ol>
       <h2 id="loc-7">7. 検定の選び方</h2>
-      <table>
-        <tr>
-          <td><strong><strong>知りたいこと</strong></strong></td>
-          <td><strong><strong>条件</strong></strong></td>
-          <td><strong><strong>統計量の分布</strong></strong></td>
-          <td><strong><strong>ページ</strong></strong></td>
-        </tr>
-        <tr>
-          <td>母平均</td>
-          <td>母分散既知</td>
-          <td><math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../mean-test/">母平均の検定</a></td>
-        </tr>
-        <tr>
-          <td>母平均</td>
-          <td>母分散未知</td>
-          <td><math><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../mean-test/">母平均の検定</a></td>
-        </tr>
-        <tr>
-          <td>母分散</td>
-          <td>正規母集団</td>
-          <td><math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../variance-test/">母分散の検定</a></td>
-        </tr>
-        <tr>
-          <td>母比率</td>
-          <td><math><mi displaystyle="true">𝑛</mi></math>が大きい</td>
-          <td><math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../proportion-test/">母比率の検定</a></td>
-        </tr>
-        <tr>
-          <td>母平均の差</td>
-          <td>母分散既知</td>
-          <td><math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../mean-difference-test/">母平均の差の検定</a></td>
-        </tr>
-        <tr>
-          <td>母平均の差</td>
-          <td>分散未知・等分散</td>
-          <td><math><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑚</mi><mo>+</mo><mi>𝑛</mi><mo>−</mo><mn>2</mn></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../mean-difference-test/">母平均の差の検定</a></td>
-        </tr>
-        <tr>
-          <td>母平均の差</td>
-          <td>分散未知・等分散とは限らない</td>
-          <td><math><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑘</mi><mo>)</mo></mrow></math>（ウェルチ）</td>
-          <td><a href="../mean-difference-test/">母平均の差の検定</a></td>
-        </tr>
-        <tr>
-          <td>母平均の差</td>
-          <td>対応のある2標本</td>
-          <td><math><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../mean-difference-test/">母平均の差の検定</a></td>
-        </tr>
-        <tr>
-          <td>母分散の比</td>
-          <td>正規母集団</td>
-          <td><math><mi displaystyle="true">𝐹</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑚</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>𝑛</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../variance-ratio-test/">母分散の比の検定</a></td>
-        </tr>
-        <tr>
-          <td>母比率の差</td>
-          <td><math><mi displaystyle="true">𝑚</mi><mo displaystyle="true">,</mo><mi displaystyle="true">𝑛</mi></math>が大きい</td>
-          <td><math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../proportion-difference-test/">母比率の差の検定</a></td>
-        </tr>
-        <tr>
-          <td>分布の当てはまり</td>
-          <td>度数データ</td>
-          <td><math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑘</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../goodness-of-fit-test/">適合度検定</a></td>
-        </tr>
-        <tr>
-          <td>2つの属性の関連</td>
-          <td>クロス表</td>
-          <td><math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mrow><mrow><mo>(</mo><mrow><mi>𝑘</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mi>𝑙</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../independence-test/">独立性の検定</a></td>
-        </tr>
-        <tr>
-          <td>回帰係数</td>
-          <td>回帰モデル</td>
-          <td><math><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>−</mo><mi>𝑝</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../regression-test/">回帰係数の検定</a></td>
-        </tr>
-        <tr>
-          <td>3群以上の平均</td>
-          <td>一元配置</td>
-          <td><math><mi displaystyle="true">𝐹</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑘</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>𝑁</mi><mo>−</mo><mi>𝑘</mi></mrow><mo>)</mo></mrow></math></td>
-          <td><a href="../anova/">一元配置分散分析</a></td>
-        </tr>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <td><strong><strong>知りたいこと</strong></strong></td>
+            <td><strong><strong>条件</strong></strong></td>
+            <td><strong><strong>統計量の分布</strong></strong></td>
+            <td><strong><strong>ページ</strong></strong></td>
+          </tr>
+          <tr>
+            <td>母平均</td>
+            <td>母分散既知</td>
+            <td><math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../mean-test/">母平均の検定</a></td>
+          </tr>
+          <tr>
+            <td>母平均</td>
+            <td>母分散未知</td>
+            <td><math><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../mean-test/">母平均の検定</a></td>
+          </tr>
+          <tr>
+            <td>母分散</td>
+            <td>正規母集団</td>
+            <td><math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../variance-test/">母分散の検定</a></td>
+          </tr>
+          <tr>
+            <td>母比率</td>
+            <td><math><mi displaystyle="true">𝑛</mi></math>が大きい</td>
+            <td><math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../proportion-test/">母比率の検定</a></td>
+          </tr>
+          <tr>
+            <td>母平均の差</td>
+            <td>母分散既知</td>
+            <td><math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../mean-difference-test/">母平均の差の検定</a></td>
+          </tr>
+          <tr>
+            <td>母平均の差</td>
+            <td>分散未知・等分散</td>
+            <td><math><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑚</mi><mo>+</mo><mi>𝑛</mi><mo>−</mo><mn>2</mn></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../mean-difference-test/">母平均の差の検定</a></td>
+          </tr>
+          <tr>
+            <td>母平均の差</td>
+            <td>分散未知・等分散とは限らない</td>
+            <td><math><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mi>𝑘</mi><mo>)</mo></mrow></math>（ウェルチ）</td>
+            <td><a href="../mean-difference-test/">母平均の差の検定</a></td>
+          </tr>
+          <tr>
+            <td>母平均の差</td>
+            <td>対応のある2標本</td>
+            <td><math><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../mean-difference-test/">母平均の差の検定</a></td>
+          </tr>
+          <tr>
+            <td>母分散の比</td>
+            <td>正規母集団</td>
+            <td><math><mi displaystyle="true">𝐹</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑚</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>𝑛</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../variance-ratio-test/">母分散の比の検定</a></td>
+          </tr>
+          <tr>
+            <td>母比率の差</td>
+            <td><math><mi displaystyle="true">𝑚</mi><mo displaystyle="true">,</mo><mi displaystyle="true">𝑛</mi></math>が大きい</td>
+            <td><math><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../proportion-difference-test/">母比率の差の検定</a></td>
+          </tr>
+          <tr>
+            <td>分布の当てはまり</td>
+            <td>度数データ</td>
+            <td><math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑘</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../goodness-of-fit-test/">適合度検定</a></td>
+          </tr>
+          <tr>
+            <td>2つの属性の関連</td>
+            <td>クロス表</td>
+            <td><math><msup displaystyle="true"><mi>𝜒</mi><mn>2</mn></msup><mrow displaystyle="true"><mo>(</mo><mrow><mrow><mo>(</mo><mrow><mi>𝑘</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mi>𝑙</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../independence-test/">独立性の検定</a></td>
+          </tr>
+          <tr>
+            <td>回帰係数</td>
+            <td>回帰モデル</td>
+            <td><math><mi displaystyle="true">𝑡</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑛</mi><mo>−</mo><mi>𝑝</mi><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../regression-test/">回帰係数の検定</a></td>
+          </tr>
+          <tr>
+            <td>3群以上の平均</td>
+            <td>一元配置</td>
+            <td><math><mi displaystyle="true">𝐹</mi><mrow displaystyle="true"><mo>(</mo><mrow><mi>𝑘</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>𝑁</mi><mo>−</mo><mi>𝑘</mi></mrow><mo>)</mo></mrow></math></td>
+            <td><a href="../anova/">一元配置分散分析</a></td>
+          </tr>
+        </table>
+      </div>
       <p>各分布の定義は<a href="../sampling-distributions/">標本分布のまとめ</a>を参照のこと。</p>
     </main>
   </body>

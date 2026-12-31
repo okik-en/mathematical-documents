@@ -20,11 +20,13 @@
       p{text-align: justify;}
       math{font-family: 'Noto Sans Math', 'Noto Sans JP', 'Noto Emoji', math; padding: 1pt;}
       math[display='block']{flex-grow: 1; flex-shrink: 1; overflow-x: auto;}
+      .math-block{max-width: 100%; overflow-x: auto; overflow-y: hidden;}
       mtable, mrow{width: max-content;}
       code{font-family: 'Noto Sans Mono', 'Noto Sans JP', 'Noto Emoji', monospace;}
       math, pre{overflow-x: auto; overflow-y: hidden; max-width: 100%;}
       a{text-decoration: none; display: inline-block; border-bottom: 1pt currentColor solid;}
-      li{overflow-x: auto;}
+      li, p, dd{overflow-x: auto;}
+      .table-wrap{max-width: 100%; overflow-x: auto;}
       li p:first-child{display: inline;}
       ol{list-style-type: none; counter-reset: dec;}
       ol > li{counter-increment: dec;}
@@ -130,155 +132,165 @@
       <h2 id="loc-1">1. 標準化変数</h2>
       <p>いま、<math><mi displaystyle="true">𝑍</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝑎</mi><mi displaystyle="true">𝑋</mi><mo displaystyle="true">+</mo><mi displaystyle="true">𝑏</mi></math>で、かつ<math><mi displaystyle="true">𝑍</mi><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>と仮定する（正規分布の再生性よりそのような<math><mi displaystyle="true">𝑍</mi></math>が存在する）。</p>
       <p>このとき、期待値および分散の性質より</p>
-      <math display="block">
-        <mtable class="multiline-equation">
-          <mtr>
-            <mtd>
-              <mn>0</mn>
-              <mo>=</mo>
-              <mi>𝔼</mi>
-              <mrow>
-                <mo>[</mo>
-                <mi>𝑍</mi>
-                <mo>]</mo>
-              </mrow>
-              <mo>=</mo>
-              <mi>𝔼</mi>
-              <mrow>
-                <mo>[</mo>
+      <div class="math-block">
+        <math display="block">
+          <mtable class="multiline-equation">
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+                <mo>=</mo>
+                <mi>𝔼</mi>
                 <mrow>
-                  <mi>𝑎</mi>
-                  <mi>𝑋</mi>
-                  <mo>+</mo>
-                  <mi>𝑏</mi>
+                  <mo>[</mo>
+                  <mi>𝑍</mi>
+                  <mo>]</mo>
                 </mrow>
-                <mo>]</mo>
-              </mrow>
-              <mo>=</mo>
-              <mi>𝑎</mi>
-              <mi>𝔼</mi>
-              <mrow>
-                <mo>[</mo>
-                <mi>𝑋</mi>
-                <mo>]</mo>
-              </mrow>
-              <mo>+</mo>
-              <mi>𝑏</mi>
-              <mo>=</mo>
-              <mi>𝑎</mi>
-              <mi>𝜇</mi>
-              <mo>+</mo>
-              <mi>𝑏</mi>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd>
-              <mn>1</mn>
-              <mo>=</mo>
-              <mtext>Var</mtext>
-              <mrow>
-                <mo>[</mo>
-                <mi>𝑍</mi>
-                <mo>]</mo>
-              </mrow>
-              <mo>=</mo>
-              <mtext>Var</mtext>
-              <mrow>
-                <mo>[</mo>
+                <mo>=</mo>
+                <mi>𝔼</mi>
                 <mrow>
-                  <mi>𝑎</mi>
-                  <mi>𝑋</mi>
-                  <mo>+</mo>
-                  <mi>𝑏</mi>
+                  <mo>[</mo>
+                  <mrow>
+                    <mi>𝑎</mi>
+                    <mi>𝑋</mi>
+                    <mo>+</mo>
+                    <mi>𝑏</mi>
+                  </mrow>
+                  <mo>]</mo>
                 </mrow>
-                <mo>]</mo>
-              </mrow>
-              <mo>=</mo>
-              <msup>
+                <mo>=</mo>
                 <mi>𝑎</mi>
-                <mn>2</mn>
-              </msup>
-              <mspace width="0.2222em"/>
-              <mtext>Var</mtext>
-              <mrow>
-                <mo>[</mo>
-                <mi>𝑋</mi>
-                <mo>]</mo>
-              </mrow>
-              <mo>=</mo>
-              <msup>
+                <mi>𝔼</mi>
+                <mrow>
+                  <mo>[</mo>
+                  <mi>𝑋</mi>
+                  <mo>]</mo>
+                </mrow>
+                <mo>+</mo>
+                <mi>𝑏</mi>
+                <mo>=</mo>
                 <mi>𝑎</mi>
-                <mn>2</mn>
-              </msup>
-              <msup>
-                <mi>𝜎</mi>
-                <mn>2</mn>
-              </msup>
-            </mtd>
-          </mtr>
-        </mtable>
-      </math>
+                <mi>𝜇</mi>
+                <mo>+</mo>
+                <mi>𝑏</mi>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>1</mn>
+                <mo>=</mo>
+                <mtext>Var</mtext>
+                <mrow>
+                  <mo>[</mo>
+                  <mi>𝑍</mi>
+                  <mo>]</mo>
+                </mrow>
+                <mo>=</mo>
+                <mtext>Var</mtext>
+                <mrow>
+                  <mo>[</mo>
+                  <mrow>
+                    <mi>𝑎</mi>
+                    <mi>𝑋</mi>
+                    <mo>+</mo>
+                    <mi>𝑏</mi>
+                  </mrow>
+                  <mo>]</mo>
+                </mrow>
+                <mo>=</mo>
+                <msup>
+                  <mi>𝑎</mi>
+                  <mn>2</mn>
+                </msup>
+                <mspace width="0.2222em"/>
+                <mtext>Var</mtext>
+                <mrow>
+                  <mo>[</mo>
+                  <mi>𝑋</mi>
+                  <mo>]</mo>
+                </mrow>
+                <mo>=</mo>
+                <msup>
+                  <mi>𝑎</mi>
+                  <mn>2</mn>
+                </msup>
+                <msup>
+                  <mi>𝜎</mi>
+                  <mn>2</mn>
+                </msup>
+              </mtd>
+            </mtr>
+          </mtable>
+        </math>
+      </div>
       <p>がいえる。</p>
       <p>後者より：</p>
-      <math display="block">
-        <mi>𝑎</mi>
-        <mo>=</mo>
-        <mfrac>
-          <mn>1</mn>
-          <mi>𝜎</mi>
-        </mfrac>
-      </math>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝑎</mi>
+          <mo>=</mo>
+          <mfrac>
+            <mn>1</mn>
+            <mi>𝜎</mi>
+          </mfrac>
+        </math>
+      </div>
       <p>また前者より：</p>
-      <math display="block">
-        <mi>𝑏</mi>
-        <mo>=</mo>
-        <mo form="prefix">−</mo>
-        <mi>𝑎</mi>
-        <mi>𝜇</mi>
-        <mo>=</mo>
-        <mo form="prefix">−</mo>
-        <mfrac>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝑏</mi>
+          <mo>=</mo>
+          <mo form="prefix">−</mo>
+          <mi>𝑎</mi>
           <mi>𝜇</mi>
-          <mi>𝜎</mi>
-        </mfrac>
-      </math>
-      <p>ゆえにそのような<math><mi displaystyle="true">𝑍</mi><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>は</p>
-      <math display="block">
-        <mi>𝑍</mi>
-        <mo>=</mo>
-        <mfrac>
-          <mrow>
-            <mi>𝑋</mi>
-            <mo>−</mo>
+          <mo>=</mo>
+          <mo form="prefix">−</mo>
+          <mfrac>
             <mi>𝜇</mi>
-          </mrow>
-          <mi>𝜎</mi>
-        </mfrac>
-      </math>
+            <mi>𝜎</mi>
+          </mfrac>
+        </math>
+      </div>
+      <p>ゆえにそのような<math><mi displaystyle="true">𝑍</mi><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>は</p>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝑍</mi>
+          <mo>=</mo>
+          <mfrac>
+            <mrow>
+              <mi>𝑋</mi>
+              <mo>−</mo>
+              <mi>𝜇</mi>
+            </mrow>
+            <mi>𝜎</mi>
+          </mfrac>
+        </math>
+      </div>
       <p>と表せて、これを<math><mi displaystyle="true">𝑋</mi></math>の<strong><strong>標準化変数</strong></strong>と呼ぶ。</p>
       <h2 id="loc-2">2. <math><mi displaystyle="true">𝑍</mi></math>統計量の信頼区間の導出</h2>
       <p>いま、<math><mi displaystyle="true">𝑍</mi><mo displaystyle="true">∼</mo><mi displaystyle="true">𝑁</mi><mrow displaystyle="true"><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>の上側<math><mn displaystyle="true">100</mn><mi displaystyle="true">𝛽</mi><mi displaystyle="true">%</mi></math>点を<math><mi displaystyle="true">𝑧</mi><mrow displaystyle="true"><mo>(</mo><mi>𝛽</mi><mo>)</mo></mrow></math>とする。 すなわち：</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">Pr</mo>
           <mrow>
-            <mi>𝑍</mi>
-            <mo>≥</mo>
-            <mi>𝑧</mi>
+            <mo>{</mo>
             <mrow>
-              <mo>(</mo>
-              <mi>𝛽</mi>
-              <mo>)</mo>
+              <mi>𝑍</mi>
+              <mo>≥</mo>
+              <mi>𝑧</mi>
+              <mrow>
+                <mo>(</mo>
+                <mi>𝛽</mi>
+                <mo>)</mo>
+              </mrow>
             </mrow>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mi>𝛽</mi>
-      </math>
+          <mo>=</mo>
+          <mi>𝛽</mi>
+        </math>
+      </div>
       <figure>
-        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; overflow-x: auto; display: inline-block;">
+        <div style="width: fit-content; background-color: white; margin: .5em; padding: .5em; max-width: calc(100% - 1em); box-sizing: border-box; overflow-x: auto; display: inline-block;">
           <svg style="overflow: visible; width: 25.769506084em; height: 9.413365464em; display: block" viewBox="0 0 283.464566929 103.547020102" width="283.464566929pt" height="103.547020102pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
             <g>
               <path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0m 0 88.452985572l 1.417322835 -0.062774695l 1.417322835 -0.068610302l 1.417322835 -0.074905728l 1.417322835 -0.081688474l 1.417322835 -0.08898681l 1.417322835 -0.096829706l 1.417322835 -0.10524675l 1.417322835 -0.114268056l 1.417322835 -0.123924154l 1.417322835 -0.134245876l 1.417322835 -0.145264219l 1.417322835 -0.157010204l 1.417322835 -0.16951471l 1.417322835 -0.182808303l 1.417322835 -0.196921048l 1.417322835 -0.211882304l 1.417322835 -0.227720511l 1.417322835 -0.244462958l 1.417322835 -0.262135538l 1.417322835 -0.280762497l 1.417322835 -0.300366163l 1.417322835 -0.320966673l 1.417322835 -0.342581679l 1.417322835 -0.365226057l 1.417322835 -0.388911604l 1.417322835 -0.413646729l 1.417322835 -0.439436144l 1.417322835 -0.466280548l 1.417322835 -0.494176319l 1.417322835 -0.523115206l 1.417322835 -0.553084022l 1.417322835 -0.584064354l 1.417322835 -0.616032276l 1.417322835 -0.648958081l 1.417322835 -0.682806029l 1.417322835 -0.717534109l 1.417322835 -0.753093835l 1.417322835 -0.789430055l 1.417322835 -0.826480801l 1.417322835 -0.86417716l 1.417322835 -0.902443191l 1.417322835 -0.941195869l 1.417322835 -0.980345076l 1.417322835 -1.019793637l 1.417322835 -1.059437393l 1.417322835 -1.099165333l 1.417322835 -1.138859766l 1.417322835 -1.178396547l 1.417322835 -1.217645359l 1.417322835 -1.256470047l 1.417322835 -1.294728999l 1.417322835 -1.332275592l 1.417322835 -1.368958682l 1.417322835 -1.404623155l 1.417322835 -1.439110522l 1.417322835 -1.47225957l 1.417322835 -1.503907056l 1.417322835 -1.533888447l 1.417322835 -1.562038707l 1.417322835 -1.588193111l 1.417322835 -1.612188103l 1.417322835 -1.633862177l 1.417322835 -1.653056785l 1.417322835 -1.669617261l 1.417322835 -1.68339376l 1.417322835 -1.694242202l 1.417322835 -1.702025213l 1.417322835 -1.706613068l 1.417322835 -1.707884609l 1.417322835 -1.705728153l 1.417322835 -1.70004236l 1.417322835 -1.69073708l 1.417322835 -1.677734145l 1.417322835 -1.660968121l 1.417322835 -1.640387002l 1.417322835 -1.615952834l 1.417322835 -1.587642285l 1.417322835 -1.55544713l 1.417322835 -1.519374657l 1.417322835 -1.479447994l 1.417322835 -1.435706344l 1.417322835 -1.388205127l 1.417322835 -1.337016028l 1.417322835 -1.282226948l 1.417322835 -1.223941855l 1.417322835 -1.162280536l 1.417322835 -1.097378248l 1.417322835 -1.029385271l 1.417322835 -0.958466364l 1.417322835 -0.884800127l 1.417322835 -0.80857827l 1.417322835 -0.730004791l 1.417322835 -0.649295084l 1.417322835 -0.566674951l 1.417322835 -0.482379562l 1.417322835 -0.396652334l 1.417322835 -0.309743769l 1.417322835 -0.221910227l 1.417322835 -0.133412673l 1.417322835 -0.04451538l 1.417322835 0.04451538l 1.417322835 0.133412673l 1.417322835 0.221910227l 1.417322835 0.309743769l 1.417322835 0.396652334l 1.417322835 0.482379562l 1.417322835 0.566674951l 1.417322835 0.649295084l 1.417322835 0.730004791l 1.417322835 0.80857827l 1.417322835 0.884800127l 1.417322835 0.958466364l 1.417322835 1.029385271l 1.417322835 1.097378248l 1.417322835 1.162280536l 1.417322835 1.223941855l 1.417322835 1.282226948l 1.417322835 1.337016028l 1.417322835 1.388205127l 1.417322835 1.435706344l 1.417322835 1.479447994l 1.417322835 1.519374657l 1.417322835 1.55544713l 1.417322835 1.587642285l 1.417322835 1.615952834l 1.417322835 1.640387002l 1.417322835 1.660968121l 1.417322835 1.677734145l 1.417322835 1.69073708l 1.417322835 1.70004236l 1.417322835 1.705728153l 1.417322835 1.707884609l 1.417322835 1.706613068l 1.417322835 1.702025213l 1.417322835 1.694242202l 1.417322835 1.68339376l 1.417322835 1.669617261l 1.417322835 1.653056785l 1.417322835 1.633862177l 1.417322835 1.612188103l 1.417322835 1.588193111l 1.417322835 1.562038707l 1.417322835 1.533888447l 1.417322835 1.503907056l 1.417322835 1.47225957l 1.417322835 1.439110522l 1.417322835 1.404623155l 1.417322835 1.368958682l 1.417322835 1.332275592l 1.417322835 1.294728999l 1.417322835 1.256470047l 1.417322835 1.217645359l 1.417322835 1.178396547l 1.417322835 1.138859766l 1.417322835 1.099165333l 1.417322835 1.059437393l 1.417322835 1.019793637l 1.417322835 0.980345076l 1.417322835 0.941195869l 1.417322835 0.902443191l 1.417322835 0.86417716l 1.417322835 0.826480801l 1.417322835 0.789430055l 1.417322835 0.753093835l 1.417322835 0.717534109l 1.417322835 0.682806029l 1.417322835 0.648958081l 1.417322835 0.616032276l 1.417322835 0.584064354l 1.417322835 0.553084022l 1.417322835 0.523115206l 1.417322835 0.494176319l 1.417322835 0.466280548l 1.417322835 0.439436144l 1.417322835 0.413646729l 1.417322835 0.388911604l 1.417322835 0.365226057l 1.417322835 0.342581679l 1.417322835 0.320966673l 1.417322835 0.300366163l 1.417322835 0.280762497l 1.417322835 0.262135538l 1.417322835 0.244462958l 1.417322835 0.227720511l 1.417322835 0.211882304l 1.417322835 0.196921048l 1.417322835 0.182808303l 1.417322835 0.16951471l 1.417322835 0.157010204l 1.417322835 0.145264219l 1.417322835 0.134245876l 1.417322835 0.123924154l 1.417322835 0.114268056l 1.417322835 0.10524675l 1.417322835 0.096829706l 1.417322835 0.08898681l 1.417322835 0.081688474l 1.417322835 0.074905728l 1.417322835 0.068610302l 1.417322835 0.062774695"/>
@@ -326,154 +338,189 @@
         <figcaption>図 1: 上側<math><mn displaystyle="true">100</mn><mi displaystyle="true">𝛽</mi><mi displaystyle="true">%</mi></math>点</figcaption>
       </figure>
       <p>このとき、<math><mrow displaystyle="true"><mo>|</mo><mi>𝑍</mi><mo>|</mo></mrow><mo displaystyle="true">≥</mo><mi displaystyle="true">𝑧</mi><mrow displaystyle="true"><mo>(</mo><mi>𝛽</mi><mo>)</mo></mrow></math>となる確率は、正規分布の対称性より</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">Pr</mo>
           <mrow>
+            <mo>{</mo>
             <mrow>
-              <mo>|</mo>
+              <mrow>
+                <mo>|</mo>
+                <mi>𝑍</mi>
+                <mo>|</mo>
+              </mrow>
+              <mo>≥</mo>
+              <mi>𝑧</mi>
+              <mrow>
+                <mo>(</mo>
+                <mi>𝛽</mi>
+                <mo>)</mo>
+              </mrow>
+            </mrow>
+            <mo>}</mo>
+          </mrow>
+          <mo>=</mo>
+          <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
+          <mrow>
+            <mo>{</mo>
+            <mrow>
               <mi>𝑍</mi>
-              <mo>|</mo>
+              <mo>≥</mo>
+              <mi>𝑧</mi>
+              <mrow>
+                <mo>(</mo>
+                <mi>𝛽</mi>
+                <mo>)</mo>
+              </mrow>
             </mrow>
-            <mo>≥</mo>
-            <mi>𝑧</mi>
-            <mrow>
-              <mo>(</mo>
-              <mi>𝛽</mi>
-              <mo>)</mo>
-            </mrow>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+          <mo>+</mo>
+          <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
           <mrow>
-            <mi>𝑍</mi>
-            <mo>≥</mo>
-            <mi>𝑧</mi>
+            <mo>{</mo>
             <mrow>
-              <mo>(</mo>
-              <mi>𝛽</mi>
-              <mo>)</mo>
+              <mi>𝑍</mi>
+              <mo>≤</mo>
+              <mo form="prefix">−</mo>
+              <mi>𝑧</mi>
+              <mrow>
+                <mo>(</mo>
+                <mi>𝛽</mi>
+                <mo>)</mo>
+              </mrow>
             </mrow>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>+</mo>
-        <mo form="prefix" lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+          <mo>=</mo>
+          <mn>2</mn>
+          <mo form="prefix" lspace="0.16666666666666666em" rspace="0em">Pr</mo>
           <mrow>
-            <mi>𝑍</mi>
-            <mo>≤</mo>
-            <mo form="prefix">−</mo>
-            <mi>𝑧</mi>
+            <mo>{</mo>
             <mrow>
-              <mo>(</mo>
-              <mi>𝛽</mi>
-              <mo>)</mo>
+              <mi>𝑍</mi>
+              <mo>≥</mo>
+              <mi>𝑧</mi>
+              <mrow>
+                <mo>(</mo>
+                <mi>𝛽</mi>
+                <mo>)</mo>
+              </mrow>
             </mrow>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mn>2</mn>
-        <mo form="prefix" lspace="0.16666666666666666em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
-          <mrow>
-            <mi>𝑍</mi>
-            <mo>≥</mo>
-            <mi>𝑧</mi>
-            <mrow>
-              <mo>(</mo>
-              <mi>𝛽</mi>
-              <mo>)</mo>
-            </mrow>
-          </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mn>2</mn>
-        <mi>𝛽</mi>
-      </math>
+          <mo>=</mo>
+          <mn>2</mn>
+          <mi>𝛽</mi>
+        </math>
+      </div>
       <p>であるから、<math><mn displaystyle="true">2</mn><mi displaystyle="true">𝛽</mi><mo displaystyle="true">=</mo><mi displaystyle="true">𝛼</mi></math>とすれば</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">Pr</mo>
           <mrow>
+            <mo>{</mo>
             <mrow>
-              <mo>|</mo>
-              <mi>𝑍</mi>
-              <mo>|</mo>
+              <mrow>
+                <mo>|</mo>
+                <mi>𝑍</mi>
+                <mo>|</mo>
+              </mrow>
+              <mo>≥</mo>
+              <mi>𝑧</mi>
+              <mrow>
+                <mo>(</mo>
+                <mfrac>
+                  <mi>𝛼</mi>
+                  <mn>2</mn>
+                </mfrac>
+                <mo>)</mo>
+              </mrow>
             </mrow>
-            <mo>≥</mo>
-            <mi>𝑧</mi>
-            <mrow>
-              <mo>(</mo>
-              <mfrac>
-                <mi>𝛼</mi>
-                <mn>2</mn>
-              </mfrac>
-              <mo>)</mo>
-            </mrow>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mn>100</mn>
-        <mi>𝛼</mi>
-        <mi>%</mi>
-      </math>
+          <mo>=</mo>
+          <mn>100</mn>
+          <mi>𝛼</mi>
+          <mi>%</mi>
+        </math>
+      </div>
       <p>すなわち</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">Pr</mo>
           <mrow>
+            <mo>{</mo>
             <mrow>
-              <mo>|</mo>
-              <mi>𝑍</mi>
-              <mo>|</mo>
+              <mrow>
+                <mo>|</mo>
+                <mi>𝑍</mi>
+                <mo>|</mo>
+              </mrow>
+              <mo>≤</mo>
+              <mi>𝑧</mi>
+              <mrow>
+                <mo>(</mo>
+                <mfrac>
+                  <mi>𝛼</mi>
+                  <mn>2</mn>
+                </mfrac>
+                <mo>)</mo>
+              </mrow>
             </mrow>
-            <mo>≤</mo>
-            <mi>𝑧</mi>
-            <mrow>
-              <mo>(</mo>
-              <mfrac>
-                <mi>𝛼</mi>
-                <mn>2</mn>
-              </mfrac>
-              <mo>)</mo>
-            </mrow>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mn>100</mn>
-        <mrow>
-          <mo>(</mo>
+          <mo>=</mo>
+          <mn>100</mn>
           <mrow>
-            <mn>1</mn>
-            <mo>−</mo>
-            <mi>𝛼</mi>
+            <mo>(</mo>
+            <mrow>
+              <mn>1</mn>
+              <mo>−</mo>
+              <mi>𝛼</mi>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mi>%</mi>
-      </math>
+          <mi>%</mi>
+        </math>
+      </div>
       <p>が成り立つ。</p>
       <p>先程<math><mi displaystyle="true">𝑍</mi><mo displaystyle="true">=</mo><mfrac displaystyle="true"><mrow><mi>𝑋</mi><mo>−</mo><mi>𝜇</mi></mrow><mi>𝜎</mi></mfrac></math>であったから、これは</p>
-      <math display="block">
-        <mtable class="multiline-equation aligned">
-          <mtr>
-            <mtd></mtd>
-            <mtd>
-              <mfrac>
+      <div class="math-block">
+        <math display="block">
+          <mtable class="multiline-equation aligned">
+            <mtr>
+              <mtd></mtd>
+              <mtd>
+                <mfrac>
+                  <mrow>
+                    <mo>|</mo>
+                    <mrow>
+                      <mi>𝑋</mi>
+                      <mo>−</mo>
+                      <mi>𝜇</mi>
+                    </mrow>
+                    <mo>|</mo>
+                  </mrow>
+                  <mi>𝜎</mi>
+                </mfrac>
+                <mo>≤</mo>
+                <mi>𝑧</mi>
+                <mrow>
+                  <mo>(</mo>
+                  <mfrac>
+                    <mi>𝛼</mi>
+                    <mn>2</mn>
+                  </mfrac>
+                  <mo>)</mo>
+                </mrow>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mo lspace="0em" stretchy="false">⟺</mo>
+              </mtd>
+              <mtd>
                 <mrow>
                   <mo>|</mo>
                   <mrow>
@@ -483,89 +530,106 @@
                   </mrow>
                   <mo>|</mo>
                 </mrow>
-                <mi>𝜎</mi>
-              </mfrac>
-              <mo>≤</mo>
-              <mi>𝑧</mi>
-              <mrow>
-                <mo>(</mo>
-                <mfrac>
-                  <mi>𝛼</mi>
-                  <mn>2</mn>
-                </mfrac>
-                <mo>)</mo>
-              </mrow>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd>
-              <mo lspace="0em" stretchy="false">⟺</mo>
-            </mtd>
-            <mtd>
-              <mrow>
-                <mo>|</mo>
+                <mo>≤</mo>
+                <mi>𝑧</mi>
                 <mrow>
-                  <mi>𝑋</mi>
-                  <mo>−</mo>
-                  <mi>𝜇</mi>
+                  <mo>(</mo>
+                  <mfrac>
+                    <mi>𝛼</mi>
+                    <mn>2</mn>
+                  </mfrac>
+                  <mo>)</mo>
                 </mrow>
-                <mo>|</mo>
-              </mrow>
-              <mo>≤</mo>
-              <mi>𝑧</mi>
-              <mrow>
-                <mo>(</mo>
-                <mfrac>
-                  <mi>𝛼</mi>
-                  <mn>2</mn>
-                </mfrac>
-                <mo>)</mo>
-              </mrow>
-              <mi>𝜎</mi>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd>
-              <mo lspace="0em" stretchy="false">⟺</mo>
-            </mtd>
-            <mtd>
-              <mi>𝑋</mi>
-              <mo>−</mo>
-              <mi>𝜇</mi>
-              <mo>≥</mo>
-              <mo form="prefix">−</mo>
-              <mi>𝑧</mi>
-              <mrow>
-                <mo>(</mo>
-                <mfrac>
-                  <mi>𝛼</mi>
-                  <mn>2</mn>
-                </mfrac>
-                <mo>)</mo>
-              </mrow>
-              <mi>𝜎</mi>
-              <mo>∨</mo>
-              <mi>𝑋</mi>
-              <mo>−</mo>
-              <mi>𝜇</mi>
-              <mo>≤</mo>
-              <mi>𝑧</mi>
-              <mrow>
-                <mo>(</mo>
-                <mfrac>
-                  <mi>𝛼</mi>
-                  <mn>2</mn>
-                </mfrac>
-                <mo>)</mo>
-              </mrow>
-              <mi>𝜎</mi>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd>
-              <mo lspace="0em" stretchy="false">⟺</mo>
-            </mtd>
-            <mtd>
+                <mi>𝜎</mi>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mo lspace="0em" stretchy="false">⟺</mo>
+              </mtd>
+              <mtd>
+                <mi>𝑋</mi>
+                <mo>−</mo>
+                <mi>𝜇</mi>
+                <mo>≥</mo>
+                <mo form="prefix">−</mo>
+                <mi>𝑧</mi>
+                <mrow>
+                  <mo>(</mo>
+                  <mfrac>
+                    <mi>𝛼</mi>
+                    <mn>2</mn>
+                  </mfrac>
+                  <mo>)</mo>
+                </mrow>
+                <mi>𝜎</mi>
+                <mo>∨</mo>
+                <mi>𝑋</mi>
+                <mo>−</mo>
+                <mi>𝜇</mi>
+                <mo>≤</mo>
+                <mi>𝑧</mi>
+                <mrow>
+                  <mo>(</mo>
+                  <mfrac>
+                    <mi>𝛼</mi>
+                    <mn>2</mn>
+                  </mfrac>
+                  <mo>)</mo>
+                </mrow>
+                <mi>𝜎</mi>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mo lspace="0em" stretchy="false">⟺</mo>
+              </mtd>
+              <mtd>
+                <mi>𝑋</mi>
+                <mo>∈</mo>
+                <mrow>
+                  <mo>[</mo>
+                  <mrow>
+                    <mi>𝜇</mi>
+                    <mo>−</mo>
+                    <mi>𝑧</mi>
+                    <mrow>
+                      <mo>(</mo>
+                      <mfrac>
+                        <mi>𝛼</mi>
+                        <mn>2</mn>
+                      </mfrac>
+                      <mo>)</mo>
+                    </mrow>
+                    <mi>𝜎</mi>
+                    <mo>,</mo>
+                    <mi>𝜇</mi>
+                    <mo>+</mo>
+                    <mi>𝑧</mi>
+                    <mrow>
+                      <mo>(</mo>
+                      <mfrac>
+                        <mi>𝛼</mi>
+                        <mn>2</mn>
+                      </mfrac>
+                      <mo>)</mo>
+                    </mrow>
+                    <mi>𝜎</mi>
+                  </mrow>
+                  <mo>]</mo>
+                </mrow>
+              </mtd>
+            </mtr>
+          </mtable>
+        </math>
+      </div>
+      <p>であり、ゆえに</p>
+      <div class="math-block">
+        <math display="block">
+          <mo lspace="0em" rspace="0em">Pr</mo>
+          <mrow>
+            <mo>{</mo>
+            <mrow>
               <mi>𝑋</mi>
               <mo>∈</mo>
               <mrow>
@@ -599,100 +663,60 @@
                 </mrow>
                 <mo>]</mo>
               </mrow>
-            </mtd>
-          </mtr>
-        </mtable>
-      </math>
-      <p>であり、ゆえに</p>
-      <math display="block">
-        <mo lspace="0em" rspace="0em">Pr</mo>
-        <mrow>
-          <mo>{</mo>
-          <mrow>
-            <mi>𝑋</mi>
-            <mo>∈</mo>
-            <mrow>
-              <mo>[</mo>
-              <mrow>
-                <mi>𝜇</mi>
-                <mo>−</mo>
-                <mi>𝑧</mi>
-                <mrow>
-                  <mo>(</mo>
-                  <mfrac>
-                    <mi>𝛼</mi>
-                    <mn>2</mn>
-                  </mfrac>
-                  <mo>)</mo>
-                </mrow>
-                <mi>𝜎</mi>
-                <mo>,</mo>
-                <mi>𝜇</mi>
-                <mo>+</mo>
-                <mi>𝑧</mi>
-                <mrow>
-                  <mo>(</mo>
-                  <mfrac>
-                    <mi>𝛼</mi>
-                    <mn>2</mn>
-                  </mfrac>
-                  <mo>)</mo>
-                </mrow>
-                <mi>𝜎</mi>
-              </mrow>
-              <mo>]</mo>
             </mrow>
+            <mo>}</mo>
           </mrow>
-          <mo>}</mo>
-        </mrow>
-        <mo>=</mo>
-        <mn>100</mn>
-        <mrow>
-          <mo>(</mo>
+          <mo>=</mo>
+          <mn>100</mn>
           <mrow>
-            <mn>1</mn>
-            <mo>−</mo>
-            <mi>𝛼</mi>
+            <mo>(</mo>
+            <mrow>
+              <mn>1</mn>
+              <mo>−</mo>
+              <mi>𝛼</mi>
+            </mrow>
+            <mo>)</mo>
           </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mi>%</mi>
-      </math>
+          <mi>%</mi>
+        </math>
+      </div>
       <p>がいえる。</p>
       <p>すなわち、<math><mi displaystyle="true">𝑋</mi></math>の<math><mn displaystyle="true">100</mn><mrow displaystyle="true"><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mi displaystyle="true">%</mi></math>両側信頼区間は</p>
-      <math display="block">
-        <mrow>
-          <mo>[</mo>
+      <div class="math-block">
+        <math display="block">
           <mrow>
-            <mi>𝜇</mi>
-            <mo>−</mo>
-            <mi>𝑧</mi>
+            <mo>[</mo>
             <mrow>
-              <mo>(</mo>
-              <mfrac>
-                <mi>𝛼</mi>
-                <mn>2</mn>
-              </mfrac>
-              <mo>)</mo>
+              <mi>𝜇</mi>
+              <mo>−</mo>
+              <mi>𝑧</mi>
+              <mrow>
+                <mo>(</mo>
+                <mfrac>
+                  <mi>𝛼</mi>
+                  <mn>2</mn>
+                </mfrac>
+                <mo>)</mo>
+              </mrow>
+              <mi>𝜎</mi>
+              <mo>,</mo>
+              <mi>𝜇</mi>
+              <mo>+</mo>
+              <mi>𝑧</mi>
+              <mrow>
+                <mo>(</mo>
+                <mfrac>
+                  <mi>𝛼</mi>
+                  <mn>2</mn>
+                </mfrac>
+                <mo>)</mo>
+              </mrow>
+              <mi>𝜎</mi>
             </mrow>
-            <mi>𝜎</mi>
-            <mo>,</mo>
-            <mi>𝜇</mi>
-            <mo>+</mo>
-            <mi>𝑧</mi>
-            <mrow>
-              <mo>(</mo>
-              <mfrac>
-                <mi>𝛼</mi>
-                <mn>2</mn>
-              </mfrac>
-              <mo>)</mo>
-            </mrow>
-            <mi>𝜎</mi>
+            <mo>]</mo>
           </mrow>
-          <mo>]</mo>
-        </mrow>
-      </math>
+        </math>
+      </div>
       <p>と求まる。</p>
     </main>
   </body>

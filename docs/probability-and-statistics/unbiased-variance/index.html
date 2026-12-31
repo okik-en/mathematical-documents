@@ -20,11 +20,13 @@
       p{text-align: justify;}
       math{font-family: 'Noto Sans Math', 'Noto Sans JP', 'Noto Emoji', math; padding: 1pt;}
       math[display='block']{flex-grow: 1; flex-shrink: 1; overflow-x: auto;}
+      .math-block{max-width: 100%; overflow-x: auto; overflow-y: hidden;}
       mtable, mrow{width: max-content;}
       code{font-family: 'Noto Sans Mono', 'Noto Sans JP', 'Noto Emoji', monospace;}
       math, pre{overflow-x: auto; overflow-y: hidden; max-width: 100%;}
       a{text-decoration: none; display: inline-block; border-bottom: 1pt currentColor solid;}
-      li{overflow-x: auto;}
+      li, p, dd{overflow-x: auto;}
+      .table-wrap{max-width: 100%; overflow-x: auto;}
       li p:first-child{display: inline;}
       ol{list-style-type: none; counter-reset: dec;}
       ol > li{counter-increment: dec;}
@@ -129,274 +131,119 @@
       </nav>
       <h2 id="loc-1">1. 標本分散の非不偏性</h2>
       <p>いま母平均<math><mi displaystyle="true">𝜇</mi></math>、母分散<math><msup displaystyle="true"><mi>𝜎</mi><mn>2</mn></msup></math>の分布から抽出した標本の分散<math><msup displaystyle="true"><mi>𝑆</mi><mn>2</mn></msup></math>は</p>
-      <math display="block">
-        <mtable class="multiline-equation aligned">
-          <mtr>
-            <mtd>
-              <msup>
-                <mi>𝑆</mi>
-                <mn>2</mn>
-              </msup>
-            </mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <mfrac>
-                <mn>1</mn>
-                <mi>𝑛</mi>
-              </mfrac>
-              <munderover>
-                <mo form="prefix">∑</mo>
-                <mrow>
-                  <mi>𝑖</mi>
-                  <mo lspace="0em" rspace="0em">=</mo>
+      <div class="math-block">
+        <math display="block">
+          <mtable class="multiline-equation aligned">
+            <mtr>
+              <mtd>
+                <msup>
+                  <mi>𝑆</mi>
+                  <mn>2</mn>
+                </msup>
+              </mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <mfrac>
                   <mn>1</mn>
-                </mrow>
-                <mi>𝑛</mi>
-              </munderover>
-              <msup>
-                <mrow>
-                  <mo>(</mo>
+                  <mi>𝑛</mi>
+                </mfrac>
+                <munderover>
+                  <mo form="prefix">∑</mo>
                   <mrow>
-                    <msub>
-                      <mi>𝑥</mi>
-                      <mi>𝑖</mi>
-                    </msub>
-                    <mo>−</mo>
-                    <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-                      <mi>𝑥</mi>
-                    </mstyle>
-                  </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mn>2</mn>
-              </msup>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd></mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <mfrac>
-                <mn>1</mn>
-                <mi>𝑛</mi>
-              </mfrac>
-              <munderover>
-                <mo form="prefix">∑</mo>
-                <mrow>
-                  <mi>𝑖</mi>
-                  <mo lspace="0em" rspace="0em">=</mo>
-                  <mn>1</mn>
-                </mrow>
-                <mi>𝑛</mi>
-              </munderover>
-              <msup>
-                <mrow>
-                  <mo>[</mo>
-                  <mrow>
-                    <mrow>
-                      <mo>(</mo>
-                      <mrow>
-                        <msub>
-                          <mi>𝑥</mi>
-                          <mi>𝑖</mi>
-                        </msub>
-                        <mo>−</mo>
-                        <mi>𝜇</mi>
-                      </mrow>
-                      <mo>)</mo>
-                    </mrow>
-                    <mo>−</mo>
-                    <mrow>
-                      <mo>(</mo>
-                      <mrow>
-                        <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-                          <mi>𝑥</mi>
-                        </mstyle>
-                        <mo>−</mo>
-                        <mi>𝜇</mi>
-                      </mrow>
-                      <mo>)</mo>
-                    </mrow>
-                  </mrow>
-                  <mo>]</mo>
-                </mrow>
-                <mn>2</mn>
-              </msup>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd></mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <mfrac>
-                <mn>1</mn>
-                <mi>𝑛</mi>
-              </mfrac>
-              <munderover>
-                <mo form="prefix">∑</mo>
-                <mrow>
-                  <mi>𝑖</mi>
-                  <mo lspace="0em" rspace="0em">=</mo>
-                  <mn>1</mn>
-                </mrow>
-                <mi>𝑛</mi>
-              </munderover>
-              <msup>
-                <mrow>
-                  <mo>(</mo>
-                  <mrow>
-                    <msub>
-                      <mi>𝑥</mi>
-                      <mi>𝑖</mi>
-                    </msub>
-                    <mo>−</mo>
-                    <mi>𝜇</mi>
-                  </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mn>2</mn>
-              </msup>
-              <mo>−</mo>
-              <mfrac>
-                <mn>2</mn>
-                <mi>𝑛</mi>
-              </mfrac>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-                    <mi>𝑥</mi>
-                  </mstyle>
-                  <mo>−</mo>
-                  <mi>𝜇</mi>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
-              <munderover>
-                <mo form="prefix" rspace="0em">∑</mo>
-                <mrow>
-                  <mi>𝑖</mi>
-                  <mo lspace="0em" rspace="0em">=</mo>
-                  <mn>1</mn>
-                </mrow>
-                <mi>𝑛</mi>
-              </munderover>
-              <mrow>
-                <mo>(</mo>
-                <mrow>
-                  <msub>
-                    <mi>𝑥</mi>
                     <mi>𝑖</mi>
-                  </msub>
-                  <mo>−</mo>
-                  <mi>𝜇</mi>
-                </mrow>
-                <mo>)</mo>
-              </mrow>
-              <mo>+</mo>
-              <msup>
-                <mrow>
-                  <mo>(</mo>
-                  <mrow>
-                    <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-                      <mi>𝑥</mi>
-                    </mstyle>
-                    <mo>−</mo>
-                    <mi>𝜇</mi>
+                    <mo lspace="0em" rspace="0em">=</mo>
+                    <mn>1</mn>
                   </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mn>2</mn>
-              </msup>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd></mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <mfrac>
-                <mn>1</mn>
-                <mi>𝑛</mi>
-              </mfrac>
-              <munderover>
-                <mo form="prefix">∑</mo>
-                <mrow>
-                  <mi>𝑖</mi>
-                  <mo lspace="0em" rspace="0em">=</mo>
-                  <mn>1</mn>
-                </mrow>
-                <mi>𝑛</mi>
-              </munderover>
-              <msup>
-                <mrow>
-                  <mo>(</mo>
-                  <mrow>
-                    <msub>
-                      <mi>𝑥</mi>
-                      <mi>𝑖</mi>
-                    </msub>
-                    <mo>−</mo>
-                    <mi>𝜇</mi>
-                  </mrow>
-                  <mo>)</mo>
-                </mrow>
-                <mn>2</mn>
-              </msup>
-              <mo>−</mo>
-              <munder accentunder="true">
+                  <mi>𝑛</mi>
+                </munderover>
                 <msup>
                   <mrow>
                     <mo>(</mo>
                     <mrow>
+                      <msub>
+                        <mi>𝑥</mi>
+                        <mi>𝑖</mi>
+                      </msub>
+                      <mo>−</mo>
                       <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
                         <mi>𝑥</mi>
                       </mstyle>
-                      <mo>−</mo>
-                      <mi>𝜇</mi>
                     </mrow>
                     <mo>)</mo>
                   </mrow>
                   <mn>2</mn>
                 </msup>
-                <mo>⎵</mo>
-              </munder>
-            </mtd>
-          </mtr>
-        </mtable>
-      </math>
-      <p>であるから、期待値の線形性より</p>
-      <math display="block">
-        <mtable class="multiline-equation aligned">
-          <mtr>
-            <mtd>
-              <mi>𝔼</mi>
-              <mrow>
-                <mo>[</mo>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd></mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <mfrac>
+                  <mn>1</mn>
+                  <mi>𝑛</mi>
+                </mfrac>
+                <munderover>
+                  <mo form="prefix">∑</mo>
+                  <mrow>
+                    <mi>𝑖</mi>
+                    <mo lspace="0em" rspace="0em">=</mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mi>𝑛</mi>
+                </munderover>
                 <msup>
-                  <mi>𝑆</mi>
+                  <mrow>
+                    <mo>[</mo>
+                    <mrow>
+                      <mrow>
+                        <mo>(</mo>
+                        <mrow>
+                          <msub>
+                            <mi>𝑥</mi>
+                            <mi>𝑖</mi>
+                          </msub>
+                          <mo>−</mo>
+                          <mi>𝜇</mi>
+                        </mrow>
+                        <mo>)</mo>
+                      </mrow>
+                      <mo>−</mo>
+                      <mrow>
+                        <mo>(</mo>
+                        <mrow>
+                          <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+                            <mi>𝑥</mi>
+                          </mstyle>
+                          <mo>−</mo>
+                          <mi>𝜇</mi>
+                        </mrow>
+                        <mo>)</mo>
+                      </mrow>
+                    </mrow>
+                    <mo>]</mo>
+                  </mrow>
                   <mn>2</mn>
                 </msup>
-                <mo>]</mo>
-              </mrow>
-            </mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <mfrac>
-                <mn>1</mn>
-                <mi>𝑛</mi>
-              </mfrac>
-              <munderover>
-                <mo form="prefix">∑</mo>
-                <mrow>
-                  <mi>𝑖</mi>
-                  <mo lspace="0em" rspace="0em">=</mo>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd></mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <mfrac>
                   <mn>1</mn>
-                </mrow>
-                <mi>𝑛</mi>
-              </munderover>
-              <mi>𝔼</mi>
-              <mrow>
-                <mo>[</mo>
+                  <mi>𝑛</mi>
+                </mfrac>
+                <munderover>
+                  <mo form="prefix">∑</mo>
+                  <mrow>
+                    <mi>𝑖</mi>
+                    <mo lspace="0em" rspace="0em">=</mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mi>𝑛</mi>
+                </munderover>
                 <msup>
                   <mrow>
                     <mo>(</mo>
@@ -412,346 +259,515 @@
                   </mrow>
                   <mn>2</mn>
                 </msup>
-                <mo>]</mo>
-              </mrow>
-              <mo>−</mo>
-              <munder accentunder="true">
+                <mo>−</mo>
+                <mfrac>
+                  <mn>2</mn>
+                  <mi>𝑛</mi>
+                </mfrac>
                 <mrow>
-                  <mi>𝔼</mi>
+                  <mo>(</mo>
                   <mrow>
-                    <mo>[</mo>
-                    <msup>
-                      <mrow>
-                        <mo>(</mo>
-                        <mrow>
-                          <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-                            <mi>𝑥</mi>
-                          </mstyle>
-                          <mo>−</mo>
-                          <mi>𝜇</mi>
-                        </mrow>
-                        <mo>)</mo>
-                      </mrow>
-                      <mn>2</mn>
-                    </msup>
-                    <mo>]</mo>
+                    <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+                      <mi>𝑥</mi>
+                    </mstyle>
+                    <mo>−</mo>
+                    <mi>𝜇</mi>
                   </mrow>
+                  <mo>)</mo>
                 </mrow>
-                <mo>⎵</mo>
-              </munder>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd></mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <mfrac>
-                <mn>1</mn>
+                <munderover>
+                  <mo form="prefix" rspace="0em">∑</mo>
+                  <mrow>
+                    <mi>𝑖</mi>
+                    <mo lspace="0em" rspace="0em">=</mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mi>𝑛</mi>
+                </munderover>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <msub>
+                      <mi>𝑥</mi>
+                      <mi>𝑖</mi>
+                    </msub>
+                    <mo>−</mo>
+                    <mi>𝜇</mi>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+                <mo>+</mo>
+                <msup>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+                        <mi>𝑥</mi>
+                      </mstyle>
+                      <mo>−</mo>
+                      <mi>𝜇</mi>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                  <mn>2</mn>
+                </msup>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd></mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <mfrac>
+                  <mn>1</mn>
+                  <mi>𝑛</mi>
+                </mfrac>
+                <munderover>
+                  <mo form="prefix">∑</mo>
+                  <mrow>
+                    <mi>𝑖</mi>
+                    <mo lspace="0em" rspace="0em">=</mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mi>𝑛</mi>
+                </munderover>
+                <msup>
+                  <mrow>
+                    <mo>(</mo>
+                    <mrow>
+                      <msub>
+                        <mi>𝑥</mi>
+                        <mi>𝑖</mi>
+                      </msub>
+                      <mo>−</mo>
+                      <mi>𝜇</mi>
+                    </mrow>
+                    <mo>)</mo>
+                  </mrow>
+                  <mn>2</mn>
+                </msup>
+                <mo>−</mo>
+                <munder accentunder="true">
+                  <msup>
+                    <mrow>
+                      <mo>(</mo>
+                      <mrow>
+                        <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+                          <mi>𝑥</mi>
+                        </mstyle>
+                        <mo>−</mo>
+                        <mi>𝜇</mi>
+                      </mrow>
+                      <mo>)</mo>
+                    </mrow>
+                    <mn>2</mn>
+                  </msup>
+                  <mo>⎵</mo>
+                </munder>
+              </mtd>
+            </mtr>
+          </mtable>
+        </math>
+      </div>
+      <p>であるから、期待値の線形性より</p>
+      <div class="math-block">
+        <math display="block">
+          <mtable class="multiline-equation aligned">
+            <mtr>
+              <mtd>
+                <mi>𝔼</mi>
+                <mrow>
+                  <mo>[</mo>
+                  <msup>
+                    <mi>𝑆</mi>
+                    <mn>2</mn>
+                  </msup>
+                  <mo>]</mo>
+                </mrow>
+              </mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <mfrac>
+                  <mn>1</mn>
+                  <mi>𝑛</mi>
+                </mfrac>
+                <munderover>
+                  <mo form="prefix">∑</mo>
+                  <mrow>
+                    <mi>𝑖</mi>
+                    <mo lspace="0em" rspace="0em">=</mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mi>𝑛</mi>
+                </munderover>
+                <mi>𝔼</mi>
+                <mrow>
+                  <mo>[</mo>
+                  <msup>
+                    <mrow>
+                      <mo>(</mo>
+                      <mrow>
+                        <msub>
+                          <mi>𝑥</mi>
+                          <mi>𝑖</mi>
+                        </msub>
+                        <mo>−</mo>
+                        <mi>𝜇</mi>
+                      </mrow>
+                      <mo>)</mo>
+                    </mrow>
+                    <mn>2</mn>
+                  </msup>
+                  <mo>]</mo>
+                </mrow>
+                <mo>−</mo>
+                <munder accentunder="true">
+                  <mrow>
+                    <mi>𝔼</mi>
+                    <mrow>
+                      <mo>[</mo>
+                      <msup>
+                        <mrow>
+                          <mo>(</mo>
+                          <mrow>
+                            <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+                              <mi>𝑥</mi>
+                            </mstyle>
+                            <mo>−</mo>
+                            <mi>𝜇</mi>
+                          </mrow>
+                          <mo>)</mo>
+                        </mrow>
+                        <mn>2</mn>
+                      </msup>
+                      <mo>]</mo>
+                    </mrow>
+                  </mrow>
+                  <mo>⎵</mo>
+                </munder>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd></mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <mfrac>
+                  <mn>1</mn>
+                  <mi>𝑛</mi>
+                </mfrac>
+                <mspace width="0.2222em"/>
+                <mtext>Var</mtext>
+                <mrow>
+                  <mo>[</mo>
+                  <msub>
+                    <mi>𝑥</mi>
+                    <mi>𝑖</mi>
+                  </msub>
+                  <mo>]</mo>
+                </mrow>
+                <mo>−</mo>
+                <mtext>Var</mtext>
+                <mrow>
+                  <mo>[</mo>
+                  <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+                    <mi>𝑥</mi>
+                  </mstyle>
+                  <mo>]</mo>
+                </mrow>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd></mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <mfrac>
+                  <mn>1</mn>
+                  <mi>𝑛</mi>
+                </mfrac>
                 <mi>𝑛</mi>
-              </mfrac>
-              <mspace width="0.2222em"/>
-              <mtext>Var</mtext>
-              <mrow>
-                <mo>[</mo>
-                <msub>
-                  <mi>𝑥</mi>
-                  <mi>𝑖</mi>
-                </msub>
-                <mo>]</mo>
-              </mrow>
-              <mo>−</mo>
-              <mtext>Var</mtext>
-              <mrow>
-                <mo>[</mo>
-                <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-                  <mi>𝑥</mi>
-                </mstyle>
-                <mo>]</mo>
-              </mrow>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd></mtd>
-            <mtd>
-              <mo form="infix">=</mo>
-              <mfrac>
-                <mn>1</mn>
-                <mi>𝑛</mi>
-              </mfrac>
-              <mi>𝑛</mi>
-              <msup>
-                <mi>𝜎</mi>
-                <mn>2</mn>
-              </msup>
-              <mo>−</mo>
-              <mfrac>
                 <msup>
                   <mi>𝜎</mi>
                   <mn>2</mn>
                 </msup>
-                <mi>𝑛</mi>
-              </mfrac>
-            </mtd>
-          </mtr>
-          <mtr>
-            <mtd></mtd>
-            <mtd>
-              <mo form="infix">=</mo>
+                <mo>−</mo>
+                <mfrac>
+                  <msup>
+                    <mi>𝜎</mi>
+                    <mn>2</mn>
+                  </msup>
+                  <mi>𝑛</mi>
+                </mfrac>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd></mtd>
+              <mtd>
+                <mo form="infix">=</mo>
+                <mfrac>
+                  <mrow>
+                    <mi>𝑛</mi>
+                    <mo>−</mo>
+                    <mn>1</mn>
+                  </mrow>
+                  <mi>𝑛</mi>
+                </mfrac>
+                <msup>
+                  <mi>𝜎</mi>
+                  <mn>2</mn>
+                </msup>
+              </mtd>
+            </mtr>
+          </mtable>
+        </math>
+      </div>
+      <p>となる。 すなわち、<math><msup displaystyle="true"><mrow><mo>(</mo><mrow><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;"><mi>𝑥</mi></mstyle><mo>−</mo><mi>𝜇</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup></math>のために標本分散<math><msup displaystyle="true"><mi>𝑆</mi><mn>2</mn></msup></math>は母分散<math><msup displaystyle="true"><mi>𝜎</mi><mn>2</mn></msup></math>の不偏推定量ではない。</p>
+      <h2 id="loc-2">2. 不偏分散</h2>
+      <p>上の式と期待値の線形性より</p>
+      <div class="math-block">
+        <math display="block">
+          <mi>𝔼</mi>
+          <mrow>
+            <mo>[</mo>
+            <mrow>
               <mfrac>
+                <mi>𝑛</mi>
                 <mrow>
                   <mi>𝑛</mi>
                   <mo>−</mo>
                   <mn>1</mn>
                 </mrow>
-                <mi>𝑛</mi>
               </mfrac>
               <msup>
-                <mi>𝜎</mi>
+                <mi>𝑆</mi>
                 <mn>2</mn>
               </msup>
-            </mtd>
-          </mtr>
-        </mtable>
-      </math>
-      <p>となる。 すなわち、<math><msup displaystyle="true"><mrow><mo>(</mo><mrow><mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;"><mi>𝑥</mi></mstyle><mo>−</mo><mi>𝜇</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup></math>のために標本分散<math><msup displaystyle="true"><mi>𝑆</mi><mn>2</mn></msup></math>は母分散<math><msup displaystyle="true"><mi>𝜎</mi><mn>2</mn></msup></math>の不偏推定量ではない。</p>
-      <h2 id="loc-2">2. 不偏分散</h2>
-      <p>上の式と期待値の線形性より</p>
-      <math display="block">
-        <mi>𝔼</mi>
-        <mrow>
-          <mo>[</mo>
-          <mrow>
-            <mfrac>
-              <mi>𝑛</mi>
-              <mrow>
-                <mi>𝑛</mi>
-                <mo>−</mo>
-                <mn>1</mn>
-              </mrow>
-            </mfrac>
-            <msup>
-              <mi>𝑆</mi>
-              <mn>2</mn>
-            </msup>
-          </mrow>
-          <mo>]</mo>
-        </mrow>
-        <mo>=</mo>
-        <msup>
-          <mi>𝜎</mi>
-          <mn>2</mn>
-        </msup>
-      </math>
-      <p>がいえて、この</p>
-      <math display="block">
-        <msup>
-          <mi>𝑈</mi>
-          <mn>2</mn>
-        </msup>
-        <mo>=</mo>
-        <mfrac>
-          <mi>𝑛</mi>
-          <mrow>
-            <mi>𝑛</mi>
-            <mo>−</mo>
-            <mn>1</mn>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑆</mi>
-          <mn>2</mn>
-        </msup>
-        <mo>=</mo>
-        <mfrac>
-          <mn>1</mn>
-          <mrow>
-            <mi>𝑛</mi>
-            <mo>−</mo>
-            <mn>1</mn>
-          </mrow>
-        </mfrac>
-        <munderover>
-          <mo form="prefix">∑</mo>
-          <mrow>
-            <mi>𝑖</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mn>1</mn>
-          </mrow>
-          <mi>𝑛</mi>
-        </munderover>
-        <msup>
-          <mrow>
-            <mo>(</mo>
-            <mrow>
-              <msub>
-                <mi>𝑥</mi>
-                <mi>𝑖</mi>
-              </msub>
-              <mo>−</mo>
-              <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-                <mi>𝑥</mi>
-              </mstyle>
             </mrow>
-            <mo>)</mo>
+            <mo>]</mo>
           </mrow>
-          <mn>2</mn>
-        </msup>
-      </math>
+          <mo>=</mo>
+          <msup>
+            <mi>𝜎</mi>
+            <mn>2</mn>
+          </msup>
+        </math>
+      </div>
+      <p>がいえて、この</p>
+      <div class="math-block">
+        <math display="block">
+          <msup>
+            <mi>𝑈</mi>
+            <mn>2</mn>
+          </msup>
+          <mo>=</mo>
+          <mfrac>
+            <mi>𝑛</mi>
+            <mrow>
+              <mi>𝑛</mi>
+              <mo>−</mo>
+              <mn>1</mn>
+            </mrow>
+          </mfrac>
+          <msup>
+            <mi>𝑆</mi>
+            <mn>2</mn>
+          </msup>
+          <mo>=</mo>
+          <mfrac>
+            <mn>1</mn>
+            <mrow>
+              <mi>𝑛</mi>
+              <mo>−</mo>
+              <mn>1</mn>
+            </mrow>
+          </mfrac>
+          <munderover>
+            <mo form="prefix">∑</mo>
+            <mrow>
+              <mi>𝑖</mi>
+              <mo lspace="0em" rspace="0em">=</mo>
+              <mn>1</mn>
+            </mrow>
+            <mi>𝑛</mi>
+          </munderover>
+          <msup>
+            <mrow>
+              <mo>(</mo>
+              <mrow>
+                <msub>
+                  <mi>𝑥</mi>
+                  <mi>𝑖</mi>
+                </msub>
+                <mo>−</mo>
+                <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+                  <mi>𝑥</mi>
+                </mstyle>
+              </mrow>
+              <mo>)</mo>
+            </mrow>
+            <mn>2</mn>
+          </msup>
+        </math>
+      </div>
       <p>を<strong><strong>不偏分散</strong></strong>という。</p>
       <h2 id="loc-3">3. 不偏分散の一致性</h2>
       <p>不偏分散<math><msup displaystyle="true"><mi>𝑈</mi><mn>2</mn></msup></math>は母分散<math><msup displaystyle="true"><mi>𝜎</mi><mn>2</mn></msup></math>の一致推定量である。</p>
       <p>まず、大数の法則より</p>
-      <math display="block">
-        <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-          <mi>𝑥</mi>
-        </mstyle>
-        <mo>=</mo>
-        <mfrac>
-          <mn>1</mn>
-          <mi>𝑛</mi>
-        </mfrac>
-        <munderover>
-          <mo form="prefix">∑</mo>
-          <mrow>
-            <mi>𝑖</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
-            <mn>1</mn>
-          </mrow>
-          <mi>𝑛</mi>
-        </munderover>
-        <msub>
-          <mi>𝑥</mi>
-          <mi>𝑖</mi>
-        </msub>
-        <munder>
-          <mo stretchy="false">⟶</mo>
-          <mi>𝑃</mi>
-        </munder>
-        <mi>𝜇</mi>
-        <mo rspace="0em">,</mo>
-        <mspace width="2em"/>
-        <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-          <msup>
+      <div class="math-block">
+        <math display="block">
+          <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
             <mi>𝑥</mi>
-            <mn>2</mn>
-          </msup>
-        </mstyle>
-        <mo>=</mo>
-        <mfrac>
-          <mn>1</mn>
-          <mi>𝑛</mi>
-        </mfrac>
-        <munderover>
-          <mo form="prefix">∑</mo>
-          <mrow>
-            <mi>𝑖</mi>
-            <mo lspace="0em" rspace="0em">=</mo>
+          </mstyle>
+          <mo>=</mo>
+          <mfrac>
             <mn>1</mn>
-          </mrow>
-          <mi>𝑛</mi>
-        </munderover>
-        <msubsup>
-          <mi>𝑥</mi>
-          <mi>𝑖</mi>
-          <mn>2</mn>
-        </msubsup>
-        <munder>
-          <mo stretchy="false">⟶</mo>
-          <mi>𝑃</mi>
-        </munder>
-        <msup>
+            <mi>𝑛</mi>
+          </mfrac>
+          <munderover>
+            <mo form="prefix">∑</mo>
+            <mrow>
+              <mi>𝑖</mi>
+              <mo lspace="0em" rspace="0em">=</mo>
+              <mn>1</mn>
+            </mrow>
+            <mi>𝑛</mi>
+          </munderover>
+          <msub>
+            <mi>𝑥</mi>
+            <mi>𝑖</mi>
+          </msub>
+          <munder>
+            <mo stretchy="false">⟶</mo>
+            <mi>𝑃</mi>
+          </munder>
           <mi>𝜇</mi>
-          <mn>2</mn>
-        </msup>
-        <mo>+</mo>
-        <msup>
-          <mi>𝜎</mi>
-          <mn>2</mn>
-        </msup>
-      </math>
-      <p>であるから</p>
-      <math display="block">
-        <msup>
-          <mi>𝑆</mi>
-          <mn>2</mn>
-        </msup>
-        <mo>=</mo>
-        <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-          <msup>
+          <mo rspace="0em">,</mo>
+          <mspace width="2em"/>
+          <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+            <msup>
+              <mi>𝑥</mi>
+              <mn>2</mn>
+            </msup>
+          </mstyle>
+          <mo>=</mo>
+          <mfrac>
+            <mn>1</mn>
+            <mi>𝑛</mi>
+          </mfrac>
+          <munderover>
+            <mo form="prefix">∑</mo>
+            <mrow>
+              <mi>𝑖</mi>
+              <mo lspace="0em" rspace="0em">=</mo>
+              <mn>1</mn>
+            </mrow>
+            <mi>𝑛</mi>
+          </munderover>
+          <msubsup>
             <mi>𝑥</mi>
+            <mi>𝑖</mi>
+            <mn>2</mn>
+          </msubsup>
+          <munder>
+            <mo stretchy="false">⟶</mo>
+            <mi>𝑃</mi>
+          </munder>
+          <msup>
+            <mi>𝜇</mi>
             <mn>2</mn>
           </msup>
-        </mstyle>
-        <mo>−</mo>
-        <msup>
+          <mo>+</mo>
+          <msup>
+            <mi>𝜎</mi>
+            <mn>2</mn>
+          </msup>
+        </math>
+      </div>
+      <p>であるから</p>
+      <div class="math-block">
+        <math display="block">
+          <msup>
+            <mi>𝑆</mi>
+            <mn>2</mn>
+          </msup>
+          <mo>=</mo>
+          <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+            <msup>
+              <mi>𝑥</mi>
+              <mn>2</mn>
+            </msup>
+          </mstyle>
+          <mo>−</mo>
+          <msup>
+            <mrow>
+              <mo>(</mo>
+              <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
+                <mi>𝑥</mi>
+              </mstyle>
+              <mo>)</mo>
+            </mrow>
+            <mn>2</mn>
+          </msup>
+          <munder>
+            <mo stretchy="false">⟶</mo>
+            <mi>𝑃</mi>
+          </munder>
           <mrow>
             <mo>(</mo>
-            <mstyle style="border-top: 1pt solid currentColor; padding: 2pt 1pt 0pt;">
-              <mi>𝑥</mi>
-            </mstyle>
+            <mrow>
+              <msup>
+                <mi>𝜇</mi>
+                <mn>2</mn>
+              </msup>
+              <mo>+</mo>
+              <msup>
+                <mi>𝜎</mi>
+                <mn>2</mn>
+              </msup>
+            </mrow>
             <mo>)</mo>
           </mrow>
-          <mn>2</mn>
-        </msup>
-        <munder>
-          <mo stretchy="false">⟶</mo>
-          <mi>𝑃</mi>
-        </munder>
-        <mrow>
-          <mo>(</mo>
-          <mrow>
-            <msup>
-              <mi>𝜇</mi>
-              <mn>2</mn>
-            </msup>
-            <mo>+</mo>
-            <msup>
-              <mi>𝜎</mi>
-              <mn>2</mn>
-            </msup>
-          </mrow>
-          <mo>)</mo>
-        </mrow>
-        <mo>−</mo>
-        <msup>
-          <mi>𝜇</mi>
-          <mn>2</mn>
-        </msup>
-        <mo>=</mo>
-        <msup>
-          <mi>𝜎</mi>
-          <mn>2</mn>
-        </msup>
-      </math>
+          <mo>−</mo>
+          <msup>
+            <mi>𝜇</mi>
+            <mn>2</mn>
+          </msup>
+          <mo>=</mo>
+          <msup>
+            <mi>𝜎</mi>
+            <mn>2</mn>
+          </msup>
+        </math>
+      </div>
       <p>とわかる。</p>
       <p>よって</p>
-      <math display="block">
-        <msup>
-          <mi>𝑈</mi>
-          <mn>2</mn>
-        </msup>
-        <mo>=</mo>
-        <mfrac>
-          <mi>𝑛</mi>
-          <mrow>
+      <div class="math-block">
+        <math display="block">
+          <msup>
+            <mi>𝑈</mi>
+            <mn>2</mn>
+          </msup>
+          <mo>=</mo>
+          <mfrac>
             <mi>𝑛</mi>
-            <mo>−</mo>
-            <mn>1</mn>
-          </mrow>
-        </mfrac>
-        <msup>
-          <mi>𝑆</mi>
-          <mn>2</mn>
-        </msup>
-        <munder>
-          <mo stretchy="false">⟶</mo>
-          <mi>𝑃</mi>
-        </munder>
-        <msup>
-          <mi>𝜎</mi>
-          <mn>2</mn>
-        </msup>
-      </math>
+            <mrow>
+              <mi>𝑛</mi>
+              <mo>−</mo>
+              <mn>1</mn>
+            </mrow>
+          </mfrac>
+          <msup>
+            <mi>𝑆</mi>
+            <mn>2</mn>
+          </msup>
+          <munder>
+            <mo stretchy="false">⟶</mo>
+            <mi>𝑃</mi>
+          </munder>
+          <msup>
+            <mi>𝜎</mi>
+            <mn>2</mn>
+          </msup>
+        </math>
+      </div>
       <p>であり、ゆえに不偏分散<math><msup displaystyle="true"><mi>𝑈</mi><mn>2</mn></msup></math>は母分散<math><msup displaystyle="true"><mi>𝜎</mi><mn>2</mn></msup></math>の一致推定量である。</p>
       <p>一方で、不偏分散は母分散の有効推定量ではないことが知られている。</p>
     </main>
